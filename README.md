@@ -1,15 +1,15 @@
 # Text Manipulation Tool
 
-> A powerful, zero-dependency text utility with 79 operations across 10 groups — runs entirely in your browser on any platform.
-> No installation. No internet. No server. Just open and use.
+> A powerful, zero-dependency text utility with 79 operations in 10 groups. It runs entirely in your browser on any platform.
+> No installation, no upload, no server. Works offline once downloaded.
 
 Originally built by **[Rashid Saleem](https://github.com/whatsdd)** for internal data mining and text assessment work, and open-sourced so everyone can use and contribute.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Tool-0071e3?style=flat-square)](https://whatsdd.github.io/TextManipulationTool/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Tool-0071e3?style=flat-square)](https://ahmadscience.github.io/TextManipulationTool/)
 
 ---
 
-![Tool Preview](https://raw.githubusercontent.com/whatsdd/TextManipulationTool/master/tool.PNG)
+![The tool with its list of operations on the left and a text editor on the right](tool.PNG)
 
 ---
 
@@ -30,8 +30,8 @@ Originally built by **[Rashid Saleem](https://github.com/whatsdd)** for internal
 
 | | How |
 |---|---|
-| 🌐 **Use online (no download)** | [whatsdd.github.io/TextManipulationTool](https://whatsdd.github.io/TextManipulationTool/) — open in any browser, nothing to install |
-| 💾 **Download for offline use** | [`TextManipulationTool.html`](TextManipulationTool.html) — save the file, open it locally, works with no internet |
+| 🌐 **Use online (no download)** | [ahmadscience.github.io/TextManipulationTool](https://ahmadscience.github.io/TextManipulationTool/): open in any browser, nothing to install |
+| 💾 **Download for offline use** | [`TextManipulationTool.html`](TextManipulationTool.html): save the file, open it locally, works with no internet |
 
 Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 
@@ -45,7 +45,7 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 | Button | What it does |
 |--------|-------------|
 | Insert | Prepend **X** and append **Y** to every non-empty line |
-| Replace | Replace every **X** with **Y** (Ctrl/⌘-click evaluates **Y** as a JS expression) |
+| Replace | Replace every **X** with **Y**, case-sensitive (Ctrl/⌘-click evaluates **Y** as a JS expression) |
 | Number Lines | Prefix each line with its line number (`1.`, `2.`, `3. …`) |
 | Join Lines | Collapse all lines into one string joined by **X** |
 | Split by X | Split each line into multiple lines at every **X** |
@@ -58,13 +58,13 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 | Button | What it does |
 |--------|-------------|
 | Before X | On each line, remove everything up to and including the first **X** |
-| X … Y | On each line, remove the text between **X** and **Y** |
+| X … Y | On each line, remove the first **X**, the next **Y** and everything between them |
 | After X | On each line, remove everything from the last **X** onwards |
 
 ### Order
 | Button | What it does |
 |--------|-------------|
-| Sort | Sort lines A → Z. Ctrl/⌘-click sorts Z → A |
+| Sort | Sort lines A → Z by character code (capitals first). Ctrl/⌘-click sorts Z → A |
 | Reverse | Reverse the order of all lines |
 | Shuffle | Randomly shuffle line order (Fisher-Yates) |
 | Flip Lines | Reverse characters within each line (`hello` → `olleh`) |
@@ -125,8 +125,8 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 ### Hash
 | Button | What it does |
 |--------|-------------|
-| MD5 | Compute MD5 hash (hand-rolled, pure JS) |
-| SHA-1 | Compute SHA-1 hash (Web Crypto) |
+| MD5 | Compute MD5 hash (pure JS, not secure) |
+| SHA-1 | Compute SHA-1 hash (Web Crypto, not secure) |
 | SHA-256 | Compute SHA-256 hash (Web Crypto) |
 | SHA-512 | Compute SHA-512 hash (Web Crypto) |
 
@@ -136,20 +136,20 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 | JSON Format | Pretty-print JSON (indent = **X**, default 2) |
 | JSON Minify | Minify JSON to a single line |
 | CSV → JSON | Parse CSV and output a JSON array of objects |
-| JSON → CSV | Flatten a JSON array of objects to CSV |
+| JSON → CSV | Convert a JSON array of objects to CSV, with a column for every key |
 | JSON → Table | Render a JSON array as a Markdown table |
 | CSV → Table | Render CSV as a Markdown table |
 | Extract Emails | Find all email addresses, one per line |
 | Extract URLs | Find all `http/https` URLs, one per line |
 | Extract Numbers | Find all numbers (integer and decimal), one per line |
-| JWT Decode | Decode a JWT — pretty-print header and payload |
+| JWT Decode | Decode a JWT and pretty-print its header and payload (does not verify the signature) |
 
 ### Generate
 | Button | What it does |
 |--------|-------------|
 | Lorem Ipsum | Generate **X** paragraphs of Lorem Ipsum (default 3) |
 | UUID v4 | Generate **X** random UUID v4 values (default 1) |
-| Random Numbers | Generate **X** random integers between 0 and **Y** |
+| Random Numbers | Generate **X** random integers from 0 to **Y** |
 | Number Sequence | Generate a sequence of numbers from **X** to **Y** |
 | Timestamp | Insert the current Unix timestamp (seconds) |
 | Date / Time | Insert the current ISO 8601 datetime |
@@ -164,16 +164,16 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 
 ## How to Use
 
-**Option A — Online:** Visit [whatsdd.github.io/TextManipulationTool](https://whatsdd.github.io/TextManipulationTool/) in any browser. No install, no download.
+**Option A, online:** Visit [ahmadscience.github.io/TextManipulationTool](https://ahmadscience.github.io/TextManipulationTool/) in any browser. No install, no download.
 
-**Option B — Offline:** Download `TextManipulationTool.html`, save it anywhere, and open it in your browser. Works with no internet connection.
+**Option B, offline:** Download `TextManipulationTool.html`, save it anywhere, and open it in your browser. Works with no internet connection.
 
 Either way:
 1. Paste your text into the large editing area on the right
 2. Set **X** and **Y** in the footer bar as needed
-3. Click a button in the sidebar — the result appears instantly
+3. Click a button in the sidebar. The result appears instantly
 
-The sidebar has a **filter box** at the top — type to search across all 79 operations.
+The sidebar has a **filter box** at the top. Type to search across all 79 operations.
 
 ---
 
@@ -181,8 +181,8 @@ The sidebar has a **filter box** at the top — type to search across all 79 ope
 
 Almost every operation uses the **X** and **Y** input fields (in the footer bar) as parameters:
 
-- **X** — the search string, delimiter, left boundary, or target line number
-- **Y** — the replacement string, suffix, right boundary, or padding character
+- **X**: the search string, delimiter, left boundary, or target line number
+- **Y**: the replacement string, suffix, right boundary, or padding character
 
 **Insert example:** X = `[`, Y = `]` → wraps every line so `hello` becomes `[hello]`
 
@@ -202,7 +202,7 @@ Almost every operation uses the **X** and **Y** input fields (in the footer bar)
 | `Ctrl/⌘` + `S` | Save / download as text file |
 | `Ctrl/⌘` + `Shift` + `C` | Copy all text to clipboard |
 | `Escape` | Close Find panel |
-| `Tab` (in editor) | Insert a real tab character |
+| `Tab` (in editor) | Insert a real tab character. Press `Escape` first to move focus out instead |
 | `Ctrl/⌘`-click **Sort** | Sort Z → A (reverse sort) |
 | `Ctrl/⌘`-click **Replace** | Evaluate Y as a JS expression (dynamic replacement) |
 
@@ -212,17 +212,17 @@ Almost every operation uses the **X** and **Y** input fields (in the footer bar)
 
 ### The Basics
 
-1. **Open** `TextManipulationTool.html` in your browser (or use the [live demo](https://whatsdd.github.io/TextManipulationTool/))
+1. **Open** `TextManipulationTool.html` in your browser (or use the [live demo](https://ahmadscience.github.io/TextManipulationTool/))
 2. **Paste** your text into the large editing area on the right
-3. **Set X and Y** in the footer bar — these are the parameters used by most operations
-4. **Click a button** in the sidebar — the result appears instantly
-5. **Undo** anything with `Ctrl/⌘+Z` — the tool keeps 100 history states
+3. **Set X and Y** in the footer bar. These are the parameters used by most operations
+4. **Click a button** in the sidebar. The result appears instantly
+5. **Undo** anything with `Ctrl/⌘+Z`. The tool keeps 100 history states, and typing is grouped by pauses
 
 The live status bar shows **lines**, **characters**, **words**, and **selection size** as you type.
 
 ---
 
-### Example 1 — Clean up a messy list
+### Example 1: Clean up a messy list
 
 You have a list copied from a website with extra spaces, blank lines, and duplicates:
 
@@ -240,11 +240,11 @@ Steps:
 3. Click **Remove Blanks** → deletes the empty lines
 4. Click **Unique** → removes the duplicate "Apple"
 
-Result: `Apple`, `Banana`, `Cherry` — one per line, clean.
+Result: `Apple`, `Banana`, `Cherry`, one per line, clean.
 
 ---
 
-### Example 2 — Add a prefix and suffix to every line
+### Example 2: Add a prefix and suffix to every line
 
 You have a list of names and want to wrap each in SQL single quotes: `'Alice'`, `'Bob'`, `'Carol'`
 
@@ -254,7 +254,7 @@ You have a list of names and want to wrap each in SQL single quotes: `'Alice'`, 
 
 ---
 
-### Example 3 — Replace text across a block
+### Example 3: Replace text across a block
 
 You copied a config file and need to change every `localhost` to `production.server.com`:
 
@@ -264,7 +264,7 @@ You copied a config file and need to change every `localhost` to `production.ser
 
 ---
 
-### Example 4 — Number a list
+### Example 4: Number a list
 
 You have 10 lines and want them numbered `1.`, `2.`, `3. …`:
 
@@ -275,7 +275,7 @@ To remove the numbers later: set **X** = `. ` and click **Delete → Before X**.
 
 ---
 
-### Example 5 — Extract data between two delimiters
+### Example 5: Extract data between two delimiters
 
 You have lines like `name: "Alice" age: 25` and want just the names:
 
@@ -285,16 +285,16 @@ You have lines like `name: "Alice" age: 25` and want just the names:
 
 ---
 
-### Example 6 — Convert a comma-separated string to lines
+### Example 6: Convert a comma-separated string to lines
 
 Input: `apple, banana, cherry, date`
 
 1. Set **X** = `, `
-2. Click **Split by X** — each item becomes its own line
+2. Click **Split by X**. Each item becomes its own line
 
 ---
 
-### Example 7 — Encode text for use in a URL
+### Example 7: Encode text for use in a URL
 
 1. Paste your text (e.g., `hello world & more`)
 2. Click **Encode URL** → `hello%20world%20%26%20more`
@@ -302,15 +302,17 @@ Input: `apple, banana, cherry, date`
 
 ---
 
-### Example 8 — Hash a password or string
+### Example 8: Get the checksum of a string
 
 1. Paste the string
 2. Click **SHA-256** (or MD5, SHA-1, SHA-512)
 3. The hex digest replaces the text instantly
 
+These are fast checksums. Do not use them to store passwords.
+
 ---
 
-### Example 9 — Convert CSV to JSON
+### Example 9: Convert CSV to JSON
 
 1. Paste your CSV (first row = headers)
 2. Click **CSV → JSON**
@@ -318,14 +320,14 @@ Input: `apple, banana, cherry, date`
 
 ---
 
-### Example 10 — Generate UUIDs
+### Example 10: Generate UUIDs
 
 1. Set **X** = `10` (or any number)
-2. Click **UUID v4** — generates 10 random UUID v4 values, one per line
+2. Click **UUID v4**. It generates 10 random UUID v4 values, one per line
 
 ---
 
-### Example 11 — Sort and deduplicate a word list
+### Example 11: Sort and deduplicate a word list
 
 1. Paste your words (one per line)
 2. Click **Unique** → remove duplicates
@@ -336,9 +338,9 @@ Input: `apple, banana, cherry, date`
 
 ### Dynamic Replace (Advanced)
 
-Hold `Ctrl` (Windows/Linux) or `⌘` (Mac) and click **Replace** — the **Y** field is evaluated as a JavaScript expression. The variable `i` is the zero-based match index.
+Hold `Ctrl` (Windows/Linux) or `⌘` (Mac) and click **Replace**. The **Y** field is evaluated as a JavaScript expression. The variable `i` is the zero-based match index.
 
-**Example:** Set X = `item`, Y = `` `item_${i+1}` `` then Ctrl/⌘-click Replace to number each match: `item_1`, `item_2`, `item_3` …
+**Example:** Set X = `item`, Y = `` `item_${i+1}` ``, then Ctrl/⌘-click Replace to number each match: `item_1`, `item_2`, `item_3` …
 
 ---
 
@@ -361,17 +363,17 @@ The original Windows-only files used IE-only APIs and a flat horizontal toolbar.
 | No generators | **Lorem ipsum, UUID v4, random numbers**, sequences |
 | No case variants | **13 case transforms** incl. camelCase, snake, kebab, slugify |
 | No encode variants | **Hex, binary, Unicode escape, JSON escape, Morse** encode/decode |
-| `document.selection.createRange()` | `setSelectionRange()` — standard |
-| `event.srcElement` | `e.target` — standard |
+| `document.selection.createRange()` | `setSelectionRange()` (standard) |
+| `event.srcElement` | `e.target` (standard) |
 | Global `event` object | Event parameter `e` passed explicitly |
 | String-based event assignments | `addEventListener` |
 | `escape()` / `unescape()` (deprecated) | `encodeURIComponent` / `decodeURIComponent` |
-| `Array.prototype.unique` mutation | `Object.create(null)` filter — no prototype pollution |
+| `Array.prototype.unique` mutation | `Object.create(null)` filter, no prototype pollution |
 | `document.write()` button generation | Static HTML with `data-action` attributes |
 | Hard-coded `HEIGHT:600` | CSS Grid layout, fills viewport |
 | `fixedsys` / `microsoft sans serif` | Cross-platform system font stack |
 | No status bar | Lines · chars · words · selection count |
-| X/Y in separate row | **X/Y moved to footer** — more editor space |
+| X/Y in separate row | **X/Y moved to footer**, more editor space |
 
 ---
 
@@ -383,6 +385,22 @@ This tool was designed and built by Rashid Saleem for internal data mining and t
 
 ---
 
+## License
+
+[MIT](LICENSE)
+
+---
+
 ## Contributing
 
 Bug reports, feature requests, and pull requests are welcome. Open an issue or submit a PR.
+
+To run the tests (Node 22 or later):
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
+The tests run every example in `index.html` through the real tool, so if you change an operation, update its example too.

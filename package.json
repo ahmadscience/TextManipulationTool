@@ -1,0 +1,11 @@
+{
+  "name": "text-manipulation-tool",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}
