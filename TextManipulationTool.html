@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Text Manipulation Tool</title>
+<title>Text Manipulation Tool: Edit, Clean and Convert Text</title>
+<meta name="description" content="Paste text and run any of 79 operations: sort, dedupe, change case, encode, hash, or convert CSV and JSON. Runs in your browser, with no upload.">
+<link rel="canonical" href="https://ahmadscience.github.io/TextManipulationTool/TextManipulationTool.html">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#f0f0f5;--surface:#fff;--surface2:#f5f5f7;--border:#d1d1d6;
-  --text:#1d1d1f;--text2:#6e6e73;--text3:#aeaeb2;
+  --text:#1d1d1f;--text2:#5f5f64;--text3:#6b6b70;
   --accent:#0071e3;--danger:#c0392b;--danger-bg:#fef6f5;--danger-bd:#f0cece;
   --sh1:0 1px 3px rgba(0,0,0,.07);--sh2:0 2px 8px rgba(0,0,0,.10);
   --fu:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
@@ -17,8 +19,8 @@
 }
 [data-theme=dark]{
   --bg:#1c1c1e;--surface:#2c2c2e;--surface2:#3a3a3c;--border:#48484a;
-  --text:#f2f2f7;--text2:#aeaeb2;--text3:#636366;
-  --accent:#0a84ff;--danger:#ff453a;--danger-bg:#2c1010;--danger-bd:#5e2020
+  --text:#f2f2f7;--text2:#c7c7cc;--text3:#aeaeb2;
+  --accent:#0a6fdb;--danger:#ff8a80;--danger-bg:#2c1010;--danger-bd:#5e2020
 }
 html,body{height:100%;font-family:var(--fu);font-size:13px;color:var(--text);background:var(--bg)}
 body{
@@ -155,13 +157,22 @@ body{
 }
 #toast.show{opacity:1}
 [data-theme=dark] #toast{background:#e5e5ea;color:#1d1d1f}
+
+.tb-btn:focus-visible,.sb-btn:focus-visible,.sb-head:focus-visible,.fp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:600px){
+  body{grid-template-columns:118px 1fr}
+  #topbar,#footer{flex-wrap:wrap}
+  #edition-badge{display:none}
+  #xy-fields{width:100%}
+  .xy-wrap{flex:1;width:auto;min-width:0}
+}
 </style>
 </head>
 <body>
 
-<div id="topbar">
+<header id="topbar">
   <div id="tb-left">
-    <span id="hdr-title">Text Manipulation Tool</span>
+    <h1 id="hdr-title">Text Manipulation Tool</h1>
     <span id="edition-badge">Universal</span>
   </div>
   <div id="tb-right">
@@ -177,15 +188,15 @@ body{
     <button class="tb-btn" id="btn-wrap" title="Toggle word wrap">Wrap</button>
     <button class="tb-btn" id="btn-dark" title="Toggle dark mode">🌙 Dark</button>
   </div>
-</div>
+</header>
 
-<nav id="sidebar">
+<nav id="sidebar" aria-label="Text operations">
   <div id="sb-search-wrap">
-    <input id="sb-search" type="text" placeholder="🔍 filter…" autocomplete="off" spellcheck="false">
+    <input id="sb-search" type="text" placeholder="🔍 filter…" aria-label="Filter operations" autocomplete="off" spellcheck="false">
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Edit</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Edit</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="insert" title="Prepend X and append Y to every non-empty line">Insert</button>
       <button class="sb-btn" data-action="replace" title="Replace all X with Y (Ctrl/⌘-click: eval Y as JS expression, i = match index)">Replace</button>
@@ -200,16 +211,16 @@ body{
   </div>
 
   <div class="sb-section">
-    <button class="sb-head danger"><span class="sb-arrow">▾</span>Delete</button>
+    <button class="sb-head danger" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Delete</button>
     <div class="sb-body">
       <button class="sb-btn danger" data-action="deleteBefore" title="Remove everything before and including the first X on each line">Before X</button>
-      <button class="sb-btn danger" data-action="deleteInBetween" title="Remove text between X and Y on each line">X … Y</button>
+      <button class="sb-btn danger" data-action="deleteInBetween" title="Remove the first X, the next Y and everything between them on each line">X … Y</button>
       <button class="sb-btn danger" data-action="deleteAfter" title="Remove everything after and including the last X on each line">After X</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Order</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Order</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="sortLines" title="Sort A→Z (Ctrl/⌘-click: sort Z→A)">Sort</button>
       <button class="sb-btn" data-action="reverseLines" title="Reverse line order">Reverse</button>
@@ -219,7 +230,7 @@ body{
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Case</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Case</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="uppercase" title="UPPER CASE">UPPER</button>
       <button class="sb-btn" data-action="lowercase" title="lower case">lower</button>
@@ -238,7 +249,7 @@ body{
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Clean</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Clean</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="uniqueLines" title="Remove duplicate lines (keep first occurrence)">Unique Lines</button>
       <button class="sb-btn" data-action="removeBlanks" title="Delete all empty lines">Remove Blanks</button>
@@ -248,14 +259,14 @@ body{
       <button class="sb-btn" data-action="sortList" title="Deduplicate + remove blanks + interleave lines">List Sorter</button>
       <button class="sb-btn" data-action="removeAccents" title="Remove diacritical marks (é→e, ñ→n, ü→u)">No Accents</button>
       <button class="sb-btn" data-action="removePunctuation" title="Remove all punctuation characters">No Punct.</button>
-      <button class="sb-btn" data-action="removeNumbers" title="Remove all digit characters 0–9">No Numbers</button>
+      <button class="sb-btn" data-action="removeNumbers" title="Remove all digit characters (0 to 9)">No Numbers</button>
       <button class="sb-btn" data-action="removeNonASCII" title="Remove characters with code point > 127">ASCII Only</button>
       <button class="sb-btn" data-action="dedupeWords" title="Remove duplicate words within each line">Dedupe Words</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Encode</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Encode</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="encodeURL" title="URL-encode (encodeURIComponent)">URL Encode</button>
       <button class="sb-btn" data-action="decodeURL" title="URL-decode (decodeURIComponent)">URL Decode</button>
@@ -263,14 +274,14 @@ body{
       <button class="sb-btn" data-action="base64Decode" title="Base64 decode">B64 Decode</button>
       <button class="sb-btn" data-action="htmlEncode" title="HTML entity encode (&amp;amp; &amp;lt; &amp;gt; &amp;quot;)">HTML Encode</button>
       <button class="sb-btn" data-action="htmlDecode" title="HTML entity decode back to characters">HTML Decode</button>
-      <button class="sb-btn" data-action="rot13" title="ROT13 cipher — rotate each letter 13 positions">ROT13</button>
+      <button class="sb-btn" data-action="rot13" title="ROT13 cipher: rotate each letter 13 positions">ROT13</button>
       <button class="sb-btn" data-action="hexEncode" title="Encode text bytes as hex pairs (e.g. 68 65 6c 6c 6f)">Hex Encode</button>
       <button class="sb-btn" data-action="hexDecode" title="Decode hex pairs back to text">Hex Decode</button>
       <button class="sb-btn" data-action="binaryEncode" title="Encode text bytes as 8-bit binary groups">Bin Encode</button>
       <button class="sb-btn" data-action="binaryDecode" title="Decode binary string back to text">Bin Decode</button>
       <button class="sb-btn" data-action="unicodeEscape" title="Escape characters to \uXXXX sequences">\u Escape</button>
       <button class="sb-btn" data-action="unicodeUnescape" title="Unescape \uXXXX sequences back to characters">\u Unescape</button>
-      <button class="sb-btn" data-action="jsonEscape" title="Escape string for embedding inside JSON (adds \" escapes etc.)">JSON Escape</button>
+      <button class="sb-btn" data-action="jsonEscape" title="Escape string for embedding inside JSON (adds \&quot; escapes etc.)">JSON Escape</button>
       <button class="sb-btn" data-action="jsonUnescape" title="Unescape a JSON-encoded string">JSON Unescape</button>
       <button class="sb-btn" data-action="morseEncode" title="Encode text to Morse code (· and −)">Morse Encode</button>
       <button class="sb-btn" data-action="morseDecode" title="Decode Morse code back to text">Morse Decode</button>
@@ -278,7 +289,7 @@ body{
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Hash</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Hash</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="md5Hash" title="MD5 hash (hex output)">MD5</button>
       <button class="sb-btn" data-action="sha1Hash" title="SHA-1 hash (hex output)">SHA-1</button>
@@ -288,7 +299,7 @@ body{
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Data</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Data</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="jsonFormat" title="Pretty-print JSON (indent size = X, default 2)">JSON Format</button>
       <button class="sb-btn" data-action="jsonMinify" title="Minify / compact JSON to one line">JSON Minify</button>
@@ -299,16 +310,16 @@ body{
       <button class="sb-btn" data-action="extractEmails" title="Extract all email addresses, one per line">Extract Emails</button>
       <button class="sb-btn" data-action="extractUrls" title="Extract all http/https URLs, one per line">Extract URLs</button>
       <button class="sb-btn" data-action="extractNumbers" title="Extract all numbers (integers and decimals), one per line">Extract Nums</button>
-      <button class="sb-btn" data-action="jwtDecode" title="Decode a JWT token — shows header &amp; payload as JSON">JWT Decode</button>
+      <button class="sb-btn" data-action="jwtDecode" title="Decode a JWT token: shows header &amp; payload as JSON">JWT Decode</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Generate</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Generate</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="loremIpsum" title="Generate X paragraphs of Lorem Ipsum (default 3)">Lorem Ipsum</button>
       <button class="sb-btn" data-action="uuidV4" title="Generate X UUID v4 values, one per line (default 1)">UUID v4</button>
-      <button class="sb-btn" data-action="randomNumbers" title="Generate X random integers from 0 to Y (default: 10 nums, 0–100)">Random Nums</button>
+      <button class="sb-btn" data-action="randomNumbers" title="Generate X random integers from 0 to Y (default: 10 numbers, 0 to 100)">Random Nums</button>
       <button class="sb-btn" data-action="numberSequence" title="Generate integer sequence from X to Y, one per line">Sequence</button>
       <button class="sb-btn" data-action="insertTimestamp" title="Insert current Unix timestamp (seconds since epoch)">Timestamp</button>
       <button class="sb-btn" data-action="insertDateTime" title="Insert current ISO 8601 date/time">Date / Time</button>
@@ -316,7 +327,7 @@ body{
   </div>
 
   <div class="sb-section">
-    <button class="sb-head"><span class="sb-arrow">▾</span>Nav</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Nav</button>
     <div class="sb-body">
       <button class="sb-btn" data-action="gotoLine" title="Move cursor to line number X">Go to Line</button>
       <button class="sb-btn" data-action="selectLine" title="Select the entire line at line number X">Select Line</button>
@@ -324,24 +335,24 @@ body{
   </div>
 </nav>
 
-<div id="main">
-  <textarea id="D" wrap="off" spellcheck="false"
+<main id="main">
+  <textarea id="D" wrap="off" aria-label="Text editor" spellcheck="false"
     placeholder="Paste or type text here, or drag &amp; drop a file…"></textarea>
   <div id="find-panel" hidden>
-    <input id="fp-find" placeholder="Find…" autocomplete="off" spellcheck="false">
-    <input id="fp-replace" placeholder="Replace with…" autocomplete="off" spellcheck="false">
+    <input id="fp-find" aria-label="Find" placeholder="Find…" autocomplete="off" spellcheck="false">
+    <input id="fp-replace" aria-label="Replace with" placeholder="Replace with…" autocomplete="off" spellcheck="false">
     <label class="fp-label"><input type="checkbox" id="fp-regex"> Regex</label>
     <label class="fp-label"><input type="checkbox" id="fp-case"> Case</label>
-    <button class="fp-btn" id="fp-prev" title="Previous match (Shift+Enter)">◀</button>
-    <button class="fp-btn" id="fp-next" title="Next match (Enter)">▶</button>
+    <button class="fp-btn" id="fp-prev" aria-label="Previous match" title="Previous match (Shift+Enter)">◀</button>
+    <button class="fp-btn" id="fp-next" aria-label="Next match" title="Next match (Enter)">▶</button>
     <button class="fp-btn" id="fp-repl-one">Replace</button>
     <button class="fp-btn" id="fp-repl-all">All</button>
     <span id="fp-count"></span>
-    <button class="fp-btn" id="fp-close" title="Close (Esc)">✕</button>
+    <button class="fp-btn" id="fp-close" aria-label="Close find panel" title="Close (Esc)">✕</button>
   </div>
-</div>
+</main>
 
-<div id="footer">
+<footer id="footer">
   <span id="status">Ready</span>
   <div id="xy-fields">
     <div class="xy-wrap">
@@ -353,10 +364,10 @@ body{
       <input id="Y" class="t" value="'\n'" spellcheck="false" autocomplete="off">
     </div>
   </div>
-  <span class="credit">by <a href="https://github.com/whatsdd" target="_blank">Rashid Saleem</a></span>
-</div>
+  <span class="credit"><a href="https://ahmadscience.github.io/TextManipulationTool/">Guide</a> · by <a href="https://github.com/whatsdd" target="_blank" rel="noopener">Rashid Saleem</a></span>
+</footer>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file-open" accept=".txt,.csv,.json,.md,.log,.xml,.html,.js,.ts,.css" style="display:none">
 
 <script>
@@ -375,7 +386,7 @@ function Y() { return Yin.value; }
 var _hist = [''], _hIdx = 0;
 
 function _record(v) {
-  if (_hist[_hIdx] === v) return;           // already the current tip — skip dup
+  if (_hist[_hIdx] === v) return;           // already the current tip, skip dup
   _hist = _hist.slice(0, _hIdx + 1);
   _hist.push(v);
   if (_hist.length > 100) _hist.shift();
@@ -386,10 +397,13 @@ function _record(v) {
 // Called BEFORE an operation to capture the current (e.g. just-typed) text.
 function pushHistory() { _record(D.value); }
 
+// Capture typing that no operation has recorded yet, so undo never loses it.
 function undo() {
+  _record(D.value);
   if (_hIdx > 0) { _hIdx--; D.value = _hist[_hIdx]; updateStatus(); _syncUndoBtns(); }
 }
 function redo() {
+  _record(D.value);
   if (_hIdx < _hist.length - 1) { _hIdx++; D.value = _hist[_hIdx]; updateStatus(); _syncUndoBtns(); }
 }
 function _syncUndoBtns() {
@@ -399,6 +413,12 @@ function _syncUndoBtns() {
 
 /* ── Core helpers ─────────────────────────────────────────────────────── */
 function getLines() { return D.value.split(/\r\n|\r|\n/); }
+// Most X operations are destructive or meaningless with an empty X.
+function needX() {
+  if (X() !== '') return true;
+  showToast('Set X first');
+  return false;
+}
 function setLines(lines) { D.value = lines.join('\n'); _record(D.value); updateStatus(); }
 function getVal() { return D.value; }
 function setVal(v) { D.value = v; _record(v); updateStatus(); }
@@ -435,9 +455,10 @@ function insertAtCursor(text) {
 /* ── toWords helper for case transforms ───────────────────────────────── */
 function toWords(s) {
   return s
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-    .split(/[\s_\-\.]+/)
+    .replace(/['’]/g, '')
+    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
+    .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .split(/[^\p{L}\p{M}\p{N}]+/u)
     .map(function(w) { return w.toLowerCase(); })
     .filter(Boolean);
 }
@@ -467,7 +488,7 @@ function parseCSV(text) {
 }
 
 /* ── Morse tables ─────────────────────────────────────────────────────── */
-var MENC = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+var MENC = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.','.':'.-.-.-',',':'--..--','?':'..--..',"'":'.----.','/':'-..-.','(':'-.--.',')':'-.--.-',':':'---...','=':'-...-','+':'.-.-.','-':'-....-','"':'.-..-.','@':'.--.-.'};
 var MDEC = {};
 Object.keys(MENC).forEach(function(k){ MDEC[MENC[k]] = k; });
 
@@ -526,18 +547,25 @@ function insert() {
 }
 
 function replace(e) {
+  if (!needX()) return;
   pushHistory();
   var isCmd = e && (e.ctrlKey || e.metaKey);
   if (!isCmd) {
     setVal(getVal().split(X()).join(Y()));
-  } else {
-    var parts = getVal().split(X());
-    for (var i = 1; i < parts.length; i++) {
-      parts[i] = eval(Y()) + parts[i]; // eslint-disable-line no-eval
-    }
-    setVal(parts.join(''));
+    return;
   }
+  var parts = getVal().split(X());
+  try {
+    var out = parts[0];
+    for (var n = 1; n < parts.length; n++) {
+      out += _evalY(n - 1) + parts[n];
+    }
+    setVal(out);
+  } catch (err) { showToast('Y is not a valid JS expression: ' + err.message); }
 }
+
+// Evaluates the user's own Y expression. i = zero-based match index.
+function _evalY(i) { return eval(Y()); } // eslint-disable-line no-eval, no-unused-vars
 
 function addLineNumbers() {
   pushHistory();
@@ -550,8 +578,8 @@ function joinLines() {
 }
 
 function splitByX() {
+  if (!needX()) return;
   pushHistory();
-  if (!X()) return;
   var result = [];
   getLines().forEach(function(l){
     l.split(X()).forEach(function(p){ result.push(p); });
@@ -560,11 +588,13 @@ function splitByX() {
 }
 
 function removeLinesWithX() {
+  if (!needX()) return;
   pushHistory();
   setLines(getLines().filter(function(l){ return !l.includes(X()); }));
 }
 
 function keepLinesWithX() {
+  if (!needX()) return;
   pushHistory();
   setLines(getLines().filter(function(l){ return l.includes(X()); }));
 }
@@ -586,6 +616,7 @@ function padLines() {
 
 /* ── Delete ───────────────────────────────────────────────────────────── */
 function deleteBefore() {
+  if (!needX()) return;
   pushHistory();
   setLines(getLines().map(function(l){
     var p = l.split(X()); if (p.length > 1) p.shift(); return p.join(X());
@@ -593,6 +624,7 @@ function deleteBefore() {
 }
 
 function deleteAfter() {
+  if (!needX()) return;
   pushHistory();
   setLines(getLines().map(function(l){
     var p = l.split(X()); if (p.length > 1) p.pop(); return p.join(X());
@@ -600,10 +632,12 @@ function deleteAfter() {
 }
 
 function deleteInBetween() {
+  if (X() === '' || Y() === '') { showToast('Set both X and Y first'); return; }
   pushHistory();
   setLines(getLines().map(function(l){
-    var xp = l.split(X()); var xx = xp.shift(); var rest = xp.join(X());
-    var yp = rest.split(Y()); yp.shift(); return xx + yp.join(Y());
+    var a = l.indexOf(X()); if (a < 0) return l;
+    var b = l.indexOf(Y(), a + X().length); if (b < 0) return l;
+    return l.slice(0, a) + l.slice(b + Y().length);
   }));
 }
 
@@ -611,8 +645,8 @@ function deleteInBetween() {
 function sortLines(e) {
   pushHistory();
   var lines = getLines().sort();
+  if (e && (e.ctrlKey || e.metaKey)) lines.reverse();
   setLines(lines);
-  if (e && (e.ctrlKey || e.metaKey)) reverseLines(true);
 }
 
 function reverseLines(skipHistory) {
@@ -632,7 +666,7 @@ function shuffleLines() {
 
 function reverseEachLine() {
   pushHistory();
-  setLines(getLines().map(function(l){ return l.split('').reverse().join(''); }));
+  setLines(getLines().map(function(l){ return Array.from(l).reverse().join(''); }));
 }
 
 /* ── Case ─────────────────────────────────────────────────────────────── */
@@ -641,14 +675,14 @@ function lowercase()  { pushHistory(); setVal(getVal().toLowerCase()); }
 
 function titleCase() {
   pushHistory();
-  setVal(getVal().replace(/\w\S*/g, function(w){
-    return w.charAt(0).toUpperCase() + w.substr(1).toLowerCase();
+  setVal(getVal().replace(/[\p{L}\p{N}_]\S*/gu, function(w){
+    return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
   }));
 }
 
 function sentenceCase() {
   pushHistory();
-  setVal(getVal().toLowerCase().replace(/(^\s*\w|[.?!]\s+\w)/g, function(c){
+  setVal(getVal().toLowerCase().replace(/(^\s*|[.?!]\s+)[\p{L}\p{N}]/gu, function(c){
     return c.toUpperCase();
   }));
 }
@@ -690,15 +724,15 @@ function dotCase() {
 
 function alternatingCase() {
   pushHistory();
-  var up = true;
-  setVal(getVal().replace(/[a-zA-Z]/g, function(c){
+  var up = false;
+  setVal(getVal().replace(/\p{L}/gu, function(c){
     var r = up ? c.toUpperCase() : c.toLowerCase(); up = !up; return r;
   }));
 }
 
 function inverseCase() {
   pushHistory();
-  setVal(getVal().replace(/[a-zA-Z]/g, function(c){
+  setVal(getVal().replace(/\p{L}/gu, function(c){
     return c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase();
   }));
 }
@@ -707,8 +741,8 @@ function slugify() {
   pushHistory();
   setLines(getLines().map(function(l){
     return l.normalize('NFD').replace(/[̀-ͯ]/g,'')
-      .toLowerCase().replace(/[^a-z0-9\s-]/g,'').trim()
-      .replace(/[\s-]+/g,'-');
+      .toLowerCase().replace(/['’]/g,'')
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   }));
 }
 
@@ -742,9 +776,8 @@ function removeHTMLTags() {
 }
 
 function sortList() {
-  uniqueLines();
-  removeBlanks();
-  var lines = getLines();
+  pushHistory();
+  var lines = Array.from(new Set(getLines())).filter(function(l){ return l !== ''; });
   var r = [];
   for (var i=0;i<lines.length;i++){
     r.push(i%2===0 ? lines[i/2] : lines[lines.length-(i-1)/2-1]);
@@ -754,12 +787,12 @@ function sortList() {
 
 function removeAccents() {
   pushHistory();
-  setVal(getVal().normalize('NFD').replace(/[̀-ͯ]/g,''));
+  setVal(getVal().normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC'));
 }
 
 function removePunctuation() {
   pushHistory();
-  setVal(getVal().replace(/[^\w\s]|_/g,''));
+  setVal(getVal().replace(/[^\p{L}\p{M}\p{N}\s]/gu,''));
 }
 
 function removeNumbers() {
@@ -785,7 +818,16 @@ function dedupeWords() {
 }
 
 /* ── Encode ───────────────────────────────────────────────────────────── */
-function encodeURL() { pushHistory(); setVal(encodeURIComponent(getVal())); }
+function encodeURL() {
+  pushHistory();
+  try { setVal(encodeURIComponent(getVal())); }
+  catch(e) { showToast('URL encode failed: text contains a broken character'); }
+}
+
+// Strict UTF-8: invalid bytes throw instead of silently becoming U+FFFD.
+function bytesToText(bytes) {
+  return new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(new Uint8Array(bytes));
+}
 
 function decodeURL() {
   pushHistory();
@@ -808,7 +850,7 @@ function base64Decode() {
     var bin = atob(getVal());
     var bytes = new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-    setVal(new TextDecoder().decode(bytes));
+    setVal(bytesToText(bytes));
   } catch(e) { showToast('Base64 decode failed: invalid input'); }
 }
 
@@ -840,9 +882,9 @@ function hexEncode() {
 function hexDecode() {
   pushHistory();
   try {
-    var pairs = getVal().trim().split(/\s+/);
-    var bytes = new Uint8Array(pairs.map(function(p){ return parseInt(p,16); }));
-    setVal(new TextDecoder().decode(bytes));
+    var hex = getVal().replace(/0x/gi,'').replace(/[\s,:]+/g,'');
+    if (hex.length % 2 || /[^0-9a-f]/i.test(hex)) throw new Error('invalid');
+    setVal(bytesToText((hex.match(/../g) || []).map(function(p){ return parseInt(p,16); })));
   } catch(e) { showToast('Hex decode failed: invalid input'); }
 }
 
@@ -855,9 +897,9 @@ function binaryEncode() {
 function binaryDecode() {
   pushHistory();
   try {
-    var groups = getVal().trim().split(/\s+/);
-    var bytes = new Uint8Array(groups.map(function(g){ return parseInt(g,2); }));
-    setVal(new TextDecoder().decode(bytes));
+    var bits = getVal().replace(/\s+/g,'');
+    if (bits.length % 8 || /[^01]/.test(bits)) throw new Error('invalid');
+    setVal(bytesToText((bits.match(/.{8}/g) || []).map(function(g){ return parseInt(g,2); })));
   } catch(e) { showToast('Binary decode failed: invalid input'); }
 }
 
@@ -873,9 +915,10 @@ function unicodeEscape() {
 
 function unicodeUnescape() {
   pushHistory();
-  setVal(getVal()
-    .replace(/\\u\{([0-9a-fA-F]+)\}/g, function(_,h){ return String.fromCodePoint(parseInt(h,16)); })
-    .replace(/\\u([0-9a-fA-F]{4})/g, function(_,h){ return String.fromCharCode(parseInt(h,16)); }));
+  setVal(getVal().replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g, function(m, big, four){
+    var cp = parseInt(big || four, 16);
+    return cp > 0x10FFFF ? m : String.fromCodePoint(cp);
+  }));
 }
 
 function jsonEscape() {
@@ -885,25 +928,31 @@ function jsonEscape() {
 
 function jsonUnescape() {
   pushHistory();
-  try { setVal(JSON.parse('"'+getVal().replace(/"/g,'\\"')+'"')); }
+  // Leave existing escapes alone; escape only bare quotes and raw line breaks.
+  var raw = {'"':'\\"', '\n':'\\n', '\r':'\\r', '\t':'\\t'};
+  var body = getVal().replace(/\\[\s\S]|["\n\r\t]/g, function(m){ return raw[m] || m; });
+  try { setVal(JSON.parse('"'+body+'"')); }
   catch(e) { showToast('JSON unescape failed: check input'); }
 }
 
 function morseEncode() {
   pushHistory();
-  setVal(getVal().toUpperCase().split('').map(function(c){
-    if(c===' ') return '/';
-    return MENC[c] !== undefined ? MENC[c] : c;
-  }).join(' '));
+  setLines(getLines().map(function(l){
+    return l.trim().toUpperCase().split(/\s+/).map(function(word){
+      return Array.from(word).map(function(c){ return MENC[c] !== undefined ? MENC[c] : c; }).join(' ');
+    }).join(' / ');
+  }));
 }
 
 function morseDecode() {
   pushHistory();
-  setVal(getVal().split(' / ').map(function(word){
-    return word.split(' ').map(function(code){
-      return MDEC[code] !== undefined ? MDEC[code] : code;
-    }).join('');
-  }).join(' '));
+  setLines(getLines().map(function(l){
+    return l.trim().split(/\s*\/\s*/).map(function(word){
+      return word.split(/\s+/).map(function(code){
+        return MDEC[code] !== undefined ? MDEC[code] : code;
+      }).join('');
+    }).join(' ');
+  }));
 }
 
 /* ── Hash ─────────────────────────────────────────────────────────────── */
@@ -913,15 +962,15 @@ function md5Hash() {
 }
 
 function _webCryptoHash(algo) {
+  if (!window.crypto || !crypto.subtle) { showToast('SHA hashes need HTTPS or a local file'); return; }
   pushHistory();
   var v = getVal();
   statusEl.textContent = 'Hashing…';
-  var buf = new TextEncoder().encode(v);
-  crypto.subtle.digest(algo, buf).then(function(hashBuf){
-    var hex = Array.from(new Uint8Array(hashBuf))
-      .map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
-    setVal(hex);
-  }).catch(function(e){ showToast('Hash failed: '+e.message); });
+  crypto.subtle.digest(algo, new TextEncoder().encode(v)).then(function(hashBuf){
+    if (getVal() !== v) { showToast('Text changed while hashing, try again'); return; }
+    setVal(Array.from(new Uint8Array(hashBuf))
+      .map(function(b){ return b.toString(16).padStart(2,'0'); }).join(''));
+  }).catch(function(e){ updateStatus(); showToast('Hash failed: '+e.message); });
 }
 
 function sha1Hash()   { _webCryptoHash('SHA-1'); }
@@ -956,57 +1005,73 @@ function csvToJson() {
   setVal(JSON.stringify(result, null, 2));
 }
 
+// Parse a JSON array of objects; columns are the union of keys across all rows.
+function parseJsonRows() {
+  var data = JSON.parse(getVal());
+  if (!Array.isArray(data) || data.length === 0) throw new Error('Expected non-empty JSON array');
+  var keys = new Set();
+  data.forEach(function(row){
+    if (row === null || typeof row !== 'object' || Array.isArray(row)) throw new Error('Every item must be an object');
+    Object.keys(row).forEach(function(k){ keys.add(k); });
+  });
+  keys = Array.from(keys);
+  return [keys].concat(data.map(function(row){
+    return keys.map(function(k){
+      var v = row[k];
+      return v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+    });
+  }));
+}
+
+function toMarkdownTable(rows) {
+  var width = Math.max.apply(null, rows.map(function(r){ return r.length; }));
+  function line(r) {
+    var cells = [];
+    for (var i = 0; i < width; i++) {
+      cells.push((r[i] === undefined ? '' : r[i]).replace(/\|/g,'\\|').replace(/\r\n|\r|\n/g,'<br>'));
+    }
+    return '| ' + cells.join(' | ') + ' |';
+  }
+  return [line(rows[0]), line(new Array(width).fill('---'))].concat(rows.slice(1).map(line)).join('\n');
+}
+
 function jsonToCsv() {
   pushHistory();
   try {
-    var data = JSON.parse(getVal());
-    if(!Array.isArray(data)||data.length===0) throw new Error('Expected non-empty JSON array');
-    var keys = Object.keys(data[0]);
-    function esc(v){ var s=String(v==null?'':v); return(s.includes(',')||s.includes('"')||s.includes('\n'))?'"'+s.replace(/"/g,'""')+'"':s; }
-    var lines = [keys.join(',')];
-    data.forEach(function(row){ lines.push(keys.map(function(k){ return esc(row[k]); }).join(',')); });
-    setVal(lines.join('\n'));
+    setVal(parseJsonRows().map(function(r){
+      return r.map(function(s){ return /[",\r\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }).join(',');
+    }).join('\n'));
   } catch(e) { showToast('JSON→CSV failed: '+e.message); }
 }
 
 function jsonToTable() {
   pushHistory();
-  try {
-    var data = JSON.parse(getVal());
-    if(!Array.isArray(data)||data.length===0) throw new Error('Expected non-empty JSON array');
-    var keys = Object.keys(data[0]);
-    var lines = ['| '+keys.join(' | ')+' |', '| '+keys.map(function(){ return '---'; }).join(' | ')+' |'];
-    data.forEach(function(row){
-      lines.push('| '+keys.map(function(k){ return String(row[k]!=null?row[k]:''); }).join(' | ')+' |');
-    });
-    setVal(lines.join('\n'));
-  } catch(e) { showToast('JSON→Table failed: '+e.message); }
+  try { setVal(toMarkdownTable(parseJsonRows())); }
+  catch(e) { showToast('JSON→Table failed: '+e.message); }
 }
 
 function csvToTable() {
   pushHistory();
   var rows = parseCSV(getVal());
-  if(rows.length===0) return;
-  var lines = ['| '+rows[0].join(' | ')+' |', '| '+rows[0].map(function(){ return '---'; }).join(' | ')+' |'];
-  rows.slice(1).forEach(function(row){ lines.push('| '+row.join(' | ')+' |'); });
-  setVal(lines.join('\n'));
+  if (rows.length) setVal(toMarkdownTable(rows));
 }
 
 function extractEmails() {
   pushHistory();
-  var m = getVal().match(/[\w.+\-]+@[\w\-]+\.[\w.]{2,}/g) || [];
+  var m = getVal().match(/[\w.+\-]+@(?:[\w\-]+\.)+[a-zA-Z]{2,}/g) || [];
   setVal(Array.from(new Set(m)).join('\n'));
 }
 
 function extractUrls() {
   pushHistory();
   var m = getVal().match(/https?:\/\/[^\s"'<>)\]]+/g) || [];
+  m = m.map(function(u){ return u.replace(/[.,;:!?]+$/, ''); });
   setVal(Array.from(new Set(m)).join('\n'));
 }
 
 function extractNumbers() {
   pushHistory();
-  var m = getVal().match(/-?\d+\.?\d*/g) || [];
+  var m = getVal().match(/(?<![\d\p{L}])-?\d+(?:\.\d+)?|\d+(?:\.\d+)?/gu) || [];
   setVal(m.join('\n'));
 }
 
@@ -1014,7 +1079,7 @@ function jwtDecode() {
   pushHistory();
   function b64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; try{ var b=atob(s); var bytes=new Uint8Array(b.length); for(var i=0;i<b.length;i++) bytes[i]=b.charCodeAt(i); return new TextDecoder().decode(bytes); } catch(e){ return s; } }
   var parts = getVal().trim().split('.');
-  if(parts.length!==3){ showToast('Not a valid JWT — expected 3 dot-separated parts'); return; }
+  if(parts.length!==3){ showToast('Not a valid JWT: expected 3 dot-separated parts'); return; }
   try {
     var hdr = JSON.parse(b64u(parts[0]));
     var pay = JSON.parse(b64u(parts[1]));
@@ -1023,8 +1088,16 @@ function jwtDecode() {
 }
 
 /* ── Generate ─────────────────────────────────────────────────────────── */
+var MAX_GEN = 100000;  // a typo in X must not freeze the tab
+function genCount(def) {
+  var n = parseInt(X(), 10) || def;
+  if (n > 0 && n <= MAX_GEN) return n;
+  showToast('X must be between 1 and ' + MAX_GEN);
+  return 0;
+}
+
 function loremIpsum() {
-  var n = parseInt(X(),10)||3;
+  var n = genCount(3); if (!n) return;
   var paras = [];
   for(var p=0;p<n;p++){
     var sents=[];
@@ -1039,7 +1112,7 @@ function loremIpsum() {
 }
 
 function uuidV4() {
-  var n = parseInt(X(),10)||1;
+  var n = genCount(1); if (!n) return;
   var uuids = [];
   for(var i=0;i<n;i++){
     var a=new Uint8Array(16); crypto.getRandomValues(a);
@@ -1051,9 +1124,10 @@ function uuidV4() {
 }
 
 function randomNumbers() {
-  var count = parseInt(X(),10)||10;
+  var count = genCount(10); if (!count) return;
   var max   = parseInt(Y(),10);
   if(isNaN(max)) max=100;
+  if(max<0){ showToast('Y must be 0 or more'); return; }
   var r=[];
   for(var i=0;i<count;i++) r.push(String(Math.floor(Math.random()*(max+1))));
   insertAtCursor(r.join('\n'));
@@ -1062,6 +1136,7 @@ function randomNumbers() {
 function numberSequence() {
   var from=parseInt(X(),10), to=parseInt(Y(),10);
   if(isNaN(from)||isNaN(to)){ showToast('Set X = start and Y = end'); return; }
+  if(Math.abs(to-from)>=MAX_GEN){ showToast('Sequence is limited to '+MAX_GEN+' numbers'); return; }
   var r=[], step=from<=to?1:-1;
   for(var n=from; from<=to?n<=to:n>=to; n+=step) r.push(String(n));
   insertAtCursor(r.join('\n'));
@@ -1071,18 +1146,23 @@ function insertTimestamp() { insertAtCursor(String(Math.floor(Date.now()/1000)))
 function insertDateTime()  { insertAtCursor(new Date().toISOString()); }
 
 /* ── Nav ──────────────────────────────────────────────────────────────── */
+function scrollToLine(n) {
+  var lh = parseFloat(getComputedStyle(D).lineHeight) || 19;
+  D.scrollTop = Math.max(0, (n - 5) * lh);
+}
+
 function gotoLine() {
   var lines=getLines(), n=parseInt(X(),10);
-  if(isNaN(n)||n<1||n>lines.length){ showToast('Line '+n+' out of range (1–'+lines.length+')'); return; }
+  if(isNaN(n)||n<1||n>lines.length){ showToast('X must be a line number from 1 to '+lines.length); return; }
   var pos=0; for(var i=0;i<n-1;i++) pos+=lines[i].length+1;
-  D.focus(); D.setSelectionRange(pos,pos);
+  D.focus(); D.setSelectionRange(pos,pos); scrollToLine(n);
 }
 
 function selectLine() {
   var lines=getLines(), n=parseInt(X(),10);
-  if(isNaN(n)||n<1||n>lines.length){ showToast('Line '+n+' out of range (1–'+lines.length+')'); return; }
+  if(isNaN(n)||n<1||n>lines.length){ showToast('X must be a line number from 1 to '+lines.length); return; }
   var pos=0; for(var i=0;i<n-1;i++) pos+=lines[i].length+1;
-  D.focus(); D.setSelectionRange(pos, pos+lines[n-1].length);
+  D.focus(); D.setSelectionRange(pos, pos+lines[n-1].length); scrollToLine(n);
 }
 
 /* ── Action dispatch map ──────────────────────────────────────────────── */
@@ -1187,6 +1267,7 @@ document.querySelectorAll('.sb-head').forEach(function(head) {
     var isOpen = body.style.display !== 'none';
     body.style.display = isOpen ? 'none' : '';
     arrow.textContent = isOpen ? '▸' : '▾';
+    this.setAttribute('aria-expanded', String(!isOpen));
   });
 });
 
@@ -1205,6 +1286,7 @@ document.getElementById('sb-search').addEventListener('input', function() {
     if (q && any) {
       sec.querySelector('.sb-body').style.display = '';
       sec.querySelector('.sb-arrow').textContent = '▾';
+      sec.querySelector('.sb-head').setAttribute('aria-expanded', 'true');
     }
   });
 });
@@ -1225,7 +1307,10 @@ function _fpRegex() {
 function _fpUpdate() {
   _fpMatches = [];
   var re = _fpRegex();
-  if (!re) { document.getElementById('fp-count').textContent=''; return; }
+  if (!re) {
+    document.getElementById('fp-count').textContent = document.getElementById('fp-find').value ? 'Invalid regex' : '';
+    return;
+  }
   var text = D.value, m;
   while ((m = re.exec(text)) !== null) {
     _fpMatches.push({s: m.index, e: m.index+m[0].length});
@@ -1234,27 +1319,41 @@ function _fpUpdate() {
   document.getElementById('fp-count').textContent = _fpMatches.length + ' match' + (_fpMatches.length!==1?'es':'');
 }
 
-function _fpNav(dir) {
+// keepFocus: stay in the find box so a second Enter cannot overwrite the match.
+function _fpNav(dir, keepFocus) {
   _fpUpdate();
   if (_fpMatches.length===0) return;
+  if (_fpIdx < 0 && dir < 0) _fpIdx = 0;
   _fpIdx = (_fpIdx + dir + _fpMatches.length) % _fpMatches.length;
   var m = _fpMatches[_fpIdx];
   D.focus(); D.setSelectionRange(m.s, m.e);
-  var lh = parseFloat(getComputedStyle(D).lineHeight)||19;
-  D.scrollTop = (D.value.substring(0,m.s).split('\n').length - 5) * lh;
+  scrollToLine(D.value.substring(0,m.s).split('\n').length);
+  if (keepFocus) document.getElementById('fp-find').focus();
+}
+
+// Replacement text for one match. $1, $& and $<name> work in regex mode only.
+function _fpExpand(m) {
+  var repl = document.getElementById('fp-replace').value;
+  if (!document.getElementById('fp-regex').checked) return repl;
+  return repl.replace(/\$(\$|&|\d{1,2}|<([^>]+)>)/g, function(all, k, name) {
+    if (k === '$') return '$';
+    if (k === '&') return m[0];
+    if (name) return m.groups ? (m.groups[name] || '') : all;
+    return +k > 0 && +k < m.length ? (m[+k] || '') : all;
+  });
 }
 
 function _fpReplaceOne() {
   _fpUpdate();
   var re = _fpRegex(); if(!re) return;
-  var repl = document.getElementById('fp-replace').value;
   var text = D.value, m;
   re.lastIndex = D.selectionStart;
   if ((m = re.exec(text)) !== null) {
     pushHistory();
+    var repl = _fpExpand(m);
     D.value = text.substring(0,m.index) + repl + text.substring(m.index+m[0].length);
     _record(D.value);
-    D.setSelectionRange(m.index, m.index+repl.length);
+    D.setSelectionRange(m.index+repl.length, m.index+repl.length);
     updateStatus(); _fpUpdate();
   } else {
     _fpNav(1);
@@ -1264,16 +1363,22 @@ function _fpReplaceOne() {
 function _fpReplaceAll() {
   var re = _fpRegex(); if(!re) return;
   pushHistory();
-  var repl = document.getElementById('fp-replace').value;
-  setVal(D.value.replace(re, repl));
+  var text = D.value, out = '', last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    out += text.substring(last, m.index) + _fpExpand(m);
+    last = m.index + m[0].length;
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  setVal(out + text.substring(last));
   _fpUpdate();
 }
 
 function openFind(withReplace) {
   var panel = document.getElementById('find-panel');
-  var fpRepl = document.getElementById('fp-replace');
   panel.hidden = false;
-  fpRepl.style.display = withReplace ? '' : 'none';
+  ['fp-replace','fp-repl-one','fp-repl-all'].forEach(function(id){
+    document.getElementById(id).style.display = withReplace ? '' : 'none';
+  });
   document.getElementById('fp-find').focus();
   _fpUpdate();
 }
@@ -1290,16 +1395,19 @@ document.getElementById('fp-repl-all').addEventListener('click', _fpReplaceAll);
 document.getElementById('fp-close').addEventListener('click', closeFind);
 document.getElementById('fp-find').addEventListener('input', function(){ _fpIdx=-1; _fpUpdate(); });
 document.getElementById('fp-find').addEventListener('keydown', function(e){
-  if(e.key==='Enter'){ e.shiftKey?_fpNav(-1):_fpNav(1); e.preventDefault(); }
-  if(e.key==='Escape') closeFind();
+  if(e.key==='Enter'){ _fpNav(e.shiftKey ? -1 : 1, true); e.preventDefault(); }
+});
+['fp-regex','fp-case'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', function(){ _fpIdx=-1; _fpUpdate(); });
 });
 
 /* ── File handling ────────────────────────────────────────────────────── */
-D.addEventListener('dragover', function(e){ e.preventDefault(); D.style.outline='2px dashed var(--accent)'; });
+D.addEventListener('dragover', function(e){ if(!Array.from(e.dataTransfer.types).includes('Files')) return; e.preventDefault(); D.style.outline='2px dashed var(--accent)'; });
 D.addEventListener('dragleave', function(){ D.style.outline=''; });
 D.addEventListener('drop', function(e){
-  e.preventDefault(); D.style.outline='';
-  var file = e.dataTransfer.files[0]; if(!file) return;
+  D.style.outline='';
+  var file = e.dataTransfer.files[0]; if(!file) return;  // let dragged text drop normally
+  e.preventDefault();
   var reader = new FileReader();
   reader.onload = function(ev){ pushHistory(); setVal(ev.target.result); showToast('Loaded: '+file.name); };
   reader.readAsText(file);
@@ -1321,15 +1429,14 @@ document.getElementById('btn-save').addEventListener('click', function(){
   var blob = new Blob([getVal()],{type:'text/plain'});
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download='text.txt'; a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
 });
 
 document.getElementById('btn-copy').addEventListener('click', function(){
+  function fallback(){ D.select(); showToast(document.execCommand('copy') ? 'Copied!' : 'Copy failed: press Ctrl/⌘+C'); }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(getVal()).then(function(){ showToast('Copied to clipboard!'); });
-  } else {
-    D.select(); document.execCommand('copy'); showToast('Copied!');
-  }
+    navigator.clipboard.writeText(getVal()).then(function(){ showToast('Copied to clipboard!'); }, fallback);
+  } else { fallback(); }
 });
 
 document.getElementById('btn-clear').addEventListener('click', function(){
@@ -1368,12 +1475,18 @@ document.getElementById('btn-find').addEventListener('click', function(){
 });
 
 /* ── Tab key in textarea ──────────────────────────────────────────────── */
+// Escape, then Tab, leaves the editor so keyboard users are never trapped.
+var _tabLeaves = false;
+D.addEventListener('blur', function(){ _tabLeaves = false; });
 D.addEventListener('keydown', function(e){
-  if(e.key==='Tab'){
-    e.preventDefault();
+  if(e.key==='Escape'){ _tabLeaves = true; return; }
+  if(e.key!=='Tab'){ if(e.key!=='Shift') _tabLeaves = false; return; }
+  if(!_tabLeaves && !e.shiftKey && !e.ctrlKey && !e.altKey){
+    e.preventDefault(); pushHistory();
     var s=D.selectionStart, en=D.selectionEnd;
     D.value = D.value.substring(0,s)+'\t'+D.value.substring(en);
     D.selectionStart = D.selectionEnd = s+1;
+    _record(D.value); updateStatus();
   }
 });
 
@@ -1381,22 +1494,33 @@ D.addEventListener('keydown', function(e){
 D.addEventListener('select', updateStatus);
 D.addEventListener('click', updateStatus);
 D.addEventListener('keyup', updateStatus);
-D.addEventListener('input', updateStatus);
+var _typeTimer;
+D.addEventListener('input', function(){
+  updateStatus();
+  document.getElementById('btn-undo').disabled = false;
+  clearTimeout(_typeTimer);
+  _typeTimer = setTimeout(pushHistory, 500);  // one undo step per pause in typing
+});
 
 /* ── Global keyboard shortcuts ───────────────────────────────────────── */
 document.addEventListener('keydown', function(e){
   var mod = e.ctrlKey || e.metaKey;
-  if(!mod) return;
-  if(e.key==='z'&&!e.shiftKey){ e.preventDefault(); undo(); }
-  else if((e.key==='z'&&e.shiftKey)||e.key==='y'){ e.preventDefault(); redo(); }
-  else if(e.key==='s'){ e.preventDefault(); document.getElementById('btn-save').click(); }
-  else if(e.key==='f'){ e.preventDefault(); openFind(false); }
-  else if(e.key==='h'){ e.preventDefault(); openFind(true); }
-  else if(e.key==='C'&&e.shiftKey){ e.preventDefault(); document.getElementById('btn-copy').click(); }
+  if(!mod || e.altKey) return;
+  var k = e.key.toLowerCase();  // Shift and Caps Lock make e.key upper case
+  // Other text boxes keep their own native undo and redo.
+  var inOther = e.target.tagName==='INPUT' && e.target.type!=='checkbox';
+  if(k==='z' || (k==='y' && !e.shiftKey)){
+    if(inOther) return;
+    e.preventDefault(); (k==='y' || e.shiftKey) ? redo() : undo();
+  }
+  else if(e.shiftKey){ if(k==='c'){ e.preventDefault(); document.getElementById('btn-copy').click(); } }
+  else if(k==='s'){ e.preventDefault(); document.getElementById('btn-save').click(); }
+  else if(k==='f'){ e.preventDefault(); openFind(false); }
+  else if(k==='h'){ e.preventDefault(); openFind(true); }
 });
 
 document.addEventListener('keydown', function(e){
-  if(e.key==='Escape') closeFind();
+  if(e.key==='Escape' && !document.getElementById('find-panel').hidden) closeFind();
 });
 
 /* ── Init ─────────────────────────────────────────────────────────────── */

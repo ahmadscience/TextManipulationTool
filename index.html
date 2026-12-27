@@ -1,11 +1,515 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Text Manipulation Tool</title>
-  <meta http-equiv="refresh" content="0; url=TextManipulationTool.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Manipulation Tool: 79 Free Text Operations, No Upload</title>
+<meta name="description" content="Free browser tool with 79 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.">
+<link rel="canonical" href="https://ahmadscience.github.io/TextManipulationTool/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text Manipulation Tool: 79 Free Text Operations, No Upload">
+<meta property="og:description" content="Free browser tool with 79 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.">
+<meta property="og:url" content="https://ahmadscience.github.io/TextManipulationTool/">
+<meta property="og:image" content="https://ahmadscience.github.io/TextManipulationTool/tool.PNG">
+<meta property="og:image:alt" content="The tool with its list of operations on the left and a text editor on the right">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Text Manipulation Tool",
+ "url": "https://ahmadscience.github.io/TextManipulationTool/TextManipulationTool.html",
+ "description": "Free browser tool with 79 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "license": "https://opensource.org/license/mit",
+ "image": "https://ahmadscience.github.io/TextManipulationTool/tool.PNG",
+ "author": {
+  "@type": "Person",
+  "name": "Rashid Saleem",
+  "url": "https://github.com/whatsdd"
+ },
+ "sameAs": "https://github.com/ahmadscience/TextManipulationTool"
+}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f5f5f7;--line:#d1d1d6;--text:#1d1d1f;--dim:#5f5f64;--accent:#0066cc}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1e;--soft:#2c2c2e;--line:#48484a;--text:#f2f2f7;--dim:#c7c7cc;--accent:#6cb4ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding-top:48px}
+h1{font-size:2.2rem;line-height:1.2;margin:0 0 12px}
+h2{margin:48px 0 8px}h3{margin:32px 0 4px}
+a{color:var(--accent)}
+.cta{display:inline-block;background:#0066cc;color:#fff;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;margin:8px 14px 8px 0}
+nav a{display:inline-block;margin-right:14px;padding:4px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-top:24px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child{width:120px}td:nth-child(2){width:34%}
+pre,code{font-family:Menlo,Consolas,monospace;font-size:13px}
+pre{margin:0;padding:6px 8px;background:var(--soft);border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;white-space:pre-wrap}
+.param{display:inline-block;margin:4px 12px 0 0;color:var(--dim)}.varies{color:var(--dim)}
+footer{margin-top:56px;padding-bottom:40px;color:var(--dim);font-size:14px}
+@media (max-width:600px){
+table{min-width:0}thead{display:none}
+table,tbody,tr,th,td{display:block}
+tr{padding:12px 0;border-bottom:1px solid var(--line)}
+th,td,th:first-child,td:nth-child(2){border:0;padding:2px 0;width:auto}
+td:nth-child(3):not(.varies)::before{content:"Input";color:var(--dim)}
+td:nth-child(4)::before{content:"Result";color:var(--dim)}
+}
+</style>
 </head>
 <body>
-  <p>Loading… <a href="TextManipulationTool.html">Click here if not redirected</a></p>
+<header>
+<h1>Text Manipulation Tool</h1>
+<p>A free browser tool that edits, cleans and converts text. Paste your text, click one of 79 operations, and the result replaces it in the editor. There is no account, and your text is never uploaded.</p>
+<p><a class="cta" href="TextManipulationTool.html">Open the tool</a> <a href="TextManipulationTool.html" download>Download for offline use</a></p>
+<img src="tool.PNG" width="1200" height="630" alt="The tool with its list of operations on the left and a text editor on the right">
+</header>
+<main>
+<h2 id="how">How to use it</h2>
+<ol>
+<li>Paste or type text in the editor, or drop a file on it.</li>
+<li>Fill in X and Y at the bottom if the operation needs them. X is usually the text to look for.</li>
+<li>Click an operation. Press Ctrl+Z (⌘Z on a Mac) to undo it.</li>
+</ol>
+<h2 id="tasks">Common tasks</h2>
+<h3>Remove duplicate lines</h3>
+<p>Paste the list and click <b>Trim</b>, then <b>Unique Lines</b>. Trimming first matters because "apple" and "apple " with a trailing space count as different lines. The first copy of each line stays, in its original position.</p>
+<h3>Turn a column into a comma-separated list</h3>
+<p>Set X to a comma and a space, then click <b>Join Lines</b>. To quote each value for SQL, first set both X and Y to a single quote and click <b>Insert</b>.</p>
+<h3>Convert CSV to JSON</h3>
+<p>Paste CSV with column names in the first row and click <b>CSV → JSON</b>. Quoted fields can contain commas, quotes and line breaks. Every value is kept as text, so a postcode such as 01234 keeps its leading zero.</p>
+<h2 id="operations">All 79 operations</h2>
+<p>Each example below is run through the tool by an automated test, so the result shown is the result you get.</p>
+<nav aria-label="Operation groups"><a href="#edit">Edit</a> <a href="#delete">Delete</a> <a href="#order">Order</a> <a href="#case">Case</a> <a href="#clean">Clean</a> <a href="#encode">Encode</a> <a href="#hash">Hash</a> <a href="#data">Data</a> <a href="#generate">Generate</a> <a href="#navigate">Nav</a></nav>
+<section id="edit">
+<h3>Edit (9)</h3>
+<p>Line-by-line editing. X and Y are the two boxes at the bottom of the tool.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Edit operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="insert"><th scope="row">Insert</th><td>Add X before and Y after every non-empty line.</td><td><pre class="in">
+apple
+pear</pre><span class="param">X = <code class="x">'</code></span><span class="param">Y = <code class="y">',</code></span></td><td><pre class="out">
+'apple',
+'pear',</pre></td></tr>
+<tr data-op="replace"><th scope="row">Replace</th><td>Replace every X with Y. Matching is case-sensitive.</td><td><pre class="in">
+red car, red bus</pre><span class="param">X = <code class="x">red</code></span><span class="param">Y = <code class="y">blue</code></span></td><td><pre class="out">
+blue car, blue bus</pre></td></tr>
+<tr data-op="addLineNumbers"><th scope="row">Number Lines</th><td>Number each line.</td><td><pre class="in">
+apple
+pear</pre></td><td><pre class="out">
+1. apple
+2. pear</pre></td></tr>
+<tr data-op="joinLines"><th scope="row">Join Lines</th><td>Join all lines into one, with X between them.</td><td><pre class="in">
+a
+b
+c</pre><span class="param">X = <code class="x">, </code></span></td><td><pre class="out">
+a, b, c</pre></td></tr>
+<tr data-op="splitByX"><th scope="row">Split by X</th><td>Start a new line at every X.</td><td><pre class="in">
+a, b, c</pre><span class="param">X = <code class="x">, </code></span></td><td><pre class="out">
+a
+b
+c</pre></td></tr>
+<tr data-op="removeLinesWithX"><th scope="row">Remove w/ X</th><td>Delete every line that contains X.</td><td><pre class="in">
+ok
+error 1
+ok 2</pre><span class="param">X = <code class="x">error</code></span></td><td><pre class="out">
+ok
+ok 2</pre></td></tr>
+<tr data-op="keepLinesWithX"><th scope="row">Keep w/ X</th><td>Keep only the lines that contain X.</td><td><pre class="in">
+ok
+error 1
+ok 2</pre><span class="param">X = <code class="x">error</code></span></td><td><pre class="out">
+error 1</pre></td></tr>
+<tr data-op="duplicateLines"><th scope="row">Duplicate</th><td>Repeat every line once.</td><td><pre class="in">
+a
+b</pre></td><td><pre class="out">
+a
+a
+b
+b</pre></td></tr>
+<tr data-op="padLines"><th scope="row">Pad Lines</th><td>Pad each line on the left to X characters, using Y.</td><td><pre class="in">
+7
+42</pre><span class="param">X = <code class="x">4</code></span><span class="param">Y = <code class="y">0</code></span></td><td><pre class="out">
+0007
+0042</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="delete">
+<h3>Delete (3)</h3>
+<p>Cut part of each line. Lines without a match stay as they are.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Delete operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="deleteBefore"><th scope="row">Before X</th><td>Delete everything up to and including the first X.</td><td><pre class="in">
+name: Alice</pre><span class="param">X = <code class="x">: </code></span></td><td><pre class="out">
+Alice</pre></td></tr>
+<tr data-op="deleteInBetween"><th scope="row">X … Y</th><td>Delete the first X, the next Y and everything between them.</td><td><pre class="in">
+total (gross) 40</pre><span class="param">X = <code class="x"> (</code></span><span class="param">Y = <code class="y">)</code></span></td><td><pre class="out">
+total 40</pre></td></tr>
+<tr data-op="deleteAfter"><th scope="row">After X</th><td>Delete everything from the last X onward.</td><td><pre class="in">
+photo.final.jpg</pre><span class="param">X = <code class="x">.</code></span></td><td><pre class="out">
+photo.final</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="order">
+<h3>Order (4)</h3>
+<p>Rearrange lines. Sort compares character codes, so capitals come before lowercase letters and 10 comes before 9.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Order operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="sortLines"><th scope="row">Sort</th><td>Sort lines A to Z. Hold Ctrl or ⌘ while clicking for Z to A.</td><td><pre class="in">
+pear
+apple
+fig</pre></td><td><pre class="out">
+apple
+fig
+pear</pre></td></tr>
+<tr data-op="reverseLines"><th scope="row">Reverse</th><td>Put the last line first.</td><td><pre class="in">
+1
+2
+3</pre></td><td><pre class="out">
+3
+2
+1</pre></td></tr>
+<tr data-op="shuffleLines"><th scope="row">Shuffle</th><td>Put lines in random order.</td><td colspan="2" class="varies">Result differs each time</td></tr>
+<tr data-op="reverseEachLine"><th scope="row">Flip Lines</th><td>Reverse the characters in each line.</td><td><pre class="in">
+hello</pre></td><td><pre class="out">
+olleh</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="case">
+<h3>Case (13)</h3>
+<p>Change letter case, including accented letters, or turn phrases into code identifiers.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Case operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="uppercase"><th scope="row">UPPER</th><td>Make all letters capitals.</td><td><pre class="in">
+Straight on</pre></td><td><pre class="out">
+STRAIGHT ON</pre></td></tr>
+<tr data-op="lowercase"><th scope="row">lower</th><td>Make all letters lowercase.</td><td><pre class="in">
+Straight ON</pre></td><td><pre class="out">
+straight on</pre></td></tr>
+<tr data-op="titleCase"><th scope="row">Title Case</th><td>Capitalize the first letter of every word.</td><td><pre class="in">
+élan and style</pre></td><td><pre class="out">
+Élan And Style</pre></td></tr>
+<tr data-op="sentenceCase"><th scope="row">Sentence</th><td>Capitalize the first letter of each sentence.</td><td><pre class="in">
+HELLO THERE. HOW ARE YOU?</pre></td><td><pre class="out">
+Hello there. How are you?</pre></td></tr>
+<tr data-op="camelCase"><th scope="row">camelCase</th><td>Convert each line to camelCase.</td><td><pre class="in">
+user first name</pre></td><td><pre class="out">
+userFirstName</pre></td></tr>
+<tr data-op="pascalCase"><th scope="row">PascalCase</th><td>Convert each line to PascalCase.</td><td><pre class="in">
+user first name</pre></td><td><pre class="out">
+UserFirstName</pre></td></tr>
+<tr data-op="snakeCase"><th scope="row">snake_case</th><td>Convert each line to snake_case.</td><td><pre class="in">
+userFirstName</pre></td><td><pre class="out">
+user_first_name</pre></td></tr>
+<tr data-op="kebabCase"><th scope="row">kebab-case</th><td>Convert each line to kebab-case.</td><td><pre class="in">
+User First Name</pre></td><td><pre class="out">
+user-first-name</pre></td></tr>
+<tr data-op="constantCase"><th scope="row">CONSTANT_</th><td>Convert each line to CONSTANT_CASE.</td><td><pre class="in">
+user first name</pre></td><td><pre class="out">
+USER_FIRST_NAME</pre></td></tr>
+<tr data-op="dotCase"><th scope="row">dot.case</th><td>Convert each line to dot.case.</td><td><pre class="in">
+user first name</pre></td><td><pre class="out">
+user.first.name</pre></td></tr>
+<tr data-op="alternatingCase"><th scope="row">aLtErNaTiNg</th><td>Alternate lowercase and capitals.</td><td><pre class="in">
+hello</pre></td><td><pre class="out">
+hElLo</pre></td></tr>
+<tr data-op="inverseCase"><th scope="row">iNVERSE</th><td>Swap capitals and lowercase.</td><td><pre class="in">
+Hello</pre></td><td><pre class="out">
+hELLO</pre></td></tr>
+<tr data-op="slugify"><th scope="row">Slugify</th><td>Make a URL slug: lowercase, no accents, hyphens between words.</td><td><pre class="in">
+Crème Brûlée: 5 Tips!</pre></td><td><pre class="out">
+creme-brulee-5-tips</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="clean">
+<h3>Clean (11)</h3>
+<p>Remove duplicates, blank lines, tags and stray characters.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Clean operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="uniqueLines"><th scope="row">Unique Lines</th><td>Remove duplicate lines and keep the first of each.</td><td><pre class="in">
+a
+b
+a</pre></td><td><pre class="out">
+a
+b</pre></td></tr>
+<tr data-op="removeBlanks"><th scope="row">Remove Blanks</th><td>Delete empty lines. Run Trim first if some lines hold only spaces.</td><td><pre class="in">
+a
+
+b</pre></td><td><pre class="out">
+a
+b</pre></td></tr>
+<tr data-op="trimLines"><th scope="row">Trim</th><td>Remove spaces at the start and end of each line.</td><td><pre class="in">
+  a  
+ b</pre></td><td><pre class="out">
+a
+b</pre></td></tr>
+<tr data-op="removeExtraSpaces"><th scope="row">Extra Spaces</th><td>Turn repeated spaces into one, and trim each line.</td><td><pre class="in">
+too   many    spaces</pre></td><td><pre class="out">
+too many spaces</pre></td></tr>
+<tr data-op="removeHTMLTags"><th scope="row">Strip HTML</th><td>Remove HTML and XML tags and keep the text.</td><td><pre class="in">
+&lt;p&gt;Hi &lt;b&gt;there&lt;/b&gt;&lt;/p&gt;</pre></td><td><pre class="out">
+Hi there</pre></td></tr>
+<tr data-op="sortList"><th scope="row">List Sorter</th><td>Remove duplicates and blanks, then alternate lines from the top and bottom of the list.</td><td><pre class="in">
+1
+2
+3
+4</pre></td><td><pre class="out">
+1
+4
+2
+3</pre></td></tr>
+<tr data-op="removeAccents"><th scope="row">No Accents</th><td>Remove accent marks from letters.</td><td><pre class="in">
+café señor</pre></td><td><pre class="out">
+cafe senor</pre></td></tr>
+<tr data-op="removePunctuation"><th scope="row">No Punct.</th><td>Remove punctuation and symbols. Letters in every alphabet stay.</td><td><pre class="in">
+Hi, café!</pre></td><td><pre class="out">
+Hi café</pre></td></tr>
+<tr data-op="removeNumbers"><th scope="row">No Numbers</th><td>Remove the digits 0 to 9.</td><td><pre class="in">
+room 101b</pre></td><td><pre class="out">
+room b</pre></td></tr>
+<tr data-op="removeNonASCII"><th scope="row">ASCII Only</th><td>Remove every character outside basic ASCII.</td><td><pre class="in">
+naïve ✓ ok</pre></td><td><pre class="out">
+nave  ok</pre></td></tr>
+<tr data-op="dedupeWords"><th scope="row">Dedupe Words</th><td>Remove repeated words within each line, ignoring case.</td><td><pre class="in">
+the The cat cat sat</pre></td><td><pre class="out">
+the cat sat</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="encode">
+<h3>Encode (17)</h3>
+<p>Encode and decode text. Byte formats use UTF-8, and invalid input shows an error instead of corrupting your text.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Encode operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="encodeURL"><th scope="row">URL Encode</th><td>Percent-encode text for use in a URL.</td><td><pre class="in">
+a &amp; b</pre></td><td><pre class="out">
+a%20%26%20b</pre></td></tr>
+<tr data-op="decodeURL"><th scope="row">URL Decode</th><td>Decode percent-encoded text.</td><td><pre class="in">
+a%20%26%20b</pre></td><td><pre class="out">
+a &amp; b</pre></td></tr>
+<tr data-op="base64Encode"><th scope="row">B64 Encode</th><td>Encode text as Base64.</td><td><pre class="in">
+hello</pre></td><td><pre class="out">
+aGVsbG8=</pre></td></tr>
+<tr data-op="base64Decode"><th scope="row">B64 Decode</th><td>Decode Base64 to text.</td><td><pre class="in">
+aGVsbG8=</pre></td><td><pre class="out">
+hello</pre></td></tr>
+<tr data-op="htmlEncode"><th scope="row">HTML Encode</th><td>Escape &amp;, &lt;, &gt; and quotes for HTML.</td><td><pre class="in">
+&lt;b&gt;</pre></td><td><pre class="out">
+&amp;lt;b&amp;gt;</pre></td></tr>
+<tr data-op="htmlDecode"><th scope="row">HTML Decode</th><td>Turn HTML entities back into characters.</td><td><pre class="in">
+&amp;lt;b&amp;gt; &amp;copy;</pre></td><td><pre class="out">
+&lt;b&gt; ©</pre></td></tr>
+<tr data-op="rot13"><th scope="row">ROT13</th><td>Shift each Latin letter 13 places. Run it again to undo.</td><td><pre class="in">
+Hello</pre></td><td><pre class="out">
+Uryyb</pre></td></tr>
+<tr data-op="hexEncode"><th scope="row">Hex Encode</th><td>Show the bytes of the text in hex.</td><td><pre class="in">
+hello</pre></td><td><pre class="out">
+68 65 6c 6c 6f</pre></td></tr>
+<tr data-op="hexDecode"><th scope="row">Hex Decode</th><td>Turn hex back into text, with or without spaces.</td><td><pre class="in">
+68656c6c6f</pre></td><td><pre class="out">
+hello</pre></td></tr>
+<tr data-op="binaryEncode"><th scope="row">Bin Encode</th><td>Show the bytes of the text in binary.</td><td><pre class="in">
+Hi</pre></td><td><pre class="out">
+01001000 01101001</pre></td></tr>
+<tr data-op="binaryDecode"><th scope="row">Bin Decode</th><td>Turn binary back into text.</td><td><pre class="in">
+01001000 01101001</pre></td><td><pre class="out">
+Hi</pre></td></tr>
+<tr data-op="unicodeEscape"><th scope="row">\u Escape</th><td>Write every character as a \u escape.</td><td><pre class="in">
+é!</pre></td><td><pre class="out">
+\u00e9\u0021</pre></td></tr>
+<tr data-op="unicodeUnescape"><th scope="row">\u Unescape</th><td>Turn \u escapes back into characters.</td><td><pre class="in">
+caf\u00e9</pre></td><td><pre class="out">
+café</pre></td></tr>
+<tr data-op="jsonEscape"><th scope="row">JSON Escape</th><td>Escape text for use inside a JSON string.</td><td><pre class="in">
+say "hi"</pre></td><td><pre class="out">
+say \"hi\"</pre></td></tr>
+<tr data-op="jsonUnescape"><th scope="row">JSON Unescape</th><td>Undo JSON string escaping.</td><td><pre class="in">
+say \"hi\"</pre></td><td><pre class="out">
+say "hi"</pre></td></tr>
+<tr data-op="morseEncode"><th scope="row">Morse Encode</th><td>Convert letters, digits and common punctuation to Morse code.</td><td><pre class="in">
+SOS now</pre></td><td><pre class="out">
+... --- ... / -. --- .--</pre></td></tr>
+<tr data-op="morseDecode"><th scope="row">Morse Decode</th><td>Convert Morse code to text.</td><td><pre class="in">
+... --- ... / -. --- .--</pre></td><td><pre class="out">
+SOS NOW</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="hash">
+<h3>Hash (4)</h3>
+<p>Replace the text with its checksum. MD5 and SHA-1 are fine for spotting accidental changes but are not secure. None of these is suitable for storing passwords.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Hash operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="md5Hash"><th scope="row">MD5</th><td>MD5 checksum.</td><td><pre class="in">
+abc</pre></td><td><pre class="out">
+900150983cd24fb0d6963f7d28e17f72</pre></td></tr>
+<tr data-op="sha1Hash"><th scope="row">SHA-1</th><td>SHA-1 checksum.</td><td><pre class="in">
+abc</pre></td><td><pre class="out">
+a9993e364706816aba3e25717850c26c9cd0d89d</pre></td></tr>
+<tr data-op="sha256Hash"><th scope="row">SHA-256</th><td>SHA-256 checksum.</td><td><pre class="in">
+abc</pre></td><td><pre class="out">
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</pre></td></tr>
+<tr data-op="sha512Hash"><th scope="row">SHA-512</th><td>SHA-512 checksum.</td><td><pre class="in">
+abc</pre></td><td><pre class="out">
+ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data">
+<h3>Data (10)</h3>
+<p>Convert structured data and pull values out of plain text.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Data operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="jsonFormat"><th scope="row">JSON Format</th><td>Indent JSON by X spaces. The default is 2.</td><td><pre class="in">
+{"a":[1]}</pre><span class="param">X = <code class="x">2</code></span></td><td><pre class="out">
+{
+  "a": [
+    1
+  ]
+}</pre></td></tr>
+<tr data-op="jsonMinify"><th scope="row">JSON Minify</th><td>Remove the whitespace from JSON.</td><td><pre class="in">
+{ "a": 1 }</pre></td><td><pre class="out">
+{"a":1}</pre></td></tr>
+<tr data-op="csvToJson"><th scope="row">CSV → JSON</th><td>Convert CSV with a header row to a JSON array. Values stay as text.</td><td><pre class="in">
+name,age
+Ada,36</pre></td><td><pre class="out">
+[
+  {
+    "name": "Ada",
+    "age": "36"
+  }
+]</pre></td></tr>
+<tr data-op="jsonToCsv"><th scope="row">JSON → CSV</th><td>Convert a JSON array of objects to CSV. Every key gets a column.</td><td><pre class="in">
+[{"a":1},{"a":2,"b":"x,y"}]</pre></td><td><pre class="out">
+a,b
+1,
+2,"x,y"</pre></td></tr>
+<tr data-op="jsonToTable"><th scope="row">JSON → Table</th><td>Convert a JSON array of objects to a Markdown table.</td><td><pre class="in">
+[{"a":1,"b":2}]</pre></td><td><pre class="out">
+| a | b |
+| --- | --- |
+| 1 | 2 |</pre></td></tr>
+<tr data-op="csvToTable"><th scope="row">CSV → Table</th><td>Convert CSV to a Markdown table.</td><td><pre class="in">
+a,b
+1,2</pre></td><td><pre class="out">
+| a | b |
+| --- | --- |
+| 1 | 2 |</pre></td></tr>
+<tr data-op="extractEmails"><th scope="row">Extract Emails</th><td>List each email address once.</td><td><pre class="in">
+Ask ann@example.com or bo@example.org.</pre></td><td><pre class="out">
+ann@example.com
+bo@example.org</pre></td></tr>
+<tr data-op="extractUrls"><th scope="row">Extract URLs</th><td>List each http or https address once.</td><td><pre class="in">
+See https://example.com/a.</pre></td><td><pre class="out">
+https://example.com/a</pre></td></tr>
+<tr data-op="extractNumbers"><th scope="row">Extract Nums</th><td>List every number, including decimals and negatives.</td><td><pre class="in">
+-3 to 4.5 C</pre></td><td><pre class="out">
+-3
+4.5</pre></td></tr>
+<tr data-op="jwtDecode"><th scope="row">JWT Decode</th><td>Show the header and payload of a JSON Web Token. It does not check the signature.</td><td><pre class="in">
+eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.x</pre></td><td><pre class="out">
+// Header
+{
+  "alg": "none"
+}
+
+// Payload
+{
+  "sub": "1"
+}
+
+// Signature (raw)
+x</pre></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="generate">
+<h3>Generate (6)</h3>
+<p>Insert new text at the cursor. One click makes at most 100,000 items.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Generate operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="loremIpsum"><th scope="row">Lorem Ipsum</th><td>Insert X paragraphs of placeholder text. The default is 3.</td><td colspan="2" class="varies">Result differs each time</td></tr>
+<tr data-op="uuidV4"><th scope="row">UUID v4</th><td>Insert X random version 4 UUIDs. The default is 1.</td><td colspan="2" class="varies">Result differs each time</td></tr>
+<tr data-op="randomNumbers"><th scope="row">Random Nums</th><td>Insert X random whole numbers from 0 to Y. The default is 10 numbers up to 100.</td><td colspan="2" class="varies">Result differs each time</td></tr>
+<tr data-op="numberSequence"><th scope="row">Sequence</th><td>Count from X to Y, up or down.</td><td><span class=varies>(empty)</span><span class="param">X = <code class="x">3</code></span><span class="param">Y = <code class="y">1</code></span></td><td><pre class="out">
+3
+2
+1</pre></td></tr>
+<tr data-op="insertTimestamp"><th scope="row">Timestamp</th><td>Insert the current Unix time in seconds.</td><td colspan="2" class="varies">Result differs each time</td></tr>
+<tr data-op="insertDateTime"><th scope="row">Date / Time</th><td>Insert the current UTC date and time in ISO 8601 format.</td><td colspan="2" class="varies">Result differs each time</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="navigate">
+<h3>Nav (2)</h3>
+<p>Move around long text.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Nav operations">
+<table>
+<thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr data-op="gotoLine"><th scope="row">Go to Line</th><td>Move the cursor to line X.</td><td colspan="2" class="varies">Moves the cursor, text unchanged</td></tr>
+<tr data-op="selectLine"><th scope="row">Select Line</th><td>Select all of line X.</td><td colspan="2" class="varies">Moves the cursor, text unchanged</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<h2 id="questions">Questions</h2>
+<h3>Is my text sent to a server?</h3>
+<p>No. The tool is one HTML file, and it makes no network requests after it loads. Your browser stores one setting: light or dark mode.</p>
+<h3>Does it work offline?</h3>
+<p>Yes. Download the file and open it in a browser. It needs no installation and has no external dependencies.</p>
+<h3>Can I number each replacement?</h3>
+<p>Yes. Hold Ctrl or ⌘ while clicking <b>Replace</b>, and Y is run as a JavaScript expression in which <code>i</code> counts matches from 0. With X set to <code>item</code> and Y set to <code>`item_${i+1}`</code>, the matches become item_1, item_2 and so on. Only use expressions you understand.</p>
+<h3>How many steps can I undo?</h3>
+<p>Up to 99. Each operation is one step, and typing is grouped by pauses.</p>
+</main>
+<footer>
+<p>Created by <a href="https://github.com/whatsdd">Rashid Saleem</a>. Free under the MIT License. <a href="https://github.com/ahmadscience/TextManipulationTool">Source code on GitHub</a>.</p>
+</footer>
 </body>
 </html>
