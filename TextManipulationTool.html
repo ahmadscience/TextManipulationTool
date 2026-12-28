@@ -9,95 +9,88 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f0f0f5;--surface:#fff;--surface2:#f5f5f7;--border:#d1d1d6;
-  --text:#1d1d1f;--text2:#5f5f64;--text3:#6b6b70;
-  --accent:#0071e3;--danger:#c0392b;--danger-bg:#fef6f5;--danger-bd:#f0cece;
-  --sh1:0 1px 3px rgba(0,0,0,.07);--sh2:0 2px 8px rgba(0,0,0,.10);
+  --surface:#fff;--surface2:#f3f3f3;--border:#c6c6c6;
+  --text:#141414;--text2:#4d4d4d;--text3:#616161;
+  --mark:#ffe14d;--mark-text:#141414;  /* highlighter: the only colour in the interface */
   --fu:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
-  --fm:'SF Mono','Menlo','Monaco','Consolas','Courier New',monospace;
-  --r:5px;--r2:4px
+  --fm:'SF Mono','Menlo','Monaco','Consolas','Courier New',monospace
 }
 [data-theme=dark]{
-  --bg:#1c1c1e;--surface:#2c2c2e;--surface2:#3a3a3c;--border:#48484a;
-  --text:#f2f2f7;--text2:#c7c7cc;--text3:#aeaeb2;
-  --accent:#0a6fdb;--danger:#ff8a80;--danger-bg:#2c1010;--danger-bd:#5e2020
+  --surface:#161616;--surface2:#212121;--border:#4a4a4a;
+  --text:#f2f2f2;--text2:#c4c4c4;--text3:#ababab
 }
-html,body{height:100%;font-family:var(--fu);font-size:13px;color:var(--text);background:var(--bg)}
+html,body{height:100%;font-family:var(--fu);font-size:13px;color:var(--text);background:var(--surface)}
 body{
   display:grid;
   grid-template-rows:auto 1fr auto;
-  grid-template-columns:172px 1fr;
+  grid-template-columns:248px 1fr;
   grid-template-areas:"tb tb" "sb main" "ft ft";
-  overflow:hidden;height:100vh
+  overflow:hidden;height:100vh;height:100dvh
 }
 
 /* ── Top bar ── */
 #topbar{
   grid-area:tb;display:flex;align-items:center;justify-content:space-between;
-  padding:5px 8px;background:var(--surface);border-bottom:1px solid var(--border);
-  gap:6px;box-shadow:var(--sh1);min-width:0
+  padding:5px 8px;background:var(--surface);border-bottom:1px solid var(--text);
+  gap:6px;min-width:0
 }
 #tb-left{display:flex;align-items:center;gap:7px;flex-shrink:0}
-#hdr-title{font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-#edition-badge{font-size:10px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:10px;font-weight:500}
+#hdr-title{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 #tb-right{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
 .tb-btn{
-  font-family:var(--fu);font-size:12px;padding:3px 9px;
-  border:1px solid var(--border);border-radius:var(--r2);
+  font-family:var(--fu);font-size:14px;padding:6px 11px;min-height:34px;
+  border:1px solid var(--border);
   background:var(--surface2);color:var(--text);cursor:pointer;white-space:nowrap;
   transition:background .1s,border-color .1s
 }
-.tb-btn:hover{background:var(--border)}
+.tb-btn:hover{background:var(--mark);color:var(--mark-text)}
 .tb-btn:active{opacity:.75}
 .tb-btn:disabled{opacity:.38;cursor:default;pointer-events:none}
 .tb-sep{width:1px;height:16px;background:var(--border);margin:0 2px;flex-shrink:0}
 
 /* ── Sidebar ── */
 #sidebar{
-  grid-area:sb;background:var(--surface2);border-right:1px solid var(--border);
+  grid-area:sb;background:var(--surface2);border-right:1px solid var(--text);
   overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column
 }
 #sidebar::-webkit-scrollbar{width:4px}
-#sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border);}
 #sb-search-wrap{
   padding:6px;position:sticky;top:0;background:var(--surface2);
   z-index:1;border-bottom:1px solid var(--border)
 }
 #sb-search{
-  width:100%;font-family:var(--fu);font-size:12px;padding:5px 8px;
-  border:1px solid var(--border);border-radius:var(--r2);
+  width:100%;font-family:var(--fu);font-size:14px;padding:8px 10px;
+  border:1px solid var(--border);
   background:var(--surface);color:var(--text);outline:none
 }
-#sb-search:focus{border-color:var(--accent)}
+#sb-search:focus{border-color:var(--text)}
 .sb-section{border-bottom:1px solid var(--border)}
 .sb-head{
   width:100%;text-align:left;padding:6px 8px;font-family:var(--fu);
-  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  font-size:13px;font-weight:700;min-height:36px;
   color:var(--text2);background:none;border:none;cursor:pointer;
   display:flex;align-items:center;gap:5px
 }
 .sb-head:hover{background:rgba(0,0,0,.04)}
 [data-theme=dark] .sb-head:hover{background:rgba(255,255,255,.05)}
-.sb-head.danger{color:var(--danger)}
 .sb-arrow{font-size:9px;line-height:1}
 .sb-body{padding:3px 5px 6px;display:flex;flex-direction:column;gap:2px}
 .sb-btn{
-  width:100%;text-align:left;padding:5px 9px;font-family:var(--fu);font-size:12px;
-  border:1px solid transparent;border-radius:var(--r2);background:none;
-  color:var(--text);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  transition:background .08s,border-color .08s
+  width:100%;text-align:left;padding:7px 10px;min-height:36px;font-family:var(--fu);font-size:14px;line-height:1.35;
+  border:1px solid transparent;background:none;
+  color:var(--text);cursor:pointer;overflow-wrap:anywhere;
+  transition:background .08s,border-color .08s,transform .12s
 }
-.sb-btn:hover{background:var(--surface);border-color:var(--border)}
+.sb-btn:hover{background:var(--mark);color:var(--mark-text);transform:translateX(3px)}
 .sb-btn:active{opacity:.7}
-.sb-btn.danger{color:var(--danger)}
-.sb-btn.danger:hover{background:var(--danger-bg);border-color:var(--danger-bd)}
-.sb-btn.flash{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.sb-btn.flash{background:var(--text)!important;color:var(--surface)!important}
 
 /* ── Main ── */
 #main{grid-area:main;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 #D{
   flex:1;width:100%;min-height:0;
-  font-family:var(--fm);font-size:13px;line-height:1.55;
+  font-family:var(--fm);font-size:14px;line-height:1.55;
   padding:10px 12px;border:none;border-bottom:1px solid var(--border);
   background:var(--surface);color:var(--text);resize:none;outline:none;
   tab-size:4;white-space:pre
@@ -105,7 +98,7 @@ body{
 #D::placeholder{color:var(--text3);font-style:italic}
 #D::-webkit-scrollbar{width:8px;height:8px}
 #D::-webkit-scrollbar-track{background:var(--surface2)}
-#D::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+#D::-webkit-scrollbar-thumb{background:var(--border);}
 #D::-webkit-scrollbar-thumb:hover{background:var(--text3)}
 
 /* ── Find panel ── */
@@ -115,57 +108,97 @@ body{
 }
 #find-panel[hidden]{display:none}
 #fp-find,#fp-replace{
-  font-family:var(--fm);font-size:12px;padding:3px 7px;
-  border:1px solid var(--border);border-radius:var(--r2);
+  font-family:var(--fm);font-size:14px;padding:5px 8px;
+  border:1px solid var(--border);
   background:var(--surface);color:var(--text);outline:none;width:150px
 }
-#fp-find:focus,#fp-replace:focus{border-color:var(--accent)}
-.fp-label{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:3px;cursor:pointer;user-select:none}
+#fp-find:focus,#fp-replace:focus{border-color:var(--text)}
+.fp-label{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:3px;cursor:pointer;user-select:none}
 .fp-btn{
-  font-family:var(--fu);font-size:12px;padding:3px 8px;
-  border:1px solid var(--border);border-radius:var(--r2);
+  font-family:var(--fu);font-size:14px;padding:5px 10px;min-height:32px;
+  border:1px solid var(--border);
   background:var(--surface);color:var(--text);cursor:pointer
 }
-.fp-btn:hover{background:var(--border)}
-#fp-count{font-size:11px;color:var(--text2);min-width:55px}
+.fp-btn:hover{background:var(--mark);color:var(--mark-text)}
+#fp-count{font-size:13px;color:var(--text2);min-width:55px}
 
 /* ── Footer ── */
 #footer{
   grid-area:ft;display:flex;align-items:center;gap:8px;
   padding:4px 8px;background:var(--surface2);
-  border-top:1px solid var(--border);font-size:11px;color:var(--text2)
+  border-top:1px solid var(--text);font-size:13px;color:var(--text2)
 }
 #status{font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #xy-fields{display:flex;gap:5px;flex-shrink:0}
 .xy-wrap{
   display:flex;align-items:center;gap:4px;background:var(--surface);
-  border:1px solid var(--border);border-radius:var(--r2);
-  padding:3px 7px;width:140px
+  border:1px solid var(--border);
+  padding:6px 9px;width:220px
 }
-.xy-wrap:focus-within{border-color:var(--accent)}
-.xy-wrap label{color:var(--text3);white-space:nowrap;font-size:11px;user-select:none}
-.t{flex:1;font-family:var(--fm);font-size:12px;border:none;background:transparent;color:var(--text);outline:none;min-width:0}
+.xy-wrap:focus-within{border-color:var(--text)}
+.xy-wrap label{color:var(--text3);white-space:nowrap;font-size:14px;font-weight:600;user-select:none}
+.t{flex:1;font-family:var(--fm);font-size:14px;border:none;background:transparent;color:var(--text);outline:none;min-width:0}
 .credit{flex-shrink:0;color:var(--text3)}
-.credit a{color:var(--text3);text-decoration:none}
-.credit a:hover{color:var(--accent)}
+.credit a{color:inherit}
 
 /* ── Toast ── */
 #toast{
-  position:fixed;bottom:36px;right:16px;background:#1d1d1f;color:#f5f5f7;
-  font-size:12px;padding:7px 14px;border-radius:8px;box-shadow:var(--sh2);
+  position:fixed;bottom:60px;right:16px;background:var(--text);color:var(--surface);
+  font-size:14px;padding:9px 14px;
   opacity:0;pointer-events:none;transition:opacity .2s;z-index:999;max-width:280px
 }
 #toast.show{opacity:1}
-[data-theme=dark] #toast{background:#e5e5ea;color:#1d1d1f}
 
-.tb-btn:focus-visible,.sb-btn:focus-visible,.sb-head:focus-visible,.fp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tb-btn:focus-visible,.sb-btn:focus-visible,.sb-head:focus-visible,.fp-btn:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
+#sb-search::placeholder{color:var(--text3);opacity:1}
+#sb-none{padding:12px;font-size:14px;color:var(--text2)}
+.t::placeholder{color:var(--text3);font-family:var(--fu);opacity:1}
+.xy-wrap.needed{background:var(--mark);border-color:var(--mark-text)}
+.xy-wrap.needed label,.xy-wrap.needed .t,.xy-wrap.needed .t::placeholder{color:var(--mark-text)}
+.xy-wrap.ask{animation:ask .35s 2}
+@keyframes ask{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ── Help card ── */
+#help{
+  position:fixed;z-index:50;width:320px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;
+  padding:14px 16px;background:var(--surface);color:var(--text);
+  border:1px solid var(--text);
+  font-size:14px;line-height:1.45;animation:help-in .16s ease-out
+}
+#help[hidden]{display:none}
+#help.docked{left:8px;right:8px;top:8px;width:auto}
+.h-title{font-size:15px}
+.h-desc{margin-top:4px}
+.h-box{margin-top:6px;font-weight:600}
+.h-demo{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.h-label{display:block;font-size:12px;color:var(--text2);margin:6px 0 3px;white-space:pre-wrap}
+.h-demo pre{
+  font-family:var(--fm);font-size:13px;padding:6px 9px;background:var(--surface2);
+  white-space:pre-wrap;overflow-wrap:anywhere
+}
+.h-demo .h-out{background:var(--mark);color:var(--mark-text)}
+.h-late{animation:help-out .35s .45s ease-out both}
+@keyframes help-in{from{opacity:0;transform:translateX(-6px)}}
+@keyframes help-out{from{opacity:0;transform:translateY(-10px)}}
+
+@media (max-width:1100px){#footer{flex-wrap:wrap}}
+/* Phones: editor and boxes on top, full-width operation list below */
 @media (max-width:600px){
-  body{grid-template-columns:118px 1fr}
-  #topbar,#footer{flex-wrap:wrap}
-  #edition-badge{display:none}
+  body{grid-template:auto minmax(150px,34%) auto minmax(0,1fr) / minmax(0,1fr);grid-template-areas:"tb" "main" "ft" "sb"}
+  #topbar{flex-wrap:wrap}
+  #tb-right{min-width:0}
+  .tb-btn{padding:6px 9px}
+  .credit,.tb-sep{display:none}
+  #sidebar{border-right:0;border-top:1px solid var(--border)}
+  .sb-btn{min-height:44px;font-size:16px;background:var(--surface);border-color:var(--border)}
+  .sb-body{gap:6px;padding:4px 8px 10px}
+  .sb-head{min-height:44px;font-size:15px}
+  #sb-search,.t,#D,#fp-find,#fp-replace{font-size:16px}
+  #status{flex-basis:100%}
   #xy-fields{width:100%}
   .xy-wrap{flex:1;width:auto;min-width:0}
 }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sb-btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -173,164 +206,164 @@ body{
 <header id="topbar">
   <div id="tb-left">
     <h1 id="hdr-title">Text Manipulation Tool</h1>
-    <span id="edition-badge">Universal</span>
   </div>
   <div id="tb-right">
-    <button class="tb-btn" id="btn-open-file" title="Open file (drag &amp; drop also works)">Open</button>
-    <button class="tb-btn" id="btn-save" title="Download as text file (Ctrl/⌘+S)">Save</button>
-    <button class="tb-btn" id="btn-copy" title="Copy all text (Ctrl/⌘+Shift+C)">Copy</button>
+    <button class="tb-btn" id="btn-open-file" title="Open file (drag &amp; drop also works)">Open file</button>
+    <button class="tb-btn" id="btn-save" title="Download as text file (Ctrl/⌘+S)">Download</button>
+    <button class="tb-btn" id="btn-copy" title="Copy all text (Ctrl/⌘+Shift+C)">Copy all</button>
     <button class="tb-btn" id="btn-clear" title="Clear editor">Clear</button>
     <div class="tb-sep"></div>
     <button class="tb-btn" id="btn-undo" title="Undo last operation (Ctrl/⌘+Z)" disabled>↩ Undo</button>
     <button class="tb-btn" id="btn-redo" title="Redo (Ctrl/⌘+Shift+Z)" disabled>↪ Redo</button>
     <div class="tb-sep"></div>
     <button class="tb-btn" id="btn-find" title="Find &amp; Replace (Ctrl/⌘+F)">Find</button>
-    <button class="tb-btn" id="btn-wrap" title="Toggle word wrap">Wrap</button>
-    <button class="tb-btn" id="btn-dark" title="Toggle dark mode">🌙 Dark</button>
+    <button class="tb-btn" id="btn-wrap" title="Toggle word wrap">Wrap lines</button>
+    <button class="tb-btn" id="btn-dark" title="Toggle dark mode">Dark mode</button>
   </div>
 </header>
 
 <nav id="sidebar" aria-label="Text operations">
   <div id="sb-search-wrap">
-    <input id="sb-search" type="text" placeholder="🔍 filter…" aria-label="Filter operations" autocomplete="off" spellcheck="false">
+    <input id="sb-search" type="text" placeholder="Search 79 operations" aria-label="Search operations" autocomplete="off" spellcheck="false">
   </div>
+  <p id="sb-none" role="status" hidden>No operation matches. Try another word.</p>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Edit</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Edit lines</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="insert" title="Prepend X and append Y to every non-empty line">Insert</button>
-      <button class="sb-btn" data-action="replace" title="Replace all X with Y (Ctrl/⌘-click: eval Y as JS expression, i = match index)">Replace</button>
-      <button class="sb-btn" data-action="addLineNumbers" title="Prefix each line with 1. 2. 3. …">Number Lines</button>
-      <button class="sb-btn" data-action="joinLines" title="Join all lines into one, separated by X">Join Lines</button>
-      <button class="sb-btn" data-action="splitByX" title="Split each line into multiple lines at every X">Split by X</button>
-      <button class="sb-btn" data-action="removeLinesWithX" title="Delete every line containing X">Remove w/ X</button>
-      <button class="sb-btn" data-action="keepLinesWithX" title="Keep only lines that contain X">Keep w/ X</button>
-      <button class="sb-btn" data-action="duplicateLines" title="Duplicate every line">Duplicate</button>
-      <button class="sb-btn" data-action="padLines" title="Left-pad each line to X chars using Y (default space)">Pad Lines</button>
+      <button class="sb-btn" data-action="insert">Add text to start and end</button>
+      <button class="sb-btn" data-action="replace">Replace X with Y</button>
+      <button class="sb-btn" data-action="addLineNumbers">Number the lines</button>
+      <button class="sb-btn" data-action="joinLines">Join lines into one</button>
+      <button class="sb-btn" data-action="splitByX">Split into lines at X</button>
+      <button class="sb-btn" data-action="removeLinesWithX">Delete lines containing X</button>
+      <button class="sb-btn" data-action="keepLinesWithX">Keep lines containing X</button>
+      <button class="sb-btn" data-action="duplicateLines">Repeat every line</button>
+      <button class="sb-btn" data-action="padLines">Pad lines to a width</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head danger" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Delete</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Delete part of each line</button>
     <div class="sb-body">
-      <button class="sb-btn danger" data-action="deleteBefore" title="Remove everything before and including the first X on each line">Before X</button>
-      <button class="sb-btn danger" data-action="deleteInBetween" title="Remove the first X, the next Y and everything between them on each line">X … Y</button>
-      <button class="sb-btn danger" data-action="deleteAfter" title="Remove everything after and including the last X on each line">After X</button>
+      <button class="sb-btn" data-action="deleteBefore">Delete up to first X</button>
+      <button class="sb-btn" data-action="deleteInBetween">Delete from X to Y</button>
+      <button class="sb-btn" data-action="deleteAfter">Delete from last X to end</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Order</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Sort and reorder</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="sortLines" title="Sort A→Z (Ctrl/⌘-click: sort Z→A)">Sort</button>
-      <button class="sb-btn" data-action="reverseLines" title="Reverse line order">Reverse</button>
-      <button class="sb-btn" data-action="shuffleLines" title="Randomly shuffle lines (Fisher-Yates)">Shuffle</button>
-      <button class="sb-btn" data-action="reverseEachLine" title="Reverse characters within each line (hello → olleh)">Flip Lines</button>
+      <button class="sb-btn" data-action="sortLines">Sort A to Z</button>
+      <button class="sb-btn" data-action="reverseLines">Reverse line order</button>
+      <button class="sb-btn" data-action="shuffleLines">Shuffle lines</button>
+      <button class="sb-btn" data-action="reverseEachLine">Write lines backwards</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Case</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Change case</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="uppercase" title="UPPER CASE">UPPER</button>
-      <button class="sb-btn" data-action="lowercase" title="lower case">lower</button>
-      <button class="sb-btn" data-action="titleCase" title="Title Case Every Word">Title Case</button>
-      <button class="sb-btn" data-action="sentenceCase" title="Capitalize first letter of each sentence">Sentence</button>
-      <button class="sb-btn" data-action="camelCase" title="camelCase">camelCase</button>
-      <button class="sb-btn" data-action="pascalCase" title="PascalCase">PascalCase</button>
-      <button class="sb-btn" data-action="snakeCase" title="snake_case">snake_case</button>
-      <button class="sb-btn" data-action="kebabCase" title="kebab-case">kebab-case</button>
-      <button class="sb-btn" data-action="constantCase" title="CONSTANT_CASE">CONSTANT_</button>
-      <button class="sb-btn" data-action="dotCase" title="dot.case">dot.case</button>
-      <button class="sb-btn" data-action="alternatingCase" title="aLtErNaTiNg CaSe">aLtErNaTiNg</button>
-      <button class="sb-btn" data-action="inverseCase" title="Flip UPPER↔lower for every letter">iNVERSE</button>
-      <button class="sb-btn" data-action="slugify" title="lowercase-slug-with-hyphens (removes accents &amp; punctuation)">Slugify</button>
+      <button class="sb-btn" data-action="uppercase">UPPERCASE</button>
+      <button class="sb-btn" data-action="lowercase">lowercase</button>
+      <button class="sb-btn" data-action="titleCase">Title Case</button>
+      <button class="sb-btn" data-action="sentenceCase">Sentence case</button>
+      <button class="sb-btn" data-action="camelCase">camelCase</button>
+      <button class="sb-btn" data-action="pascalCase">PascalCase</button>
+      <button class="sb-btn" data-action="snakeCase">snake_case</button>
+      <button class="sb-btn" data-action="kebabCase">kebab-case</button>
+      <button class="sb-btn" data-action="constantCase">CONSTANT_CASE</button>
+      <button class="sb-btn" data-action="dotCase">dot.case</button>
+      <button class="sb-btn" data-action="alternatingCase">aLtErNaTiNg cAsE</button>
+      <button class="sb-btn" data-action="inverseCase">Swap upper and lower</button>
+      <button class="sb-btn" data-action="slugify">Make a URL slug</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Clean</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Clean up</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="uniqueLines" title="Remove duplicate lines (keep first occurrence)">Unique Lines</button>
-      <button class="sb-btn" data-action="removeBlanks" title="Delete all empty lines">Remove Blanks</button>
-      <button class="sb-btn" data-action="trimLines" title="Strip leading &amp; trailing whitespace from each line">Trim</button>
-      <button class="sb-btn" data-action="removeExtraSpaces" title="Collapse multiple consecutive spaces into one">Extra Spaces</button>
-      <button class="sb-btn" data-action="removeHTMLTags" title="Strip all HTML/XML tags leaving plain text">Strip HTML</button>
-      <button class="sb-btn" data-action="sortList" title="Deduplicate + remove blanks + interleave lines">List Sorter</button>
-      <button class="sb-btn" data-action="removeAccents" title="Remove diacritical marks (é→e, ñ→n, ü→u)">No Accents</button>
-      <button class="sb-btn" data-action="removePunctuation" title="Remove all punctuation characters">No Punct.</button>
-      <button class="sb-btn" data-action="removeNumbers" title="Remove all digit characters (0 to 9)">No Numbers</button>
-      <button class="sb-btn" data-action="removeNonASCII" title="Remove characters with code point > 127">ASCII Only</button>
-      <button class="sb-btn" data-action="dedupeWords" title="Remove duplicate words within each line">Dedupe Words</button>
+      <button class="sb-btn" data-action="uniqueLines">Remove duplicate lines</button>
+      <button class="sb-btn" data-action="removeBlanks">Remove blank lines</button>
+      <button class="sb-btn" data-action="trimLines">Trim spaces at both ends</button>
+      <button class="sb-btn" data-action="removeExtraSpaces">Remove extra spaces</button>
+      <button class="sb-btn" data-action="removeHTMLTags">Remove HTML tags</button>
+      <button class="sb-btn" data-action="sortList">Mix top and bottom lines</button>
+      <button class="sb-btn" data-action="removeAccents">Remove accents (é to e)</button>
+      <button class="sb-btn" data-action="removePunctuation">Remove punctuation</button>
+      <button class="sb-btn" data-action="removeNumbers">Remove digits</button>
+      <button class="sb-btn" data-action="removeNonASCII">Keep only basic ASCII</button>
+      <button class="sb-btn" data-action="dedupeWords">Remove repeated words</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Encode</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Encode and decode</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="encodeURL" title="URL-encode (encodeURIComponent)">URL Encode</button>
-      <button class="sb-btn" data-action="decodeURL" title="URL-decode (decodeURIComponent)">URL Decode</button>
-      <button class="sb-btn" data-action="base64Encode" title="Base64 encode">B64 Encode</button>
-      <button class="sb-btn" data-action="base64Decode" title="Base64 decode">B64 Decode</button>
-      <button class="sb-btn" data-action="htmlEncode" title="HTML entity encode (&amp;amp; &amp;lt; &amp;gt; &amp;quot;)">HTML Encode</button>
-      <button class="sb-btn" data-action="htmlDecode" title="HTML entity decode back to characters">HTML Decode</button>
-      <button class="sb-btn" data-action="rot13" title="ROT13 cipher: rotate each letter 13 positions">ROT13</button>
-      <button class="sb-btn" data-action="hexEncode" title="Encode text bytes as hex pairs (e.g. 68 65 6c 6c 6f)">Hex Encode</button>
-      <button class="sb-btn" data-action="hexDecode" title="Decode hex pairs back to text">Hex Decode</button>
-      <button class="sb-btn" data-action="binaryEncode" title="Encode text bytes as 8-bit binary groups">Bin Encode</button>
-      <button class="sb-btn" data-action="binaryDecode" title="Decode binary string back to text">Bin Decode</button>
-      <button class="sb-btn" data-action="unicodeEscape" title="Escape characters to \uXXXX sequences">\u Escape</button>
-      <button class="sb-btn" data-action="unicodeUnescape" title="Unescape \uXXXX sequences back to characters">\u Unescape</button>
-      <button class="sb-btn" data-action="jsonEscape" title="Escape string for embedding inside JSON (adds \&quot; escapes etc.)">JSON Escape</button>
-      <button class="sb-btn" data-action="jsonUnescape" title="Unescape a JSON-encoded string">JSON Unescape</button>
-      <button class="sb-btn" data-action="morseEncode" title="Encode text to Morse code (· and −)">Morse Encode</button>
-      <button class="sb-btn" data-action="morseDecode" title="Decode Morse code back to text">Morse Decode</button>
+      <button class="sb-btn" data-action="encodeURL">Encode for a URL</button>
+      <button class="sb-btn" data-action="decodeURL">Decode a URL</button>
+      <button class="sb-btn" data-action="base64Encode">Text to Base64</button>
+      <button class="sb-btn" data-action="base64Decode">Base64 to text</button>
+      <button class="sb-btn" data-action="htmlEncode">Escape HTML</button>
+      <button class="sb-btn" data-action="htmlDecode">Unescape HTML</button>
+      <button class="sb-btn" data-action="rot13">ROT13 cipher</button>
+      <button class="sb-btn" data-action="hexEncode">Text to hex</button>
+      <button class="sb-btn" data-action="hexDecode">Hex to text</button>
+      <button class="sb-btn" data-action="binaryEncode">Text to binary</button>
+      <button class="sb-btn" data-action="binaryDecode">Binary to text</button>
+      <button class="sb-btn" data-action="unicodeEscape">Text to \u codes</button>
+      <button class="sb-btn" data-action="unicodeUnescape">\u codes to text</button>
+      <button class="sb-btn" data-action="jsonEscape">Escape for JSON</button>
+      <button class="sb-btn" data-action="jsonUnescape">Unescape JSON</button>
+      <button class="sb-btn" data-action="morseEncode">Text to Morse code</button>
+      <button class="sb-btn" data-action="morseDecode">Morse code to text</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Hash</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Checksums</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="md5Hash" title="MD5 hash (hex output)">MD5</button>
-      <button class="sb-btn" data-action="sha1Hash" title="SHA-1 hash (hex output)">SHA-1</button>
-      <button class="sb-btn" data-action="sha256Hash" title="SHA-256 hash (hex output)">SHA-256</button>
-      <button class="sb-btn" data-action="sha512Hash" title="SHA-512 hash (hex output)">SHA-512</button>
+      <button class="sb-btn" data-action="md5Hash">MD5 checksum</button>
+      <button class="sb-btn" data-action="sha1Hash">SHA-1 checksum</button>
+      <button class="sb-btn" data-action="sha256Hash">SHA-256 checksum</button>
+      <button class="sb-btn" data-action="sha512Hash">SHA-512 checksum</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Data</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Convert and extract data</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="jsonFormat" title="Pretty-print JSON (indent size = X, default 2)">JSON Format</button>
-      <button class="sb-btn" data-action="jsonMinify" title="Minify / compact JSON to one line">JSON Minify</button>
-      <button class="sb-btn" data-action="csvToJson" title="Convert CSV to a JSON array of objects">CSV → JSON</button>
-      <button class="sb-btn" data-action="jsonToCsv" title="Convert JSON array of objects to CSV">JSON → CSV</button>
-      <button class="sb-btn" data-action="jsonToTable" title="Convert JSON array to a Markdown table">JSON → Table</button>
-      <button class="sb-btn" data-action="csvToTable" title="Convert CSV to a Markdown table">CSV → Table</button>
-      <button class="sb-btn" data-action="extractEmails" title="Extract all email addresses, one per line">Extract Emails</button>
-      <button class="sb-btn" data-action="extractUrls" title="Extract all http/https URLs, one per line">Extract URLs</button>
-      <button class="sb-btn" data-action="extractNumbers" title="Extract all numbers (integers and decimals), one per line">Extract Nums</button>
-      <button class="sb-btn" data-action="jwtDecode" title="Decode a JWT token: shows header &amp; payload as JSON">JWT Decode</button>
+      <button class="sb-btn" data-action="jsonFormat">Format JSON</button>
+      <button class="sb-btn" data-action="jsonMinify">Compact JSON</button>
+      <button class="sb-btn" data-action="csvToJson">CSV to JSON</button>
+      <button class="sb-btn" data-action="jsonToCsv">JSON to CSV</button>
+      <button class="sb-btn" data-action="jsonToTable">JSON to Markdown table</button>
+      <button class="sb-btn" data-action="csvToTable">CSV to Markdown table</button>
+      <button class="sb-btn" data-action="extractEmails">Extract email addresses</button>
+      <button class="sb-btn" data-action="extractUrls">Extract web links</button>
+      <button class="sb-btn" data-action="extractNumbers">Extract numbers</button>
+      <button class="sb-btn" data-action="jwtDecode">Decode a JWT token</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Generate</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Insert new text</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="loremIpsum" title="Generate X paragraphs of Lorem Ipsum (default 3)">Lorem Ipsum</button>
-      <button class="sb-btn" data-action="uuidV4" title="Generate X UUID v4 values, one per line (default 1)">UUID v4</button>
-      <button class="sb-btn" data-action="randomNumbers" title="Generate X random integers from 0 to Y (default: 10 numbers, 0 to 100)">Random Nums</button>
-      <button class="sb-btn" data-action="numberSequence" title="Generate integer sequence from X to Y, one per line">Sequence</button>
-      <button class="sb-btn" data-action="insertTimestamp" title="Insert current Unix timestamp (seconds since epoch)">Timestamp</button>
-      <button class="sb-btn" data-action="insertDateTime" title="Insert current ISO 8601 date/time">Date / Time</button>
+      <button class="sb-btn" data-action="loremIpsum">Placeholder text</button>
+      <button class="sb-btn" data-action="uuidV4">Random UUIDs</button>
+      <button class="sb-btn" data-action="randomNumbers">Random numbers</button>
+      <button class="sb-btn" data-action="numberSequence">Count from X to Y</button>
+      <button class="sb-btn" data-action="insertTimestamp">Unix timestamp</button>
+      <button class="sb-btn" data-action="insertDateTime">Date and time</button>
     </div>
   </div>
 
   <div class="sb-section">
-    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Nav</button>
+    <button class="sb-head" aria-expanded="true"><span class="sb-arrow" aria-hidden="true">▾</span>Jump to a line</button>
     <div class="sb-body">
-      <button class="sb-btn" data-action="gotoLine" title="Move cursor to line number X">Go to Line</button>
-      <button class="sb-btn" data-action="selectLine" title="Select the entire line at line number X">Select Line</button>
+      <button class="sb-btn" data-action="gotoLine">Go to line X</button>
+      <button class="sb-btn" data-action="selectLine">Select line X</button>
     </div>
   </div>
 </nav>
@@ -350,6 +383,7 @@ body{
     <span id="fp-count"></span>
     <button class="fp-btn" id="fp-close" aria-label="Close find panel" title="Close (Esc)">✕</button>
   </div>
+  <div id="help" role="tooltip" hidden></div>
 </main>
 
 <footer id="footer">
@@ -357,14 +391,14 @@ body{
   <div id="xy-fields">
     <div class="xy-wrap">
       <label for="X">X&nbsp;=</label>
-      <input id="X" class="t" value="&amp;" spellcheck="false" autocomplete="off">
+      <input id="X" class="t" spellcheck="false" autocomplete="off">
     </div>
     <div class="xy-wrap">
       <label for="Y">Y&nbsp;=</label>
-      <input id="Y" class="t" value="'\n'" spellcheck="false" autocomplete="off">
+      <input id="Y" class="t" spellcheck="false" autocomplete="off">
     </div>
   </div>
-  <span class="credit"><a href="https://ahmadscience.github.io/TextManipulationTool/">Guide</a> · by <a href="https://github.com/whatsdd" target="_blank" rel="noopener">Rashid Saleem</a></span>
+  <span class="credit"><a href="https://ahmadscience.github.io/TextManipulationTool/">Guide</a> · Original by <a href="https://github.com/whatsdd" target="_blank" rel="noopener">Rashid Saleem</a> · Redesigned and maintained by <a href="https://github.com/ahmadscience" target="_blank" rel="noopener">Ahmad</a></span>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -413,10 +447,20 @@ function _syncUndoBtns() {
 
 /* ── Core helpers ─────────────────────────────────────────────────────── */
 function getLines() { return D.value.split(/\r\n|\r|\n/); }
+// Point the user at the box an operation is waiting for.
+function askFor(box, msg) {
+  showToast(msg);
+  box.focus();
+  var wrap = box.parentElement;
+  wrap.classList.remove('ask');
+  void wrap.offsetWidth;  // restart the animation
+  wrap.classList.add('ask');
+}
+
 // Most X operations are destructive or meaningless with an empty X.
 function needX() {
   if (X() !== '') return true;
-  showToast('Set X first');
+  askFor(Xin, 'Fill in the X box first');
   return false;
 }
 function setLines(lines) { D.value = lines.join('\n'); _record(D.value); updateStatus(); }
@@ -542,6 +586,7 @@ var LOREM = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusm
 
 /* ── Edit ─────────────────────────────────────────────────────────────── */
 function insert() {
+  if (X() === '' && Y() === '') { askFor(Xin, 'Fill in X, Y or both first'); return; }
   pushHistory();
   setLines(getLines().map(function(l){ return l === '' ? l : X()+l+Y(); }));
 }
@@ -632,7 +677,8 @@ function deleteAfter() {
 }
 
 function deleteInBetween() {
-  if (X() === '' || Y() === '') { showToast('Set both X and Y first'); return; }
+  if (!needX()) return;
+  if (Y() === '') { askFor(Yin, 'Fill in the Y box too'); return; }
   pushHistory();
   setLines(getLines().map(function(l){
     var a = l.indexOf(X()); if (a < 0) return l;
@@ -1248,13 +1294,200 @@ var actions = {
   selectLine:       function(e){ selectLine(); }
 };
 
+/* ── Button help card ─────────────────────────────────────────────────── */
+// d = description, in/x/y/out = worked example, xIs/yIs = what the boxes mean.
+// Tests check these examples against the real operations and the guide page.
+var HELP = {
+  insert: {"d": "Add X before and Y after every non-empty line.", "in": "apple\npear", "x": "'", "y": "',", "out": "'apple',\n'pear',", "xIs": "text for the start", "yIs": "text for the end"},
+  replace: {"d": "Replace every X with Y. Matching is case-sensitive.", "in": "red car, red bus", "x": "red", "y": "blue", "out": "blue car, blue bus", "xIs": "text to find", "yIs": "new text"},
+  addLineNumbers: {"d": "Number each line.", "in": "apple\npear", "out": "1. apple\n2. pear"},
+  joinLines: {"d": "Join all lines into one, with X between them.", "in": "a\nb\nc", "x": ", ", "out": "a, b, c", "xIs": "text between lines"},
+  splitByX: {"d": "Start a new line at every X.", "in": "a, b, c", "x": ", ", "out": "a\nb\nc", "xIs": "text to split at"},
+  removeLinesWithX: {"d": "Delete every line that contains X.", "in": "ok\nerror 1\nok 2", "x": "error", "out": "ok\nok 2", "xIs": "text to look for"},
+  keepLinesWithX: {"d": "Keep only the lines that contain X.", "in": "ok\nerror 1\nok 2", "x": "error", "out": "error 1", "xIs": "text to look for"},
+  duplicateLines: {"d": "Repeat every line once.", "in": "a\nb", "out": "a\na\nb\nb"},
+  padLines: {"d": "Pad each line on the left to X characters, using Y.", "in": "7\n42", "x": "4", "y": "0", "out": "0007\n0042", "xIs": "width, such as 4", "yIs": "character to add"},
+  deleteBefore: {"d": "Delete everything up to and including the first X.", "in": "name: Alice", "x": ": ", "out": "Alice", "xIs": "text to look for"},
+  deleteInBetween: {"d": "Delete the first X, the next Y and everything between them.", "in": "total (gross) 40", "x": " (", "y": ")", "out": "total 40", "xIs": "where to start", "yIs": "where to stop"},
+  deleteAfter: {"d": "Delete everything from the last X onward.", "in": "photo.final.jpg", "x": ".", "out": "photo.final", "xIs": "text to look for"},
+  sortLines: {"d": "Sort lines A to Z. Hold Ctrl or ⌘ while clicking for Z to A.", "in": "pear\napple\nfig", "out": "apple\nfig\npear"},
+  reverseLines: {"d": "Put the last line first.", "in": "1\n2\n3", "out": "3\n2\n1"},
+  shuffleLines: {"d": "Put lines in random order.", "in": "1\n2\n3", "out": "2\n3\n1"},
+  reverseEachLine: {"d": "Reverse the characters in each line.", "in": "hello", "out": "olleh"},
+  uppercase: {"d": "Make all letters capitals.", "in": "Straight on", "out": "STRAIGHT ON"},
+  lowercase: {"d": "Make all letters lowercase.", "in": "Straight ON", "out": "straight on"},
+  titleCase: {"d": "Capitalize the first letter of every word.", "in": "élan and style", "out": "Élan And Style"},
+  sentenceCase: {"d": "Capitalize the first letter of each sentence.", "in": "HELLO THERE. HOW ARE YOU?", "out": "Hello there. How are you?"},
+  camelCase: {"d": "Convert each line to camelCase.", "in": "user first name", "out": "userFirstName"},
+  pascalCase: {"d": "Convert each line to PascalCase.", "in": "user first name", "out": "UserFirstName"},
+  snakeCase: {"d": "Convert each line to snake_case.", "in": "userFirstName", "out": "user_first_name"},
+  kebabCase: {"d": "Convert each line to kebab-case.", "in": "User First Name", "out": "user-first-name"},
+  constantCase: {"d": "Convert each line to CONSTANT_CASE.", "in": "user first name", "out": "USER_FIRST_NAME"},
+  dotCase: {"d": "Convert each line to dot.case.", "in": "user first name", "out": "user.first.name"},
+  alternatingCase: {"d": "Alternate lowercase and capitals.", "in": "hello", "out": "hElLo"},
+  inverseCase: {"d": "Swap capitals and lowercase.", "in": "Hello", "out": "hELLO"},
+  slugify: {"d": "Make a URL slug: lowercase, no accents, hyphens between words.", "in": "Crème Brûlée: 5 Tips!", "out": "creme-brulee-5-tips"},
+  uniqueLines: {"d": "Remove duplicate lines and keep the first of each.", "in": "a\nb\na", "out": "a\nb"},
+  removeBlanks: {"d": "Delete empty lines. Trim spaces first if some lines hold only spaces.", "in": "a\n\nb", "out": "a\nb"},
+  trimLines: {"d": "Remove spaces at the start and end of each line.", "in": "  a  \n b", "out": "a\nb"},
+  removeExtraSpaces: {"d": "Turn repeated spaces into one, and trim each line.", "in": "too   many    spaces", "out": "too many spaces"},
+  removeHTMLTags: {"d": "Remove HTML and XML tags and keep the text.", "in": "<p>Hi <b>there<\/b><\/p>", "out": "Hi there"},
+  sortList: {"d": "Remove duplicates and blanks, then alternate lines from the top and bottom of the list.", "in": "1\n2\n3\n4", "out": "1\n4\n2\n3"},
+  removeAccents: {"d": "Remove accent marks from letters.", "in": "café señor", "out": "cafe senor"},
+  removePunctuation: {"d": "Remove punctuation and symbols. Letters in every alphabet stay.", "in": "Hi, café!", "out": "Hi café"},
+  removeNumbers: {"d": "Remove the digits 0 to 9.", "in": "room 101b", "out": "room b"},
+  removeNonASCII: {"d": "Remove every character outside basic ASCII.", "in": "naïve ✓ ok", "out": "nave  ok"},
+  dedupeWords: {"d": "Remove repeated words within each line, ignoring case.", "in": "the The cat cat sat", "out": "the cat sat"},
+  encodeURL: {"d": "Percent-encode text for use in a URL.", "in": "a & b", "out": "a%20%26%20b"},
+  decodeURL: {"d": "Decode percent-encoded text.", "in": "a%20%26%20b", "out": "a & b"},
+  base64Encode: {"d": "Encode text as Base64.", "in": "hello", "out": "aGVsbG8="},
+  base64Decode: {"d": "Decode Base64 to text.", "in": "aGVsbG8=", "out": "hello"},
+  htmlEncode: {"d": "Escape &, <, > and quotes for HTML.", "in": "<b>", "out": "&lt;b&gt;"},
+  htmlDecode: {"d": "Turn HTML entities back into characters.", "in": "&lt;b&gt; &copy;", "out": "<b> ©"},
+  rot13: {"d": "Shift each Latin letter 13 places. Run it again to undo.", "in": "Hello", "out": "Uryyb"},
+  hexEncode: {"d": "Show the bytes of the text in hex.", "in": "hello", "out": "68 65 6c 6c 6f"},
+  hexDecode: {"d": "Turn hex back into text, with or without spaces.", "in": "68656c6c6f", "out": "hello"},
+  binaryEncode: {"d": "Show the bytes of the text in binary.", "in": "Hi", "out": "01001000 01101001"},
+  binaryDecode: {"d": "Turn binary back into text.", "in": "01001000 01101001", "out": "Hi"},
+  unicodeEscape: {"d": "Write every character as a \\u escape.", "in": "é!", "out": "\\u00e9\\u0021"},
+  unicodeUnescape: {"d": "Turn \\u escapes back into characters.", "in": "caf\\u00e9", "out": "café"},
+  jsonEscape: {"d": "Escape text for use inside a JSON string.", "in": "say \"hi\"", "out": "say \\\"hi\\\""},
+  jsonUnescape: {"d": "Undo JSON string escaping.", "in": "say \\\"hi\\\"", "out": "say \"hi\""},
+  morseEncode: {"d": "Convert letters, digits and common punctuation to Morse code.", "in": "SOS now", "out": "... --- ... / -. --- .--"},
+  morseDecode: {"d": "Convert Morse code to text.", "in": "... --- ... / -. --- .--", "out": "SOS NOW"},
+  md5Hash: {"d": "MD5 checksum.", "in": "abc", "out": "900150983cd24fb0d6963f7d28e17f72"},
+  sha1Hash: {"d": "SHA-1 checksum.", "in": "abc", "out": "a9993e364706816aba3e25717850c26c9cd0d89d"},
+  sha256Hash: {"d": "SHA-256 checksum.", "in": "abc", "out": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"},
+  sha512Hash: {"d": "SHA-512 checksum.", "in": "abc", "out": "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"},
+  jsonFormat: {"d": "Indent JSON by X spaces. The default is 2.", "in": "{\"a\":[1]}", "x": "2", "out": "{\n  \"a\": [\n    1\n  ]\n}", "xIs": "spaces, default 2"},
+  jsonMinify: {"d": "Remove the whitespace from JSON.", "in": "{ \"a\": 1 }", "out": "{\"a\":1}"},
+  csvToJson: {"d": "Convert CSV with a header row to a JSON array. Values stay as text.", "in": "name,age\nAda,36", "out": "[\n  {\n    \"name\": \"Ada\",\n    \"age\": \"36\"\n  }\n]"},
+  jsonToCsv: {"d": "Convert a JSON array of objects to CSV. Every key gets a column.", "in": "[{\"a\":1},{\"a\":2,\"b\":\"x,y\"}]", "out": "a,b\n1,\n2,\"x,y\""},
+  jsonToTable: {"d": "Convert a JSON array of objects to a Markdown table.", "in": "[{\"a\":1,\"b\":2}]", "out": "| a | b |\n| --- | --- |\n| 1 | 2 |"},
+  csvToTable: {"d": "Convert CSV to a Markdown table.", "in": "a,b\n1,2", "out": "| a | b |\n| --- | --- |\n| 1 | 2 |"},
+  extractEmails: {"d": "List each email address once.", "in": "Ask ann@example.com or bo@example.org.", "out": "ann@example.com\nbo@example.org"},
+  extractUrls: {"d": "List each http or https address once.", "in": "See https://example.com/a.", "out": "https://example.com/a"},
+  extractNumbers: {"d": "List every number, including decimals and negatives.", "in": "-3 to 4.5 C", "out": "-3\n4.5"},
+  jwtDecode: {"d": "Show the header and payload of a JSON Web Token. It does not check the signature.", "in": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.x", "out": "// Header\n{\n  \"alg\": \"none\"\n}\n\n// Payload\n{\n  \"sub\": \"1\"\n}\n\n// Signature (raw)\nx"},
+  loremIpsum: {"d": "Insert X paragraphs of placeholder text. The default is 3.", "x": "1", "out": "Lorem ipsum dolor sit amet...", "xIs": "paragraphs, default 3"},
+  uuidV4: {"d": "Insert X random version 4 UUIDs. The default is 1.", "x": "1", "out": "3f2b8c1e-9d47-4a06-b5e2-7c1f0a9d8e34", "xIs": "how many, default 1"},
+  randomNumbers: {"d": "Insert X random whole numbers from 0 to Y. The default is 10 numbers up to 100.", "x": "3", "y": "100", "out": "42\n7\n88", "xIs": "how many, default 10", "yIs": "highest, default 100"},
+  numberSequence: {"d": "Count from X to Y, up or down.", "x": "3", "y": "1", "out": "3\n2\n1", "xIs": "first number", "yIs": "last number"},
+  insertTimestamp: {"d": "Insert the current Unix time in seconds.", "out": "1767225600"},
+  insertDateTime: {"d": "Insert the current UTC date and time in ISO 8601 format.", "out": "2026-01-01T00:00:00.000Z"},
+  gotoLine: {"d": "Move the cursor to line X.", "in": "apple\npear\nfig", "x": "2", "out": "cursor moves to \"pear\"", "xIs": "line number"},
+  selectLine: {"d": "Select all of line X.", "in": "apple\npear\nfig", "x": "2", "out": "\"pear\" is selected", "xIs": "line number"}
+};
+
+var helpEl = document.getElementById('help');
+var _helpBtn = null, _helpTimer, _pointer = '';
+var XY_HINT = 'fill in if needed';
+
+function _el(tag, cls, text) {
+  var n = document.createElement(tag);
+  n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function _markBoxes(h) {
+  [[Xin, h && h.xIs], [Yin, h && h.yIs]].forEach(function(p) {
+    p[0].placeholder = p[1] || XY_HINT;
+    p[0].parentElement.classList.toggle('needed', !!p[1]);
+  });
+}
+
+function _placeHelp() {
+  var b = _helpBtn.getBoundingClientRect();
+  helpEl.style.left = (b.right + 10) + 'px';
+  helpEl.style.top = Math.max(8, Math.min(b.top - 8, innerHeight - helpEl.offsetHeight - 8)) + 'px';
+}
+
+function showHelp(btn, docked) {
+  clearTimeout(_helpTimer);
+  if (_helpBtn && _helpBtn !== btn) _helpBtn.removeAttribute('aria-describedby');
+  _helpBtn = btn;
+  var h = HELP[btn.dataset.action];
+  helpEl.textContent = '';
+  helpEl.appendChild(_el('strong', 'h-title', btn.textContent));
+  helpEl.appendChild(_el('p', 'h-desc', h.d));
+  [['X', h.xIs], ['Y', h.yIs]].forEach(function(p) {
+    if (p[1]) helpEl.appendChild(_el('p', 'h-box', p[0] + ' = ' + p[1]));
+  });
+  var demo = _el('div', 'h-demo');
+  if (h.in) {
+    demo.appendChild(_el('span', 'h-label', 'Before'));
+    demo.appendChild(_el('pre', 'h-in', h.in));
+  }
+  var given = [['X', h.x], ['Y', h.y]].filter(function(p){ return p[1]; })
+    .map(function(p){ return p[0] + ' = ' + p[1].replace(/ /g, '\u00a0'); }).join('   ');
+  if (given) demo.appendChild(_el('span', 'h-label', 'With ' + given));
+  demo.appendChild(_el('span', 'h-label h-late', h.in ? 'After' : 'Inserts'));
+  demo.appendChild(_el('pre', 'h-out h-late', h.out));
+  helpEl.appendChild(demo);
+  helpEl.classList.toggle('docked', !!docked);
+  helpEl.hidden = false;
+  helpEl.style.left = helpEl.style.top = '';
+  if (!docked) _placeHelp();
+  btn.setAttribute('aria-describedby', 'help');
+  _markBoxes(h);
+}
+
+function hideHelp() {
+  clearTimeout(_helpTimer);
+  helpEl.hidden = true;
+  if (_helpBtn) _helpBtn.removeAttribute('aria-describedby');
+  _helpBtn = null;
+  _markBoxes(null);
+}
+function hideHelpSoon() { clearTimeout(_helpTimer); _helpTimer = setTimeout(hideHelp, 150); }
+
+(function() {
+  var bar = document.getElementById('sidebar');
+  document.addEventListener('pointerdown', function(e){ _pointer = e.pointerType; }, true);
+  document.addEventListener('keydown', function(){ _pointer = ''; }, true);
+  bar.addEventListener('pointerover', function(e) {
+    if (e.pointerType === 'touch') return;
+    var btn = e.target.closest('[data-action]');
+    if (!btn) { if (_helpBtn) hideHelpSoon(); return; }
+    if (btn === _helpBtn) { clearTimeout(_helpTimer); return; }
+    clearTimeout(_helpTimer);
+    // Short delay at first, then instant while moving between buttons.
+    _helpTimer = setTimeout(function(){ showHelp(btn); }, _helpBtn ? 0 : 200);
+  });
+  bar.addEventListener('pointerleave', hideHelpSoon);
+  // Scrolling moves the buttons: hide, then explain whichever one ends up active.
+  bar.addEventListener('scroll', function() {
+    if (helpEl.classList.contains('docked') && !helpEl.hidden) return;
+    if (_helpBtn && _helpBtn.matches(':focus-visible')) { _placeHelp(); return; }
+    hideHelp();
+    _helpTimer = setTimeout(function() {
+      var btn = bar.querySelector('[data-action]:focus-visible') || bar.querySelector('[data-action]:hover');
+      if (btn && _pointer !== 'touch') showHelp(btn);
+    }, 150);
+  });
+  bar.addEventListener('focusin', function(e) {
+    if (e.target.matches('[data-action]:focus-visible')) showHelp(e.target);
+  });
+  bar.addEventListener('focusout', hideHelpSoon);
+  // The card itself can be hovered, so its text can be read or selected.
+  helpEl.addEventListener('pointerenter', function(){ clearTimeout(_helpTimer); });
+  helpEl.addEventListener('pointerleave', hideHelpSoon);
+  _markBoxes(null);
+})();
+
 /* ── Sidebar click handler ────────────────────────────────────────────── */
 document.getElementById('sidebar').addEventListener('click', function(e) {
   var btn = e.target.closest('[data-action]');
   if (!btn) return;
   var fn = actions[btn.dataset.action];
   if (!fn) return;
+  hideHelp();
   fn(e);
+  if (_pointer === 'touch') {  // no hover on touch: explain what was just run
+    showHelp(btn, true);
+    _helpTimer = setTimeout(hideHelp, 5000);
+  }
   btn.classList.add('flash');
   setTimeout(function(){ btn.classList.remove('flash'); }, 180);
 });
@@ -1274,21 +1507,25 @@ document.querySelectorAll('.sb-head').forEach(function(head) {
 /* ── Sidebar filter ───────────────────────────────────────────────────── */
 document.getElementById('sb-search').addEventListener('input', function() {
   var q = this.value.toLowerCase().trim();
+  var found = false;
+  hideHelp();
   document.querySelectorAll('.sb-section').forEach(function(sec) {
     var btns = sec.querySelectorAll('.sb-btn');
     var any = false;
     btns.forEach(function(btn) {
-      var match = !q || btn.textContent.toLowerCase().includes(q) || (btn.title||'').toLowerCase().includes(q);
+      var match = !q || btn.textContent.toLowerCase().includes(q) || HELP[btn.dataset.action].d.toLowerCase().includes(q);
       btn.style.display = match ? '' : 'none';
       if (match) any = true;
     });
     sec.style.display = (!q || any) ? '' : 'none';
+    if (any) found = true;
     if (q && any) {
       sec.querySelector('.sb-body').style.display = '';
       sec.querySelector('.sb-arrow').textContent = '▾';
       sec.querySelector('.sb-head').setAttribute('aria-expanded', 'true');
     }
   });
+  document.getElementById('sb-none').hidden = found;
 });
 
 /* ── Find & Replace panel ─────────────────────────────────────────────── */
@@ -1402,7 +1639,7 @@ document.getElementById('fp-find').addEventListener('keydown', function(e){
 });
 
 /* ── File handling ────────────────────────────────────────────────────── */
-D.addEventListener('dragover', function(e){ if(!Array.from(e.dataTransfer.types).includes('Files')) return; e.preventDefault(); D.style.outline='2px dashed var(--accent)'; });
+D.addEventListener('dragover', function(e){ if(!Array.from(e.dataTransfer.types).includes('Files')) return; e.preventDefault(); D.style.outline='2px dashed var(--text)'; });
 D.addEventListener('dragleave', function(){ D.style.outline=''; });
 D.addEventListener('drop', function(e){
   D.style.outline='';
@@ -1452,16 +1689,16 @@ document.getElementById('btn-redo').addEventListener('click', redo);
 document.getElementById('btn-wrap').addEventListener('click', function(){
   var isWrap = D.style.whiteSpace === 'pre-wrap';
   D.style.whiteSpace = isWrap ? 'pre' : 'pre-wrap';
-  this.style.background = isWrap ? '' : 'var(--accent)';
-  this.style.color = isWrap ? '' : '#fff';
-  this.style.borderColor = isWrap ? '' : 'var(--accent)';
+  this.style.background = isWrap ? '' : 'var(--text)';
+  this.style.color = isWrap ? '' : 'var(--surface)';
+  this.style.borderColor = isWrap ? '' : 'var(--text)';
 });
 
 /* ── Dark mode ────────────────────────────────────────────────────────── */
 function _applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   var btn = document.getElementById('btn-dark');
-  btn.textContent = theme==='dark' ? '☀ Light' : '🌙 Dark';
+  btn.textContent = theme==='dark' ? 'Light mode' : 'Dark mode';
   try{ localStorage.setItem('tmtTheme', theme); } catch(e){}
 }
 
@@ -1520,6 +1757,7 @@ document.addEventListener('keydown', function(e){
 });
 
 document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') hideHelp();
   if(e.key==='Escape' && !document.getElementById('find-panel').hidden) closeFind();
 });
 
