@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const {pathToFileURL} = require('node:url');
-const {chromium} = require('playwright');
+const {chromium, devices} = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -226,6 +226,46 @@ test('buttons are readable, large enough and never cut off', async () => {
     }
     await page.close();
   }
+});
+
+test('copied JSON is repaired and errors are clear', async () => {
+  const toast = () => tool.textContent('#toast');
+  for (const s of ['{\u201ca\u201d: 1}', '{"a":1,}', '{\u00a0"a":1}', '\ufeff{"a":1}']) {
+    assert.equal(await run('jsonMinify', s), '{"a":1}', s);
+    assert.match(await toast(), /^Repaired/);
+  }
+  // Valid JSON is never altered, and strings are left alone during repair.
+  const tricky = '{"a":"\u201chi\u201d,]\u00a0"}';
+  assert.equal(await run('jsonMinify', tricky), tricky);
+  assert.equal(await run('jsonMinify', '{"a":"x,]\u00a0",}'), '{"a":"x,]\u00a0"}');
+  assert.equal(await run('jsonToCsv', '{"a":1}'), 'a\n1');
+  for (const [s, message] of [['', /Paste some JSON/], ['hello', /not JSON/], ['{"a":[1', /cut off/], ["{'a':1}", /double quotes/], ['{"a":1,\n"b" 2}', /line 2/]]) {
+    assert.equal(await run('jsonFormat', s), s);
+    assert.match(await toast(), message);
+  }
+});
+
+test('tapping buttons on a phone never opens the keyboard', async () => {
+  const context = await browser.newContext({...devices['Pixel 7']});
+  const page = await context.newPage();
+  await page.goto(url('TextManipulationTool.html'));
+  const typing = () => page.evaluate(() => /INPUT|TEXTAREA/.test(document.activeElement.tagName));
+  assert.equal(await typing(), false, 'on load');
+  for (const op of ['uppercase', 'insert', 'replace', 'deleteInBetween', 'uuidV4', 'jsonFormat']) {
+    await page.fill('#D', 'abc');
+    await page.tap('#D');
+    await page.tap(`[data-action=${op}]`);
+    assert.equal(await typing(), false, op);
+  }
+  assert.equal(await page.isVisible('#help'), false, 'no example card after an error');
+  await page.tap('[data-action=replace]');
+  assert.equal(await page.getAttribute('#X', 'placeholder'), 'text to find');
+  const look = await page.evaluate(() => ['.sb-btn', '.xy-wrap:not(.needed)', '#sb-search'].map(q => {
+    const e = document.querySelector(q);
+    return e && getComputedStyle(e).backgroundColor;
+  }));
+  assert.notEqual(look[0], look[2], 'buttons look different from text boxes');
+  await context.close();
 });
 
 test('no script errors and no network requests while using the tool', () => {
