@@ -43,7 +43,7 @@ body{
   background:var(--surface2);color:var(--text);cursor:pointer;white-space:nowrap;
   transition:background .1s,border-color .1s
 }
-.tb-btn:hover{background:var(--mark);color:var(--mark-text)}
+@media (hover:hover){.tb-btn:hover{background:var(--mark);color:var(--mark-text)}}
 .tb-btn:active{opacity:.75}
 .tb-btn:disabled{opacity:.38;cursor:default;pointer-events:none}
 .tb-sep{width:1px;height:16px;background:var(--border);margin:0 2px;flex-shrink:0}
@@ -82,8 +82,9 @@ body{
   color:var(--text);cursor:pointer;overflow-wrap:anywhere;
   transition:background .08s,border-color .08s,transform .12s
 }
-.sb-btn:hover{background:var(--mark);color:var(--mark-text);transform:translateX(3px)}
+@media (hover:hover){.sb-btn:hover{background:var(--mark);color:var(--mark-text);transform:translateX(3px)}}
 .sb-btn:active{opacity:.7}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sb-btn.flash{background:var(--text)!important;color:var(--surface)!important}
 
 /* ── Main ── */
@@ -119,7 +120,7 @@ body{
   border:1px solid var(--border);
   background:var(--surface);color:var(--text);cursor:pointer
 }
-.fp-btn:hover{background:var(--mark);color:var(--mark-text)}
+@media (hover:hover){.fp-btn:hover{background:var(--mark);color:var(--mark-text)}}
 #fp-count{font-size:13px;color:var(--text2);min-width:55px}
 
 /* ── Footer ── */
@@ -190,7 +191,10 @@ body{
   .tb-btn{padding:6px 9px}
   .credit,.tb-sep{display:none}
   #sidebar{border-right:0;border-top:1px solid var(--border)}
-  .sb-btn{min-height:44px;font-size:16px;background:var(--surface);border-color:var(--border)}
+  /* Filled and bold, so buttons cannot be mistaken for the white text boxes */
+  #sidebar,#sb-search-wrap{background:var(--surface)}
+  .sb-btn{min-height:44px;font-size:16px;font-weight:600;background:var(--surface2);border-color:var(--text)}
+  .sb-btn:active{background:var(--mark);color:var(--mark-text);opacity:1}
   .sb-body{gap:6px;padding:4px 8px 10px}
   .sb-head{min-height:44px;font-size:15px}
   #sb-search,.t,#D,#fp-find,#fp-replace{font-size:16px}
@@ -370,7 +374,7 @@ body{
 
 <main id="main">
   <textarea id="D" wrap="off" aria-label="Text editor" spellcheck="false"
-    placeholder="Paste or type text here, or drag &amp; drop a file…"></textarea>
+    placeholder="Paste or type your text here"></textarea>
   <div id="find-panel" hidden>
     <input id="fp-find" aria-label="Find" placeholder="Find…" autocomplete="off" spellcheck="false">
     <input id="fp-replace" aria-label="Replace with" placeholder="Replace with…" autocomplete="off" spellcheck="false">
@@ -450,11 +454,12 @@ function getLines() { return D.value.split(/\r\n|\r|\n/); }
 // Point the user at the box an operation is waiting for.
 function askFor(box, msg) {
   showToast(msg);
-  box.focus();
+  if (_pointer !== 'touch') box.focus();  // focusing would pop up the phone keyboard
   var wrap = box.parentElement;
   wrap.classList.remove('ask');
   void wrap.offsetWidth;  // restart the animation
   wrap.classList.add('ask');
+  wrap.addEventListener('animationend', function(){ wrap.classList.remove('ask'); }, {once: true});
 }
 
 // Most X operations are destructive or meaningless with an empty X.
@@ -484,7 +489,7 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._tid);
-  t._tid = setTimeout(function() { t.classList.remove('show'); }, 2000);
+  t._tid = setTimeout(function() { t.classList.remove('show'); }, Math.max(2500, msg.length * 70));
 }
 
 function insertAtCursor(text) {
@@ -1023,19 +1028,49 @@ function sha1Hash()   { _webCryptoHash('SHA-1'); }
 function sha256Hash() { _webCryptoHash('SHA-256'); }
 function sha512Hash() { _webCryptoHash('SHA-512'); }
 
+/* ── JSON reading ─────────────────────────────────────────────────────── */
+// Strict first. If that fails, undo damage that copying from phones, chats and
+// web pages causes: curly quotes, odd spaces and trailing commas.
+function readJSON() {
+  var text = getVal();
+  if (text.trim() === '') throw new Error('Paste some JSON first');
+  try { return JSON.parse(text); } catch (strict) {
+    var fixed = text.replace(/[\u201c\u201d\u201e\u201f]/g, '"')
+      .replace(/"(?:\\[\s\S]|[^"\\])*"|,(?=\s*[}\]])|[\ufeff\u200b\u00a0\u2028\u2029]/g, function(m) {
+        return m[0] === '"' ? m : m === ',' ? '' : ' ';
+      });
+    var value;
+    try { value = JSON.parse(fixed); }
+    catch (e) { throw new Error(_jsonProblem(text, strict)); }
+    showToast('Repaired curly quotes, hidden spaces or extra commas in the JSON');
+    return value;
+  }
+}
+
+function _jsonProblem(text, err) {
+  if (!/^[\s\ufeff]*[{\[]/.test(text)) return 'This is not JSON. JSON starts with { or [';
+  var at = /position (\d+)/.exec(err.message), lc = /line (\d+)/.exec(err.message);
+  if ((at && +at[1] >= text.trimEnd().length) || /end of JSON|unterminated|EOF|end of data/i.test(err.message)) {
+    return 'The JSON is cut off: a closing bracket or quote is missing';
+  }
+  var line = at ? text.slice(0, +at[1]).split('\n').length : lc ? +lc[1] : 0;
+  if (/^\s*[{\[]\s*'/.test(text)) return 'Not valid JSON: use double quotes (") instead of single quotes';
+  return 'Not valid JSON' + (line ? ': check line ' + line : '') + '. Look for a missing comma, quote or bracket';
+}
+
 /* ── Data ─────────────────────────────────────────────────────────────── */
 function jsonFormat() {
   pushHistory();
   try {
     var indent = parseInt(X(),10); if(isNaN(indent)||indent<0) indent=2;
-    setVal(JSON.stringify(JSON.parse(getVal()), null, indent));
-  } catch(e) { showToast('JSON parse error: '+e.message); }
+    setVal(JSON.stringify(readJSON(), null, indent));
+  } catch(e) { showToast(e.message); }
 }
 
 function jsonMinify() {
   pushHistory();
-  try { setVal(JSON.stringify(JSON.parse(getVal()))); }
-  catch(e) { showToast('JSON parse error: '+e.message); }
+  try { setVal(JSON.stringify(readJSON())); }
+  catch(e) { showToast(e.message); }
 }
 
 function csvToJson() {
@@ -1053,11 +1088,12 @@ function csvToJson() {
 
 // Parse a JSON array of objects; columns are the union of keys across all rows.
 function parseJsonRows() {
-  var data = JSON.parse(getVal());
-  if (!Array.isArray(data) || data.length === 0) throw new Error('Expected non-empty JSON array');
+  var data = readJSON();
+  if (data && typeof data === 'object' && !Array.isArray(data)) data = [data];  // one object = one row
+  if (!Array.isArray(data) || data.length === 0) throw new Error('This needs a JSON list of objects, such as [{"a": 1}]');
   var keys = new Set();
   data.forEach(function(row){
-    if (row === null || typeof row !== 'object' || Array.isArray(row)) throw new Error('Every item must be an object');
+    if (row === null || typeof row !== 'object' || Array.isArray(row)) throw new Error('Every item in the list must be an object, such as {"a": 1}');
     Object.keys(row).forEach(function(k){ keys.add(k); });
   });
   keys = Array.from(keys);
@@ -1087,13 +1123,13 @@ function jsonToCsv() {
     setVal(parseJsonRows().map(function(r){
       return r.map(function(s){ return /[",\r\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }).join(',');
     }).join('\n'));
-  } catch(e) { showToast('JSON→CSV failed: '+e.message); }
+  } catch(e) { showToast(e.message); }
 }
 
 function jsonToTable() {
   pushHistory();
   try { setVal(toMarkdownTable(parseJsonRows())); }
-  catch(e) { showToast('JSON→Table failed: '+e.message); }
+  catch(e) { showToast(e.message); }
 }
 
 function csvToTable() {
@@ -1483,8 +1519,14 @@ document.getElementById('sidebar').addEventListener('click', function(e) {
   var fn = actions[btn.dataset.action];
   if (!fn) return;
   hideHelp();
+  var toast = document.getElementById('toast');
+  toast.classList.remove('show');
+  var touch = _pointer === 'touch';
+  // Close the phone keyboard: a tapped button is not a text box.
+  if (touch && document.activeElement !== document.body) document.activeElement.blur();
   fn(e);
-  if (_pointer === 'touch') {  // no hover on touch: explain what was just run
+  var failed = toast.classList.contains('show') && !document.querySelector('.xy-wrap.ask');
+  if (touch && !failed) {  // no hover on touch: explain what was just run
     showHelp(btn, true);
     _helpTimer = setTimeout(hideHelp, 5000);
   }
@@ -1678,7 +1720,7 @@ document.getElementById('btn-copy').addEventListener('click', function(){
 
 document.getElementById('btn-clear').addEventListener('click', function(){
   if(getVal()===''){ return; }
-  pushHistory(); setVal(''); D.focus();
+  pushHistory(); setVal(''); if (_pointer !== 'touch') D.focus();
 });
 
 /* ── Undo / Redo buttons ──────────────────────────────────────────────── */
@@ -1766,7 +1808,7 @@ document.addEventListener('keydown', function(e){
   try{ _applyTheme(localStorage.getItem('tmtTheme')||''); } catch(e){ _applyTheme(''); }
   _hist = [D.value]; _hIdx = 0; _syncUndoBtns();
   updateStatus();
-  D.focus();
+  if (matchMedia('(hover: hover)').matches) D.focus();  // on phones this would open the keyboard
 })();
 </script>
 </body>
