@@ -3,9 +3,9 @@
 > A powerful, zero-dependency text utility with 79 operations in 10 groups. It runs entirely in your browser on any platform.
 > No installation, no upload, no server. Works offline once downloaded.
 
-Originally built by **[Rashid Saleem](https://github.com/whatsdd)** for internal data mining and text assessment work, and open-sourced so everyone can use and contribute.
+Originally built by **[Rashid Saleem](https://github.com/whatsdd)** for internal data mining and text assessment work, and open-sourced so everyone can use and contribute. Redesigned, overhauled and now maintained by **[Ahmad](https://github.com/ahmadscience)**.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Tool-0071e3?style=flat-square)](https://ahmadscience.github.io/TextManipulationTool/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Tool-141414?style=flat-square)](https://ahmadscience.github.io/TextManipulationTool/)
 
 ---
 
@@ -41,124 +41,124 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 
 79 operations grouped into 10 categories, all accessible from a collapsible sidebar with a live search filter.
 
-### Edit
+### Edit lines
 | Button | What it does |
 |--------|-------------|
-| Insert | Prepend **X** and append **Y** to every non-empty line |
-| Replace | Replace every **X** with **Y**, case-sensitive (Ctrl/⌘-click evaluates **Y** as a JS expression) |
-| Number Lines | Prefix each line with its line number (`1.`, `2.`, `3. …`) |
-| Join Lines | Collapse all lines into one string joined by **X** |
-| Split by X | Split each line into multiple lines at every **X** |
-| Remove Lines with X | Delete every line that contains **X** |
-| Keep Lines with X | Keep only lines that contain **X** |
-| Duplicate Lines | Double every line (A → A, A) |
-| Pad Lines | Left-pad every line to **X** chars wide using **Y** (default space) |
+| Add text to start and end | Prepend **X** and append **Y** to every non-empty line |
+| Replace X with Y | Replace every **X** with **Y**, case-sensitive (Ctrl/⌘-click evaluates **Y** as a JS expression) |
+| Number the lines | Prefix each line with its line number (`1.`, `2.`, `3. …`) |
+| Join lines into one | Collapse all lines into one string joined by **X** |
+| Split into lines at X | Split each line into multiple lines at every **X** |
+| Delete lines containing X | Delete every line that contains **X** |
+| Keep lines containing X | Keep only lines that contain **X** |
+| Repeat every line | Double every line (A → A, A) |
+| Pad lines to a width | Left-pad every line to **X** chars wide using **Y** (default space) |
 
-### Delete
+### Delete part of each line
 | Button | What it does |
 |--------|-------------|
-| Before X | On each line, remove everything up to and including the first **X** |
-| X … Y | On each line, remove the first **X**, the next **Y** and everything between them |
-| After X | On each line, remove everything from the last **X** onwards |
+| Delete up to first X | On each line, remove everything up to and including the first **X** |
+| Delete from X to Y | On each line, remove the first **X**, the next **Y** and everything between them |
+| Delete from last X to end | On each line, remove everything from the last **X** onwards |
 
-### Order
+### Sort and reorder
 | Button | What it does |
 |--------|-------------|
-| Sort | Sort lines A → Z by character code (capitals first). Ctrl/⌘-click sorts Z → A |
-| Reverse | Reverse the order of all lines |
-| Shuffle | Randomly shuffle line order (Fisher-Yates) |
-| Flip Lines | Reverse characters within each line (`hello` → `olleh`) |
+| Sort A to Z | Sort lines A → Z by character code (capitals first). Ctrl/⌘-click sorts Z → A |
+| Reverse line order | Reverse the order of all lines |
+| Shuffle lines | Randomly shuffle line order (Fisher-Yates) |
+| Write lines backwards | Reverse characters within each line (`hello` → `olleh`) |
 
-### Case
+### Change case
 | Button | What it does |
 |--------|-------------|
-| Uppercase | Convert all text to UPPER CASE |
-| Lowercase | Convert all text to lower case |
+| UPPERCASE | Convert all text to UPPER CASE |
+| lowercase | Convert all text to lower case |
 | Title Case | Capitalize the first letter of every word |
-| Sentence Case | Capitalize the first letter of each sentence |
+| Sentence case | Capitalize the first letter of each sentence |
 | camelCase | Convert to camelCase |
 | PascalCase | Convert to PascalCase |
 | snake_case | Convert to snake_case |
 | kebab-case | Convert to kebab-case |
 | CONSTANT_CASE | Convert to CONSTANT_CASE |
 | dot.case | Convert to dot.case |
-| Alternating | Alternate case character by character: `hElLo` |
-| Inverse Case | Swap uppercase ↔ lowercase each letter |
-| Slugify | Lowercase, remove accents, replace spaces/punctuation with `-` |
+| aLtErNaTiNg cAsE | Alternate case character by character: `hElLo` |
+| Swap upper and lower | Swap uppercase ↔ lowercase each letter |
+| Make a URL slug | Lowercase, remove accents, replace spaces/punctuation with `-` |
 
-### Clean
+### Clean up
 | Button | What it does |
 |--------|-------------|
-| Unique | Remove duplicate lines, keeping the first occurrence |
-| Remove Blanks | Delete all empty lines |
-| Trim | Strip leading and trailing whitespace from each line |
-| Extra Spaces | Collapse multiple consecutive spaces into one |
-| Strip HTML | Remove all `<…>` tags, leaving plain text |
-| List Sorter | Deduplicate + remove blanks, then interleave lines |
-| Remove Accents | Normalize and strip accent marks (é → e) |
-| Remove Punctuation | Strip all punctuation characters |
-| Remove Numbers | Strip all digit characters |
-| Remove Non-ASCII | Strip any character with codepoint > 127 |
-| Dedupe Words | Remove duplicate words within each line |
+| Remove duplicate lines | Remove duplicate lines, keeping the first occurrence |
+| Remove blank lines | Delete all empty lines |
+| Trim spaces at both ends | Strip leading and trailing whitespace from each line |
+| Remove extra spaces | Collapse multiple consecutive spaces into one |
+| Remove HTML tags | Remove all `<…>` tags, leaving plain text |
+| Mix top and bottom lines | Deduplicate + remove blanks, then interleave lines |
+| Remove accents (é to e) | Normalize and strip accent marks (é → e) |
+| Remove punctuation | Strip all punctuation characters |
+| Remove digits | Strip all digit characters |
+| Keep only basic ASCII | Strip any character with codepoint > 127 |
+| Remove repeated words | Remove duplicate words within each line |
 
-### Encode
+### Encode and decode
 | Button | What it does |
 |--------|-------------|
-| Encode URL | URL-encode the entire text (`encodeURIComponent`) |
-| Decode URL | URL-decode the entire text (`decodeURIComponent`) |
-| Base64 Enc | Base64-encode the entire text |
-| Base64 Dec | Base64-decode the entire text |
-| HTML Enc | Encode HTML special characters (`&` → `&amp;`, `<` → `&lt;`, etc.) |
-| HTML Dec | Decode HTML entities back to plain characters |
-| ROT13 | Apply the ROT13 cipher |
-| Hex Encode | Convert text to space-separated hex bytes |
-| Hex Decode | Parse hex bytes back to text |
-| Binary Encode | Convert text to space-separated 8-bit binary groups |
-| Binary Decode | Parse binary groups back to text |
-| Unicode Escape | Escape every character as `\uXXXX` |
-| Unicode Unescape | Convert `\uXXXX` sequences back to characters |
-| JSON Escape | Escape the string as a JSON string value |
-| JSON Unescape | Unescape a JSON string value |
-| Morse Encode | Convert text to Morse code (dots and dashes) |
-| Morse Decode | Convert Morse code back to text |
+| Encode for a URL | URL-encode the entire text (`encodeURIComponent`) |
+| Decode a URL | URL-decode the entire text (`decodeURIComponent`) |
+| Text to Base64 | Base64-encode the entire text |
+| Base64 to text | Base64-decode the entire text |
+| Escape HTML | Encode HTML special characters (`&` → `&amp;`, `<` → `&lt;`, etc.) |
+| Unescape HTML | Decode HTML entities back to plain characters |
+| ROT13 cipher | Apply the ROT13 cipher |
+| Text to hex | Convert text to space-separated hex bytes |
+| Hex to text | Parse hex bytes back to text |
+| Text to binary | Convert text to space-separated 8-bit binary groups |
+| Binary to text | Parse binary groups back to text |
+| Text to \u codes | Escape every character as `\uXXXX` |
+| \u codes to text | Convert `\uXXXX` sequences back to characters |
+| Escape for JSON | Escape the string as a JSON string value |
+| Unescape JSON | Unescape a JSON string value |
+| Text to Morse code | Convert text to Morse code (dots and dashes) |
+| Morse code to text | Convert Morse code back to text |
 
-### Hash
+### Checksums
 | Button | What it does |
 |--------|-------------|
-| MD5 | Compute MD5 hash (pure JS, not secure) |
-| SHA-1 | Compute SHA-1 hash (Web Crypto, not secure) |
-| SHA-256 | Compute SHA-256 hash (Web Crypto) |
-| SHA-512 | Compute SHA-512 hash (Web Crypto) |
+| MD5 checksum | Compute MD5 hash (pure JS, not secure) |
+| SHA-1 checksum | Compute SHA-1 hash (Web Crypto, not secure) |
+| SHA-256 checksum | Compute SHA-256 hash (Web Crypto) |
+| SHA-512 checksum | Compute SHA-512 hash (Web Crypto) |
 
-### Data
+### Convert and extract data
 | Button | What it does |
 |--------|-------------|
-| JSON Format | Pretty-print JSON (indent = **X**, default 2) |
-| JSON Minify | Minify JSON to a single line |
-| CSV → JSON | Parse CSV and output a JSON array of objects |
-| JSON → CSV | Convert a JSON array of objects to CSV, with a column for every key |
-| JSON → Table | Render a JSON array as a Markdown table |
-| CSV → Table | Render CSV as a Markdown table |
-| Extract Emails | Find all email addresses, one per line |
-| Extract URLs | Find all `http/https` URLs, one per line |
-| Extract Numbers | Find all numbers (integer and decimal), one per line |
-| JWT Decode | Decode a JWT and pretty-print its header and payload (does not verify the signature) |
+| Format JSON | Pretty-print JSON (indent = **X**, default 2) |
+| Compact JSON | Minify JSON to a single line |
+| CSV to JSON | Parse CSV and output a JSON array of objects |
+| JSON to CSV | Convert a JSON array of objects to CSV, with a column for every key |
+| JSON to Markdown table | Render a JSON array as a Markdown table |
+| CSV to Markdown table | Render CSV as a Markdown table |
+| Extract email addresses | Find all email addresses, one per line |
+| Extract web links | Find all `http/https` URLs, one per line |
+| Extract numbers | Find all numbers (integer and decimal), one per line |
+| Decode a JWT token | Decode a JWT and pretty-print its header and payload (does not verify the signature) |
 
-### Generate
+### Insert new text
 | Button | What it does |
 |--------|-------------|
-| Lorem Ipsum | Generate **X** paragraphs of Lorem Ipsum (default 3) |
-| UUID v4 | Generate **X** random UUID v4 values (default 1) |
-| Random Numbers | Generate **X** random integers from 0 to **Y** |
-| Number Sequence | Generate a sequence of numbers from **X** to **Y** |
-| Timestamp | Insert the current Unix timestamp (seconds) |
-| Date / Time | Insert the current ISO 8601 datetime |
+| Placeholder text | Generate **X** paragraphs of Lorem Ipsum (default 3) |
+| Random UUIDs | Generate **X** random UUID v4 values (default 1) |
+| Random numbers | Generate **X** random integers from 0 to **Y** |
+| Count from X to Y | Generate a sequence of numbers from **X** to **Y** |
+| Unix timestamp | Insert the current Unix timestamp (seconds) |
+| Date and time | Insert the current ISO 8601 datetime |
 
-### Nav
+### Jump to a line
 | Button | What it does |
 |--------|-------------|
-| Go to Line | Move the cursor to the line number in **X** |
-| Select Line | Select the entire line at line number **X** |
+| Go to line X | Move the cursor to the line number in **X** |
+| Select line X | Select the entire line at line number **X** |
 
 ---
 
@@ -173,7 +173,9 @@ Either way:
 2. Set **X** and **Y** in the footer bar as needed
 3. Click a button in the sidebar. The result appears instantly
 
-The sidebar has a **filter box** at the top. Type to search across all 79 operations.
+Hover over a button (or reach it with Tab) to see what it does, what X and Y mean for it, and a before-and-after example. On a touch screen, the same card appears after you tap.
+
+The sidebar has a **search box** at the top. Type to search across all 79 operations.
 
 ---
 
@@ -199,12 +201,12 @@ Almost every operation uses the **X** and **Y** input fields (in the footer bar)
 | `Ctrl/⌘` + `Y` | Redo (Windows alternative) |
 | `Ctrl/⌘` + `F` | Open Find panel |
 | `Ctrl/⌘` + `H` | Open Find & Replace panel |
-| `Ctrl/⌘` + `S` | Save / download as text file |
+| `Ctrl/⌘` + `S` | Download as text file |
 | `Ctrl/⌘` + `Shift` + `C` | Copy all text to clipboard |
 | `Escape` | Close Find panel |
 | `Tab` (in editor) | Insert a real tab character. Press `Escape` first to move focus out instead |
-| `Ctrl/⌘`-click **Sort** | Sort Z → A (reverse sort) |
-| `Ctrl/⌘`-click **Replace** | Evaluate Y as a JS expression (dynamic replacement) |
+| `Ctrl/⌘`-click **Sort A to Z** | Sort Z → A (reverse sort) |
+| `Ctrl/⌘`-click **Replace X with Y** | Evaluate Y as a JS expression (dynamic replacement) |
 
 ---
 
@@ -236,9 +238,9 @@ You have a list copied from a website with extra spaces, blank lines, and duplic
 
 Steps:
 1. Paste the text into the editor
-2. Click **Trim** → removes leading/trailing spaces from every line
-3. Click **Remove Blanks** → deletes the empty lines
-4. Click **Unique** → removes the duplicate "Apple"
+2. Click **Trim spaces at both ends** → removes leading/trailing spaces from every line
+3. Click **Remove blank lines** → deletes the empty lines
+4. Click **Remove duplicate lines** → removes the duplicate "Apple"
 
 Result: `Apple`, `Banana`, `Cherry`, one per line, clean.
 
@@ -250,7 +252,7 @@ You have a list of names and want to wrap each in SQL single quotes: `'Alice'`, 
 
 1. Paste: `Alice`, `Bob`, `Carol` (one per line)
 2. Set **X** = `'` and **Y** = `'`
-3. Click **Insert**
+3. Click **Add text to start and end**
 
 ---
 
@@ -260,7 +262,7 @@ You copied a config file and need to change every `localhost` to `production.ser
 
 1. Paste the config text
 2. Set **X** = `localhost`, **Y** = `production.server.com`
-3. Click **Replace**
+3. Click **Replace X with Y**
 
 ---
 
@@ -269,9 +271,9 @@ You copied a config file and need to change every `localhost` to `production.ser
 You have 10 lines and want them numbered `1.`, `2.`, `3. …`:
 
 1. Paste the lines
-2. Click **Number Lines**
+2. Click **Number the lines**
 
-To remove the numbers later: set **X** = `. ` and click **Delete → Before X**.
+To remove the numbers later: set **X** = `. ` and click **Delete up to first X**.
 
 ---
 
@@ -280,8 +282,8 @@ To remove the numbers later: set **X** = `. ` and click **Delete → Before X**.
 You have lines like `name: "Alice" age: 25` and want just the names:
 
 1. Set **X** = `"` and **Y** = `"`
-2. Click **Delete → Before X** to remove everything up to and including the first quote
-3. Click **Delete → After X** to remove everything from the last quote onwards
+2. Click **Delete up to first X** to remove everything up to and including the first quote
+3. Click **Delete from last X to end** to remove everything from the last quote onwards
 
 ---
 
@@ -290,22 +292,22 @@ You have lines like `name: "Alice" age: 25` and want just the names:
 Input: `apple, banana, cherry, date`
 
 1. Set **X** = `, `
-2. Click **Split by X**. Each item becomes its own line
+2. Click **Split into lines at X**. Each item becomes its own line
 
 ---
 
 ### Example 7: Encode text for use in a URL
 
 1. Paste your text (e.g., `hello world & more`)
-2. Click **Encode URL** → `hello%20world%20%26%20more`
-3. Click **Decode URL** to restore the original
+2. Click **Encode for a URL** → `hello%20world%20%26%20more`
+3. Click **Decode a URL** to restore the original
 
 ---
 
 ### Example 8: Get the checksum of a string
 
 1. Paste the string
-2. Click **SHA-256** (or MD5, SHA-1, SHA-512)
+2. Click **SHA-256 checksum** (or MD5, SHA-1, SHA-512)
 3. The hex digest replaces the text instantly
 
 These are fast checksums. Do not use them to store passwords.
@@ -315,7 +317,7 @@ These are fast checksums. Do not use them to store passwords.
 ### Example 9: Convert CSV to JSON
 
 1. Paste your CSV (first row = headers)
-2. Click **CSV → JSON**
+2. Click **CSV to JSON**
 3. Get a JSON array of objects
 
 ---
@@ -323,22 +325,22 @@ These are fast checksums. Do not use them to store passwords.
 ### Example 10: Generate UUIDs
 
 1. Set **X** = `10` (or any number)
-2. Click **UUID v4**. It generates 10 random UUID v4 values, one per line
+2. Click **Random UUIDs**. It generates 10 random UUID v4 values, one per line
 
 ---
 
 ### Example 11: Sort and deduplicate a word list
 
 1. Paste your words (one per line)
-2. Click **Unique** → remove duplicates
-3. Click **Sort** → sort A → Z
-4. Hold `Ctrl/⌘` and click **Sort** → sort Z → A
+2. Click **Remove duplicate lines** → remove duplicates
+3. Click **Sort A to Z** → sort A → Z
+4. Hold `Ctrl/⌘` and click **Sort A to Z** → sort Z → A
 
 ---
 
 ### Dynamic Replace (Advanced)
 
-Hold `Ctrl` (Windows/Linux) or `⌘` (Mac) and click **Replace**. The **Y** field is evaluated as a JavaScript expression. The variable `i` is the zero-based match index.
+Hold `Ctrl` (Windows/Linux) or `⌘` (Mac) and click **Replace X with Y**. The **Y** field is evaluated as a JavaScript expression. The variable `i` is the zero-based match index.
 
 **Example:** Set X = `item`, Y = `` `item_${i+1}` ``, then Ctrl/⌘-click Replace to number each match: `item_1`, `item_2`, `item_3` …
 
@@ -356,7 +358,7 @@ The original Windows-only files used IE-only APIs and a flat horizontal toolbar.
 | No undo/redo | **Undo/Redo** (100 history states, Ctrl+Z/Shift+Z) |
 | No dark mode | **Dark mode** with localStorage persistence |
 | No find/replace panel | **Find & Replace panel** (Ctrl+F/H) with regex + case options |
-| No file open/save | **Drag-drop open**, file picker, **Save/Download** button |
+| No file open/save | **Drag-drop open**, file picker, **Download** button |
 | No copy-all button | **Copy all** to clipboard |
 | No hash functions | **MD5 + SHA-1/256/512** hash operations |
 | No data tools | **CSV/JSON conversion**, table generators, JWT decode |
@@ -379,9 +381,12 @@ The original Windows-only files used IE-only APIs and a flat horizontal toolbar.
 
 ## Credits
 
-**Original author:** [Rashid Saleem](https://github.com/whatsdd)
+| Role | Who |
+|---|---|
+| Original author | Rashid Saleem ([GitHub](https://github.com/whatsdd)) |
+| Redesign and overhaul, current owner and maintainer | Ahmad ([GitHub](https://github.com/ahmadscience)) |
 
-This tool was designed and built by Rashid Saleem for internal data mining and text assessment tasks. Rashid's creativity and engineering made this tool what it is. It was open-sourced by agreement so the wider community can use and extend it.
+The original tool was designed and built by Rashid Saleem for internal data mining and text assessment tasks. Rashid's creativity and engineering made this tool what it is. It was open-sourced by agreement so the wider community can use and extend it.
 
 ---
 

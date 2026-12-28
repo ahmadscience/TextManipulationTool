@@ -160,6 +160,74 @@ test('find and replace', async () => {
   await tool.keyboard.press('Escape');
 });
 
+test('help cards match the guide and real results', async () => {
+  const help = await tool.evaluate(() => HELP);
+  const rows = await guide.$$eval('tr[data-op]', trs => trs.map(tr => {
+    const t = s => tr.querySelector(s)?.textContent ?? '';
+    return [tr.dataset.op, {d: tr.cells[1].textContent, in: t('.in'), x: t('.x'), y: t('.y'), out: t('.out')}];
+  }));
+  assert.deepEqual(Object.keys(help).sort(), rows.map(r => r[0]).sort());
+  for (const [op, row] of rows) {
+    const h = help[op];
+    assert.equal(h.d, row.d, op);
+    assert.ok(h.out, op);
+    if (!VARIES.includes(op)) assert.deepEqual({d: h.d, in: h.in ?? '', x: h.x ?? '', y: h.y ?? '', out: h.out}, row, op);
+    // Every box an example fills in must be explained.
+    if (h.x) assert.ok(h.xIs, op + ' X');
+    if (h.y) assert.ok(h.yIs, op + ' Y');
+  }
+});
+
+test('help card works with mouse and keyboard', async () => {
+  await tool.reload();
+  await tool.fill('#D', 'keep me');
+  for (const op of ['replace', 'jwtDecode', 'selectLine']) {  // the last two need scrolling
+    await tool.hover(`[data-action="${op}"]`);
+    await tool.waitForSelector('#help:not([hidden])');
+    await tool.waitForFunction(o => document.querySelector('#help .h-title')?.textContent === document.querySelector(`[data-action="${o}"]`).textContent, op);
+    const box = await tool.locator('#help').boundingBox();
+    const view = tool.viewportSize();
+    assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= view.width && box.y + box.height <= view.height, op);
+  }
+  assert.equal(await tool.getAttribute('#X', 'placeholder'), 'line number');
+  await tool.keyboard.press('Escape');
+  assert.equal(await tool.isVisible('#help'), false);
+  await tool.focus('#sb-search');
+  await tool.keyboard.press('Tab');
+  await tool.keyboard.press('Tab');
+  await tool.waitForSelector('#help:not([hidden])');
+  assert.equal(await tool.textContent('#help .h-title'), 'Add text to start and end');
+  assert.equal(await tool.getAttribute('[data-action=insert]', 'aria-describedby'), 'help');
+  assert.equal(await tool.inputValue('#D'), 'keep me');
+  await tool.click('[data-action=replace]');  // X is empty: ask for it
+  assert.equal(await tool.evaluate(() => document.activeElement.id), 'X');
+  await tool.fill('#sb-search', 'zzzz');
+  assert.equal(await tool.isVisible('#sb-none'), true);
+  await tool.fill('#sb-search', '');
+});
+
+test('buttons are readable, large enough and never cut off', async () => {
+  for (const [width, min] of [[1280, 36], [768, 36], [390, 44], [320, 44]]) {
+    const page = await browser.newPage({viewport: {width, height: 800}, hasTouch: width < 600});
+    await page.goto(url('TextManipulationTool.html'));
+    const bad = await page.evaluate(min => [...document.querySelectorAll('button, input')].filter(b => {
+      const r = b.getBoundingClientRect();
+      if (!r.width || b.type === 'checkbox') return false;
+      const op = b.matches('.sb-btn');
+      return r.left < 0 || r.right > innerWidth || (b.tagName === 'BUTTON' && b.scrollWidth > b.clientWidth + 1) ||
+        (op && (r.height < min || parseFloat(getComputedStyle(b).fontSize) < 14));
+    }).map(b => b.id || b.textContent), min);
+    assert.deepEqual(bad, [], `${width}px`);
+    if (width < 600) {
+      await page.fill('#D', 'a\nb\na');
+      await page.tap('[data-action=uniqueLines]');
+      assert.equal(await page.inputValue('#D'), 'a\nb');
+      assert.equal(await page.isVisible('#help.docked'), true);
+    }
+    await page.close();
+  }
+});
+
 test('no script errors and no network requests while using the tool', () => {
   assert.deepEqual(errors, []);
   assert.deepEqual(requests.filter(u => u !== url('TextManipulationTool.html')), []);
@@ -172,7 +240,8 @@ test('pages are accessible and fit a phone', async () => {
       const page = await browser.newPage({viewport: {width: 390, height: 800}, colorScheme: scheme});
       await page.goto(url(file));
       if (scheme === 'dark' && file !== 'index.html') await page.click('#btn-dark');
-      await page.waitForTimeout(200);  // let colour transitions finish
+      if (file !== 'index.html') await page.evaluate(() => showHelp(document.querySelector('[data-action=replace]'), true));
+      await page.waitForTimeout(1000);  // let animations finish
       await page.evaluate(axe);
       const bad = await page.evaluate(async () => (await axe.run()).violations.map(v => [v.id, v.nodes.map(n => n.target.join(' ')).slice(0, 5)]));
       assert.deepEqual(bad, [], `${file} ${scheme}`);
