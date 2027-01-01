@@ -1,6 +1,6 @@
 # Text Manipulation Tool
 
-> A powerful, zero-dependency text utility with 79 operations in 10 groups. It runs entirely in your browser on any platform.
+> A powerful, zero-dependency text utility with 83 operations in 10 groups. It runs entirely in your browser on any platform.
 > No installation, no upload, no server. Works offline once downloaded.
 
 Originally built by **[Rashid Saleem](https://github.com/whatsdd)** for internal data mining and text assessment work, and open-sourced so everyone can use and contribute. Redesigned, overhauled and now maintained by **[Ahmad](https://github.com/ahmadscience)**.
@@ -39,7 +39,7 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 
 ## Features
 
-79 operations grouped into 10 categories, all accessible from a collapsible sidebar with a live search filter.
+83 operations grouped into 10 categories, all accessible from a collapsible sidebar with a live search filter.
 
 ### Edit lines
 | Button | What it does |
@@ -57,6 +57,7 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 ### Delete part of each line
 | Button | What it does |
 |--------|-------------|
+| Delete first X characters | On each line, remove the first **X** characters |
 | Delete up to first X | On each line, remove everything up to and including the first **X** |
 | Delete from X to Y | On each line, remove the first **X**, the next **Y** and everything between them |
 | Delete from last X to end | On each line, remove everything from the last **X** onwards |
@@ -64,7 +65,8 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 ### Sort and reorder
 | Button | What it does |
 |--------|-------------|
-| Sort A to Z | Sort lines A → Z by character code (capitals first). Ctrl/⌘-click sorts Z → A |
+| Sort A to Z | Sort lines in dictionary order, with numbers by value (`item2` before `item10`) |
+| Sort Z to A | The same order, reversed |
 | Reverse line order | Reverse the order of all lines |
 | Shuffle lines | Randomly shuffle line order (Fisher-Yates) |
 | Write lines backwards | Reverse characters within each line (`hello` → `olleh`) |
@@ -90,10 +92,10 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 | Button | What it does |
 |--------|-------------|
 | Remove duplicate lines | Remove duplicate lines, keeping the first occurrence |
-| Remove blank lines | Delete all empty lines |
+| Remove blank lines | Delete lines that are empty or hold only spaces |
 | Trim spaces at both ends | Strip leading and trailing whitespace from each line |
-| Remove extra spaces | Collapse multiple consecutive spaces into one |
-| Remove HTML tags | Remove all `<…>` tags, leaving plain text |
+| Remove extra spaces | Turn tabs and repeated spaces into one space, and trim each line |
+| Remove HTML tags | Remove tags, scripts and styles, leaving plain text |
 | Mix top and bottom lines | Deduplicate + remove blanks, then interleave lines |
 | Remove accents (é to e) | Normalize and strip accent marks (é → e) |
 | Remove punctuation | Strip all punctuation characters |
@@ -135,12 +137,14 @@ Works on Windows, macOS, and Linux. No dependencies, no build step, no server.
 |--------|-------------|
 | Format JSON | Pretty-print JSON (indent = **X**, default 2) |
 | Compact JSON | Minify JSON to a single line |
-| CSV to JSON | Parse CSV and output a JSON array of objects |
+| CSV to JSON | Parse CSV (commas, semicolons or tabs) and output a JSON array of objects |
 | JSON to CSV | Convert a JSON array of objects to CSV, with a column for every key |
 | JSON to Markdown table | Render a JSON array as a Markdown table |
 | CSV to Markdown table | Render CSV as a Markdown table |
+| Keep only column X | Keep column **X** of comma, semicolon, tab or space separated text (`1,3` keeps two columns) |
+| Count repeated lines | List each different line with how often it appears, most frequent first |
 | Extract email addresses | Find all email addresses, one per line |
-| Extract web links | Find all `http/https` URLs, one per line |
+| Extract web links | Find all `http`, `https` and `www.` addresses, one per line |
 | Extract numbers | Find all numbers (integer and decimal), one per line |
 | Decode a JWT token | Decode a JWT and pretty-print its header and payload (does not verify the signature) |
 
@@ -173,9 +177,11 @@ Either way:
 2. Set **X** and **Y** in the footer bar as needed
 3. Click a button in the sidebar. The result appears instantly
 
-Hover over a button (or reach it with Tab) to see what it does, what X and Y mean for it, and a before-and-after example. On a touch screen, the same card appears after you tap.
+Hover over a button (or reach it with Tab) to see what it does, what X and Y mean for it, and a before-and-after example. On a phone, the explanation is printed on the button.
 
-The sidebar has a **search box** at the top. Type to search across all 79 operations.
+After each operation a short message says what changed. To change only part of the text, select it first.
+
+The sidebar has a **search box** at the top. Type to search across all 83 operations.
 
 ---
 
@@ -185,6 +191,8 @@ Almost every operation uses the **X** and **Y** input fields (in the footer bar)
 
 - **X**: the search string, delimiter, left boundary, or target line number
 - **Y**: the replacement string, suffix, right boundary, or padding character
+
+In both boxes `\n` means a line break and `\t` means a tab. Type `\\n` for the two characters themselves.
 
 **Insert example:** X = `[`, Y = `]` → wraps every line so `hello` becomes `[hello]`
 
@@ -205,7 +213,7 @@ Almost every operation uses the **X** and **Y** input fields (in the footer bar)
 | `Ctrl/⌘` + `Shift` + `C` | Copy all text to clipboard |
 | `Escape` | Close Find panel |
 | `Tab` (in editor) | Insert a real tab character. Press `Escape` first to move focus out instead |
-| `Ctrl/⌘`-click **Sort A to Z** | Sort Z → A (reverse sort) |
+| `Ctrl/⌘`-click **Sort A to Z** | Same as **Sort Z to A** |
 | `Ctrl/⌘`-click **Replace X with Y** | Evaluate Y as a JS expression (dynamic replacement) |
 
 ---
@@ -219,6 +227,8 @@ Almost every operation uses the **X** and **Y** input fields (in the footer bar)
 3. **Set X and Y** in the footer bar. These are the parameters used by most operations
 4. **Click a button** in the sidebar. The result appears instantly
 5. **Undo** anything with `Ctrl/⌘+Z`. The tool keeps 100 history states, and typing is grouped by pauses
+
+To change only part of the text, select it before clicking. After each operation a short message says what changed, such as "Removed 2 lines, 5 left".
 
 The live status bar shows **lines**, **characters**, **words**, and **selection size** as you type.
 
@@ -334,7 +344,7 @@ These are fast checksums. Do not use them to store passwords.
 1. Paste your words (one per line)
 2. Click **Remove duplicate lines** → remove duplicates
 3. Click **Sort A to Z** → sort A → Z
-4. Hold `Ctrl/⌘` and click **Sort A to Z** → sort Z → A
+4. Or click **Sort Z to A** for the opposite order
 
 ---
 
@@ -354,9 +364,10 @@ The original Windows-only files used IE-only APIs and a flat horizontal toolbar.
 |----------------|-----|
 | Three separate files (HTA, Windows HTML, Mac HTML) | **One universal file** for all platforms |
 | Flat horizontal toolbar (15 then 29 buttons) | **Collapsible sidebar** with live filter search |
-| 15 → 29 operations | **79 operations** across 10 categories |
+| 15 → 29 operations | **83 operations** across 10 categories |
 | No undo/redo | **Undo/Redo** (100 history states, Ctrl+Z/Shift+Z) |
-| No dark mode | **Dark mode** with localStorage persistence |
+| No dark mode | **Dark mode** that follows the system setting and remembers your choice |
+| Text lost on reload | **Text survives a reload** and is deleted when the tab closes |
 | No find/replace panel | **Find & Replace panel** (Ctrl+F/H) with regex + case options |
 | No file open/save | **Drag-drop open**, file picker, **Download** button |
 | No copy-all button | **Copy all** to clipboard |

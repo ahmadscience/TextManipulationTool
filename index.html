@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text Manipulation Tool: 79 Free Text Operations, No Upload</title>
-<meta name="description" content="Free browser tool with 79 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.">
+<title>Text Manipulation Tool: 83 Free Text Operations, No Upload</title>
+<meta name="description" content="Free browser tool with 83 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.">
 <link rel="canonical" href="https://ahmadscience.github.io/TextManipulationTool/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Text Manipulation Tool: 79 Free Text Operations, No Upload">
-<meta property="og:description" content="Free browser tool with 79 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.">
+<meta property="og:title" content="Text Manipulation Tool: 83 Free Text Operations, No Upload">
+<meta property="og:description" content="Free browser tool with 83 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.">
 <meta property="og:url" content="https://ahmadscience.github.io/TextManipulationTool/">
 <meta property="og:image" content="https://ahmadscience.github.io/TextManipulationTool/tool.PNG">
 <meta property="og:image:alt" content="The tool with its list of operations on the left and a text editor on the right">
@@ -19,7 +19,7 @@
  "@type": "WebApplication",
  "name": "Text Manipulation Tool",
  "url": "https://ahmadscience.github.io/TextManipulationTool/TextManipulationTool.html",
- "description": "Free browser tool with 79 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.",
+ "description": "Free browser tool with 83 text operations: remove duplicate lines, sort, change case, encode, hash, and convert CSV or JSON. Your text stays on your device.",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Any",
  "browserRequirements": "Requires JavaScript",
@@ -45,34 +45,55 @@
 }
 </script>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--soft:#f3f3f3;--line:#c6c6c6;--text:#141414;--dim:#4d4d4d;--mark:#ffe14d}
-@media (prefers-color-scheme:dark){:root{--bg:#161616;--soft:#212121;--line:#4a4a4a;--text:#f2f2f2;--dim:#c4c4c4}}
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--soft:#f0f0f3;--line:#d2d2d7;--text:#1d1d1f;--dim:#55555a;--blue:#0071e3;--link:#0066cc;--c:#0071e3}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e20;--soft:#2c2c30;--line:#45454a;--text:#f5f5f7;--dim:#c7c7cc;--blue:#0071e3;--link:#5eb0ff}}
+/* The same colour per group as in the tool */
+#edit,[href="#edit"]{--c:#007aff}
+#delete,[href="#delete"]{--c:#ff3b30}
+#order,[href="#order"]{--c:#e07000}
+#case,[href="#case"]{--c:#af52de}
+#clean,[href="#clean"]{--c:#0a8f9c}
+#encode,[href="#encode"]{--c:#5856d6}
+#hash,[href="#hash"]{--c:#6e6e73}
+#data,[href="#data"]{--c:#248a3d}
+#generate,[href="#generate"]{--c:#ff2d55}
+#navigate,[href="#navigate"]{--c:#8e7045}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
-header,main,footer{max-width:960px;margin:0 auto;padding:0 20px}
-header{padding-top:48px}
-h1{font-size:2.2rem;line-height:1.2;margin:0 0 12px}
-h2{margin:48px 0 8px}h3{margin:32px 0 4px}
-a{color:inherit;text-underline-offset:3px}
-a:hover{background:var(--mark);color:#141414}
-.cta{display:inline-block;background:var(--text);color:var(--bg);padding:12px 22px;font-weight:600;text-decoration:none;margin:8px 14px 8px 0}
-nav a{display:inline-block;margin-right:14px;padding:4px 0}
-img{max-width:100%;height:auto;border:1px solid var(--line);margin-top:24px}
-.scroll{overflow-x:auto}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:1000px;margin:0 auto;padding:0 20px}
+header{padding-top:72px;text-align:center}
+header p{max-width:680px;margin:0 auto 18px;font-size:19px;color:var(--dim)}
+h1{font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 16px}
+h2{font-size:2rem;letter-spacing:-.025em;line-height:1.15;margin:72px 0 12px}h3{font-size:1.2rem;letter-spacing:-.01em;margin:30px 0 4px}
+a{color:var(--link);text-underline-offset:3px}
+.cta{display:inline-block;background:var(--blue);color:#fff;padding:12px 26px;border-radius:999px;font-weight:600;text-decoration:none;margin:4px 14px 4px 0}
+.cta:hover{filter:brightness(1.08)}
+nav{margin:18px 0}
+nav a{display:inline-block;margin:0 6px 8px 0;padding:7px 15px;border-radius:999px;font-size:15px;color:var(--text);text-decoration:none;background:var(--card);background:color-mix(in srgb,var(--c) 15%,var(--card))}
+nav a:hover{background:color-mix(in srgb,var(--c) 30%,var(--card))}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:18px;margin-top:26px;box-shadow:0 20px 60px rgba(0,0,0,.13)}
+section h3{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin-top:44px}
+section h3::before{content:"";width:14px;height:14px;border-radius:5px;background:var(--c)}
+.scroll{overflow-x:auto;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px}
 table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
-th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
-th:first-child{width:120px}td:nth-child(2){width:34%}
-pre,code{font-family:Menlo,Consolas,monospace;font-size:13px}
-pre{margin:0;padding:6px 8px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
-code{background:var(--soft);padding:1px 5px;white-space:pre-wrap}
-.out{background:var(--mark);color:#141414}
-.param{display:inline-block;margin:4px 12px 0 0;color:var(--dim)}.varies{color:var(--dim)}
-footer{margin-top:56px;padding-bottom:40px;color:var(--dim);font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+tbody tr:last-child>*{border-bottom:0}
+thead th{color:var(--dim);font-size:13px}
+th:first-child{width:150px}td:nth-child(2){width:32%}
+pre,code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13px}
+pre{margin:0;padding:8px 11px;border-radius:9px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+code{background:var(--soft);padding:2px 6px;border-radius:6px;white-space:pre-wrap}
+main>p code{background:var(--card)}
+.out{background:var(--soft);background:color-mix(in srgb,var(--c) 16%,var(--card))}
+.param{display:inline-block;margin:6px 12px 0 0;color:var(--dim)}.varies{color:var(--dim)}
+footer{margin-top:72px;padding-top:20px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 @media (max-width:600px){
+header{padding-top:44px}
 table{min-width:0}thead{display:none}
 table,tbody,tr,th,td{display:block}
-tr{padding:12px 0;border-bottom:1px solid var(--line)}
+tr{padding:14px;border-bottom:1px solid var(--line)}tbody tr:last-child{border:0}
 th,td,th:first-child,td:nth-child(2){border:0;padding:2px 0;width:auto}
+th:first-child{font-size:16px}
 td:nth-child(3):not(.varies)::before{content:"Input";color:var(--dim)}
 td:nth-child(4)::before{content:"Result";color:var(--dim)}
 }
@@ -81,7 +102,7 @@ td:nth-child(4)::before{content:"Result";color:var(--dim)}
 <body>
 <header>
 <h1>Text Manipulation Tool</h1>
-<p>A free browser tool that edits, cleans and converts text. Paste your text, click one of 79 operations, and the result replaces it in the editor. There is no account, and your text is never uploaded.</p>
+<p>A free browser tool that edits, cleans and converts text. Paste your text, click one of 83 operations, and the result replaces it in the editor. There is no account, and your text is never uploaded.</p>
 <p><a class="cta" href="TextManipulationTool.html">Open the tool</a> <a href="TextManipulationTool.html" download>Download for offline use</a></p>
 <img src="tool.PNG" width="1200" height="630" alt="The tool with its list of operations on the left and a text editor on the right">
 </header>
@@ -90,16 +111,20 @@ td:nth-child(4)::before{content:"Result";color:var(--dim)}
 <ol>
 <li>Paste or type text in the editor, or drop a file on it.</li>
 <li>Fill in X and Y at the bottom if the operation needs them. X is usually the text to look for.</li>
-<li>Click an operation. Hover over it first to see what it does, with an example. Press Ctrl+Z (⌘Z on a Mac) to undo it.</li>
+<li>Click an operation. Hover over it first to see what it does, with an example. On a phone, the explanation is on the button. A short message says what changed. Press Ctrl+Z (⌘Z on a Mac) to undo it.</li>
 </ol>
 <h2 id="tasks">Common tasks</h2>
 <h3>Remove duplicate lines</h3>
 <p>Paste the list and click <b>Trim spaces at both ends</b>, then <b>Remove duplicate lines</b>. Trimming first matters because "apple" and "apple " with a trailing space count as different lines. The first copy of each line stays, in its original position.</p>
 <h3>Turn a column into a comma-separated list</h3>
 <p>Set X to a comma and a space, then click <b>Join lines into one</b>. To quote each value for SQL, first set both X and Y to a single quote and click <b>Add text to start and end</b>.</p>
+<h3>Replace line breaks, or add them</h3>
+<p>Click <b>Replace X with Y</b> with X set to <code>\n</code> and Y set to a comma to turn line breaks into commas. Swap the two to put each item on its own line. In both boxes <code>\n</code> means a line break and <code>\t</code> means a tab. Type <code>\\n</code> if you need the two characters themselves.</p>
+<h3>Change only part of the text</h3>
+<p>Select that part in the editor first. Operations that work on lines, such as sorting, use every line the selection touches. Select nothing to change everything.</p>
 <h3>Convert CSV to JSON</h3>
-<p>Paste CSV with column names in the first row and click <b>CSV to JSON</b>. Quoted fields can contain commas, quotes and line breaks. Every value is kept as text, so a postcode such as 01234 keeps its leading zero.</p>
-<h2 id="operations">All 79 operations</h2>
+<p>Paste CSV, or cells copied from Excel, with column names in the first row and click <b>CSV to JSON</b>. Commas, semicolons and tabs are recognized. Quoted fields can contain commas, quotes and line breaks. Every value is kept as text, so a postcode such as 01234 keeps its leading zero.</p>
+<h2 id="operations">All 83 operations</h2>
 <p>Each example below is run through the tool by an automated test, so the result shown is the result you get.</p>
 <nav aria-label="Operation groups"><a href="#edit">Edit lines</a> <a href="#delete">Delete part of each line</a> <a href="#order">Sort and reorder</a> <a href="#case">Change case</a> <a href="#clean">Clean up</a> <a href="#encode">Encode and decode</a> <a href="#hash">Checksums</a> <a href="#data">Convert and extract data</a> <a href="#generate">Insert new text</a> <a href="#navigate">Jump to a line</a></nav>
 <section id="edit">
@@ -114,7 +139,7 @@ apple
 pear</pre><span class="param">X = <code class="x">'</code></span><span class="param">Y = <code class="y">',</code></span></td><td><pre class="out">
 'apple',
 'pear',</pre></td></tr>
-<tr data-op="replace"><th scope="row">Replace X with Y</th><td>Replace every X with Y. Matching is case-sensitive.</td><td><pre class="in">
+<tr data-op="replace"><th scope="row">Replace X with Y</th><td>Replace every X with Y. Capitals must match. Type \n for a line break, \t for a tab.</td><td><pre class="in">
 red car, red bus</pre><span class="param">X = <code class="x">red</code></span><span class="param">Y = <code class="y">blue</code></span></td><td><pre class="out">
 blue car, blue bus</pre></td></tr>
 <tr data-op="addLineNumbers"><th scope="row">Number the lines</th><td>Number each line.</td><td><pre class="in">
@@ -127,7 +152,7 @@ a
 b
 c</pre><span class="param">X = <code class="x">, </code></span></td><td><pre class="out">
 a, b, c</pre></td></tr>
-<tr data-op="splitByX"><th scope="row">Split into lines at X</th><td>Start a new line at every X.</td><td><pre class="in">
+<tr data-op="splitByX"><th scope="row">Split into lines at X</th><td>Start a new line at every X. Type \t for a tab.</td><td><pre class="in">
 a, b, c</pre><span class="param">X = <code class="x">, </code></span></td><td><pre class="out">
 a
 b
@@ -160,12 +185,17 @@ b</pre></td></tr>
 </div>
 </section>
 <section id="delete">
-<h3>Delete part of each line (3)</h3>
+<h3>Delete part of each line (4)</h3>
 <p>Cut part of each line. Lines without a match stay as they are.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Delete part of each line">
 <table>
 <thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
 <tbody>
+<tr data-op="deleteFirst"><th scope="row">Delete first X characters</th><td>Delete the first X characters of every line.</td><td><pre class="in">
+001 apple
+002 pear</pre><span class="param">X = <code class="x">4</code></span></td><td><pre class="out">
+apple
+pear</pre></td></tr>
 <tr data-op="deleteBefore"><th scope="row">Delete up to first X</th><td>Delete everything up to and including the first X.</td><td><pre class="in">
 name: Alice</pre><span class="param">X = <code class="x">: </code></span></td><td><pre class="out">
 Alice</pre></td></tr>
@@ -180,19 +210,26 @@ photo.final</pre></td></tr>
 </div>
 </section>
 <section id="order">
-<h3>Sort and reorder (4)</h3>
-<p>Rearrange lines. Sort compares character codes, so capitals come before lowercase letters and 10 comes before 9.</p>
+<h3>Sort and reorder (5)</h3>
+<p>Rearrange lines. Sorting follows dictionary order, so capitals do not come first, and numbers count by value: item2 comes before item10.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Sort and reorder">
 <table>
 <thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr data-op="sortLines"><th scope="row">Sort A to Z</th><td>Sort lines A to Z. Hold Ctrl or ⌘ while clicking for Z to A.</td><td><pre class="in">
+<tr data-op="sortLines"><th scope="row">Sort A to Z</th><td>Sort lines A to Z, and numbers from low to high.</td><td><pre class="in">
 pear
 apple
 fig</pre></td><td><pre class="out">
 apple
 fig
 pear</pre></td></tr>
+<tr data-op="sortLinesDesc"><th scope="row">Sort Z to A</th><td>Sort lines Z to A, and numbers from high to low.</td><td><pre class="in">
+pear
+apple
+fig</pre></td><td><pre class="out">
+pear
+fig
+apple</pre></td></tr>
 <tr data-op="reverseLines"><th scope="row">Reverse line order</th><td>Put the last line first.</td><td><pre class="in">
 1
 2
@@ -271,7 +308,7 @@ b
 a</pre></td><td><pre class="out">
 a
 b</pre></td></tr>
-<tr data-op="removeBlanks"><th scope="row">Remove blank lines</th><td>Delete empty lines. Trim spaces first if some lines hold only spaces.</td><td><pre class="in">
+<tr data-op="removeBlanks"><th scope="row">Remove blank lines</th><td>Delete lines that are empty or hold only spaces.</td><td><pre class="in">
 a
 
 b</pre></td><td><pre class="out">
@@ -282,10 +319,10 @@ b</pre></td></tr>
  b</pre></td><td><pre class="out">
 a
 b</pre></td></tr>
-<tr data-op="removeExtraSpaces"><th scope="row">Remove extra spaces</th><td>Turn repeated spaces into one, and trim each line.</td><td><pre class="in">
+<tr data-op="removeExtraSpaces"><th scope="row">Remove extra spaces</th><td>Turn tabs and repeated spaces into one space, and trim each line.</td><td><pre class="in">
 too   many    spaces</pre></td><td><pre class="out">
 too many spaces</pre></td></tr>
-<tr data-op="removeHTMLTags"><th scope="row">Remove HTML tags</th><td>Remove HTML and XML tags and keep the text.</td><td><pre class="in">
+<tr data-op="removeHTMLTags"><th scope="row">Remove HTML tags</th><td>Remove HTML and XML tags, scripts and styles, and keep the text.</td><td><pre class="in">
 &lt;p&gt;Hi &lt;b&gt;there&lt;/b&gt;&lt;/p&gt;</pre></td><td><pre class="out">
 Hi there</pre></td></tr>
 <tr data-op="sortList"><th scope="row">Mix top and bottom lines</th><td>Remove duplicates and blanks, then alternate lines from the top and bottom of the list.</td><td><pre class="in">
@@ -297,7 +334,7 @@ Hi there</pre></td></tr>
 4
 2
 3</pre></td></tr>
-<tr data-op="removeAccents"><th scope="row">Remove accents (é to e)</th><td>Remove accent marks from letters.</td><td><pre class="in">
+<tr data-op="removeAccents"><th scope="row">Remove accents (é to e)</th><td>Replace accented letters with plain ones.</td><td><pre class="in">
 café señor</pre></td><td><pre class="out">
 cafe senor</pre></td></tr>
 <tr data-op="removePunctuation"><th scope="row">Remove punctuation</th><td>Remove punctuation and symbols. Letters in every alphabet stay.</td><td><pre class="in">
@@ -402,7 +439,7 @@ ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a8
 </div>
 </section>
 <section id="data">
-<h3>Convert and extract data (10)</h3>
+<h3>Convert and extract data (12)</h3>
 <p>Convert structured data and pull values out of plain text.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Convert and extract data">
 <table>
@@ -418,7 +455,7 @@ ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a8
 <tr data-op="jsonMinify"><th scope="row">Compact JSON</th><td>Remove the whitespace from JSON.</td><td><pre class="in">
 { "a": 1 }</pre></td><td><pre class="out">
 {"a":1}</pre></td></tr>
-<tr data-op="csvToJson"><th scope="row">CSV to JSON</th><td>Convert CSV with a header row to a JSON array. Values stay as text.</td><td><pre class="in">
+<tr data-op="csvToJson"><th scope="row">CSV to JSON</th><td>Convert CSV or copied Excel cells with a header row to JSON. Values stay as text.</td><td><pre class="in">
 name,age
 Ada,36</pre></td><td><pre class="out">
 [
@@ -437,17 +474,30 @@ a,b
 | a | b |
 | --- | --- |
 | 1 | 2 |</pre></td></tr>
-<tr data-op="csvToTable"><th scope="row">CSV to Markdown table</th><td>Convert CSV to a Markdown table.</td><td><pre class="in">
+<tr data-op="csvToTable"><th scope="row">CSV to Markdown table</th><td>Convert CSV or copied Excel cells to a Markdown table.</td><td><pre class="in">
 a,b
 1,2</pre></td><td><pre class="out">
 | a | b |
 | --- | --- |
 | 1 | 2 |</pre></td></tr>
+<tr data-op="keepColumn"><th scope="row">Keep only column X</th><td>Keep column X of a table with commas, semicolons, tabs or spaces. Use 1,3 for two columns.</td><td><pre class="in">
+name,age
+Ada,36
+Bo,41</pre><span class="param">X = <code class="x">2</code></span></td><td><pre class="out">
+age
+36
+41</pre></td></tr>
+<tr data-op="countLines"><th scope="row">Count repeated lines</th><td>List each different line once, with how often it appears, most frequent first.</td><td><pre class="in">
+apple
+pear
+apple</pre></td><td><pre class="out">
+2	apple
+1	pear</pre></td></tr>
 <tr data-op="extractEmails"><th scope="row">Extract email addresses</th><td>List each email address once.</td><td><pre class="in">
 Ask ann@example.com or bo@example.org.</pre></td><td><pre class="out">
 ann@example.com
 bo@example.org</pre></td></tr>
-<tr data-op="extractUrls"><th scope="row">Extract web links</th><td>List each http or https address once.</td><td><pre class="in">
+<tr data-op="extractUrls"><th scope="row">Extract web links</th><td>List each web address once.</td><td><pre class="in">
 See https://example.com/a.</pre></td><td><pre class="out">
 https://example.com/a</pre></td></tr>
 <tr data-op="extractNumbers"><th scope="row">Extract numbers</th><td>List every number, including decimals and negatives.</td><td><pre class="in">
@@ -507,7 +557,7 @@ x</pre></td></tr>
 </section>
 <h2 id="questions">Questions</h2>
 <h3>Is my text sent to a server?</h3>
-<p>No. The tool is one HTML file, and it makes no network requests after it loads. Your browser stores one setting: light or dark mode.</p>
+<p>No. The tool is one HTML file, and it makes no network requests after it loads. Your browser remembers two settings, dark mode and line wrapping. It also keeps your text in the open tab so a reload does not lose it, and deletes that copy when you close the tab.</p>
 <h3>Does it work offline?</h3>
 <p>Yes. Download the file and open it in a browser. It needs no installation and has no external dependencies.</p>
 <h3>Can I number each replacement?</h3>

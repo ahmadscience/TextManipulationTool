@@ -26,6 +26,8 @@ before(async () => {
 });
 after(() => browser.close());
 
+const toast = () => tool.textContent('#toast');
+
 // Drives the real UI: fill the boxes, click the button, read the editor.
 async function run(op, input, x = '', y = '', modifiers = []) {
   await tool.fill('#D', input);
@@ -42,7 +44,7 @@ test('every guide example matches the tool, and every operation is documented', 
     return {op: tr.dataset.op, label: t('th'), hasExample: !!tr.querySelector('.out'), input: t('.in'), x: t('.x'), y: t('.y'), out: t('.out')};
   }));
   const buttons = await tool.$$eval('[data-action]', bs => bs.map(b => [b.dataset.action, b.textContent]));
-  assert.equal(buttons.length, 79);
+  assert.equal(buttons.length, 83);
   assert.deepEqual(rows.map(r => [r.op, r.label]), buttons.sort((a, b) =>
     rows.findIndex(r => r.op === a[0]) - rows.findIndex(r => r.op === b[0])));
   assert.deepEqual(rows.filter(r => !r.hasExample).map(r => r.op), VARIES);
@@ -113,6 +115,7 @@ test('unicode, extraction and table edge cases', async () => {
 });
 
 test('undo and redo keep typed text; each operation is one step', async () => {
+  await tool.fill('#D', '');
   await tool.reload();
   await tool.click('#D');
   await tool.keyboard.type('b\na');
@@ -180,6 +183,7 @@ test('help cards match the guide and real results', async () => {
 
 test('help card works with mouse and keyboard', async () => {
   await tool.reload();
+  await tool.fill('#X', '');
   await tool.fill('#D', 'keep me');
   for (const op of ['replace', 'jwtDecode', 'selectLine']) {  // the last two need scrolling
     await tool.hover(`[data-action="${op}"]`);
@@ -210,6 +214,7 @@ test('buttons are readable, large enough and never cut off', async () => {
   for (const [width, min] of [[1280, 36], [768, 36], [390, 44], [320, 44]]) {
     const page = await browser.newPage({viewport: {width, height: 800}, hasTouch: width < 600});
     await page.goto(url('TextManipulationTool.html'));
+    if (width < 600) for (const head of await page.$$('.sb-head')) await head.click();
     const bad = await page.evaluate(min => [...document.querySelectorAll('button, input')].filter(b => {
       const r = b.getBoundingClientRect();
       if (!r.width || b.type === 'checkbox') return false;
@@ -222,14 +227,14 @@ test('buttons are readable, large enough and never cut off', async () => {
       await page.fill('#D', 'a\nb\na');
       await page.tap('[data-action=uniqueLines]');
       assert.equal(await page.inputValue('#D'), 'a\nb');
-      assert.equal(await page.isVisible('#help.docked'), true);
+      assert.equal(await page.textContent('#toast'), 'Removed 1 line, 2 left');
+      assert.match(await page.evaluate(() => getComputedStyle(document.querySelector('[data-action=uniqueLines]'), '::after').content), /keep the first/);
     }
     await page.close();
   }
 });
 
 test('copied JSON is repaired and errors are clear', async () => {
-  const toast = () => tool.textContent('#toast');
   for (const s of ['{\u201ca\u201d: 1}', '{"a":1,}', '{\u00a0"a":1}', '\ufeff{"a":1}']) {
     assert.equal(await run('jsonMinify', s), '{"a":1}', s);
     assert.match(await toast(), /^Repaired/);
@@ -251,13 +256,15 @@ test('tapping buttons on a phone never opens the keyboard', async () => {
   await page.goto(url('TextManipulationTool.html'));
   const typing = () => page.evaluate(() => /INPUT|TEXTAREA/.test(document.activeElement.tagName));
   assert.equal(await typing(), false, 'on load');
+  assert.equal(await page.locator('.sb-btn:visible').count(), 0, 'groups start closed');
+  for (const head of await page.$$('.sb-head')) await head.tap();
   for (const op of ['uppercase', 'insert', 'replace', 'deleteInBetween', 'uuidV4', 'jsonFormat']) {
     await page.fill('#D', 'abc');
     await page.tap('#D');
     await page.tap(`[data-action=${op}]`);
     assert.equal(await typing(), false, op);
   }
-  assert.equal(await page.isVisible('#help'), false, 'no example card after an error');
+  assert.equal(await page.isVisible('#help'), false, 'no card covers the result');
   await page.tap('[data-action=replace]');
   assert.equal(await page.getAttribute('#X', 'placeholder'), 'text to find');
   const look = await page.evaluate(() => ['.sb-btn', '.xy-wrap:not(.needed)', '#sb-search'].map(q => {
@@ -266,6 +273,136 @@ test('tapping buttons on a phone never opens the keyboard', async () => {
   }));
   assert.notEqual(look[0], look[2], 'buttons look different from text boxes');
   await context.close();
+});
+
+test('line breaks and tabs can be typed in X and Y', async () => {
+  assert.equal(await run('replace', 'a\nb\nc', '\\n', ', '), 'a, b, c');
+  assert.equal(await run('replace', 'a, b', ', ', '\\n'), 'a\nb');
+  assert.equal(await run('splitByX', 'a\tb', '\\t'), 'a\nb');
+  assert.equal(await run('replace', 'C:\\new', '\\\\n', '/n'), 'C:/new');
+  assert.equal(await run('replace', 'a\\b', '\\', '/'), 'a/b');
+});
+
+test('sorting: dictionary order, numbers by value, final line break kept', async () => {
+  assert.equal(await run('sortLines', 'pear\napple\nZebra\nbanana'), 'apple\nbanana\npear\nZebra');
+  assert.equal(await run('sortLines', 'item10\nitem2\nitem1'), 'item1\nitem2\nitem10');
+  assert.equal(await run('sortLines', '1.5\n-3\n1.25\n10\n9\n-20'), '-20\n-3\n1.25\n1.5\n9\n10');
+  assert.equal(await run('sortLinesDesc', '9\n10\n-1'), '10\n9\n-1');
+  for (const [op, out] of [['sortLines', 'a\nb\n'], ['reverseLines', 'a\nb\n'], ['addLineNumbers', '1. b\n2. a\n'], ['duplicateLines', 'b\nb\na\na\n'], ['joinLines', 'ba']]) {
+    assert.equal(await run(op, 'b\na\n'), out, op);
+  }
+});
+
+test('CSV from Excel: semicolons, tabs, uneven rows, columns', async () => {
+  const json = async s => JSON.parse(await run('csvToJson', s));
+  assert.deepEqual(await json('navn;pris\nKaffe;12,50\nTe;9,90'), [{navn: 'Kaffe', pris: '12,50'}, {navn: 'Te', pris: '9,90'}]);
+  assert.deepEqual(await json('a\tb\n1,5\t2'), [{a: '1,5', b: '2'}]);
+  assert.deepEqual(await json('a,a\n1,2,3'), [{a: '1', a_2: '2', column_3: '3'}]);
+  assert.deepEqual(await json('size,name\n5" pipe,x'), [{size: '5" pipe', name: 'x'}]);
+  assert.equal(await run('keepColumn', 'a,b,c\n1,"x,y",3', '3,2'), 'c,b\n3,"x,y"');
+  assert.equal(await run('keepColumn', 'ann  12\nbo 7\n', '2'), '12\n7\n');
+  assert.equal(await run('keepColumn', 'a,b', '9'), 'a,b');
+  assert.match(await toast(), /only 2 columns/);
+  assert.equal(await run('deleteFirst', '😀ab', '1'), 'ab');
+});
+
+test('clean-up edge cases', async () => {
+  assert.equal(await run('removeHTMLTags', 'if 1 < 2 and 3 > 1'), 'if 1 < 2 and 3 > 1');
+  assert.equal(await run('removeHTMLTags', '<style>p{}</style><!-- x --><a title="a>b">ok</a><br/>'), 'ok');
+  assert.equal(await run('removeBlanks', 'a\n \t\nb'), 'a\nb');
+  assert.equal(await run('removeExtraSpaces', 'a\t\tb\u00a0 c'), 'a b c');
+  assert.equal(await run('slugify', 'Bjørn Ærlig Straße'), 'bjorn-aerlig-strasse');
+  assert.equal(await run('removeAccents', 'Bjørn Łódź'), 'Bjorn Lodz');
+  assert.equal(await run('extractUrls', '(www.example.com), https://en.wikipedia.org/wiki/A_(b).'), 'www.example.com\nhttps://en.wikipedia.org/wiki/A_(b)');
+});
+
+test('every operation says what it did', async () => {
+  for (const [op, input, x, y, message] of [
+    ['uniqueLines', 'a\na\nb', '', '', 'Removed 1 line, 2 left'], ['uniqueLines', 'a\nb', '', '', 'Nothing to change'],
+    ['replace', 'a a', 'a', 'b', 'Replaced 2 matches'], ['replace', 'Error', 'error', '', /X was not found/],
+    ['uppercase', 'A\nb', '', '', 'Changed 1 of 2 lines'], ['joinLines', 'a\nb', '', '', '2 lines became 1'],
+    ['uppercase', '', '', '', /Paste or type/], ['sortLines', 'b\na', '', '', 'Reordered 2 lines']]) {
+    await run(op, input, x, y);
+    const said = await toast();
+    message instanceof RegExp ? assert.match(said, message, op) : assert.equal(said, message, op);
+  }
+  // A typo in X must not empty the editor.
+  assert.equal(await run('keepLinesWithX', 'Error 1\nok', 'error'), 'Error 1\nok');
+});
+
+test('operations change only the selected text', async () => {
+  const on = async (op, text, from, to, x = '') => {
+    await tool.fill('#D', text);
+    await tool.fill('#X', x);
+    await tool.evaluate(([a, b]) => D.setSelectionRange(a, b), [from, to]);
+    await tool.click(`[data-action="${op}"]`);
+    return tool.inputValue('#D');
+  };
+  assert.equal(await on('uppercase', 'aaa bbb', 0, 3), 'AAA bbb');
+  assert.match(await toast(), /in the selection/);
+  assert.equal(await tool.evaluate(() => D.value.slice(D.selectionStart, D.selectionEnd)), 'AAA');
+  assert.equal(await on('sortLines', 'z\nccc\nbbb\na', 3, 8), 'z\nbbb\nccc\na');  // part of lines 2 and 3
+  assert.equal(await on('joinLines', 'z\nc\nb\na', 2, 5, '+'), 'z\nc+b\na');
+  assert.equal(await on('removeLinesWithX', 'x\nx\ny', 0, 1, 'x'), 'x\ny');
+  assert.equal(await on('md5Hash', 'abc!', 0, 3), '900150983cd24fb0d6963f7d28e17f72!');
+  await on('sha1Hash', 'abc!', 0, 3);
+  await tool.waitForFunction(() => D.value === 'a9993e364706816aba3e25717850c26c9cd0d89d!');
+  await tool.click('#btn-undo');
+  assert.equal(await tool.inputValue('#D'), 'abc!');
+  assert.equal(await run('uppercase', 'all of it'), 'ALL OF IT');
+});
+
+test('search understands the words people use', async () => {
+  const words = {dedupe: 'uniqueLines', unique: 'uniqueLines', capital: 'uppercase', 'upper case': 'uppercase', newline: 'replace', 'line break': 'replace',
+    comma: 'joinLines', beautify: 'jsonFormat', prettify: 'jsonFormat', minify: 'jsonMinify', whitespace: 'trimLines', strip: 'trimLines', prefix: 'insert',
+    suffix: 'insert', quotes: 'insert', sql: 'insert', count: 'countLines', frequency: 'countLines', column: 'keepColumn', merge: 'joinLines', filter: 'keepLinesWithX',
+    grep: 'keepLinesWithX', alphabetical: 'sortLines', descending: 'sortLinesDesc', excel: 'csvToJson', tsv: 'csvToJson', hash: 'sha256Hash', sha256: 'sha256Hash',
+    'base 64': 'base64Encode', guid: 'uuidV4', lorem: 'loremIpsum', dummy: 'loremIpsum', epoch: 'insertTimestamp', diacritics: 'removeAccents', emoji: 'removeNonASCII',
+    'json csv': 'jsonToCsv', 'extract url': 'extractUrls', 'leading zeros': 'padLines', 'empty lines': 'removeBlanks', 'remove lines': 'removeLinesWithX', 'remove spaces': 'trimLines'};
+  for (const [q, op] of Object.entries(words)) {
+    await tool.fill('#sb-search', q);
+    assert.ok(await tool.isVisible(`[data-action=${op}]`), q);
+  }
+  await tool.fill('#sb-search', '');
+  assert.equal(await tool.locator('.sb-btn:visible').count(), 83);
+});
+
+test('files: encodings, binary files, and the name on download', async () => {
+  const open = async (name, buffer) => {
+    await tool.evaluate(() => { document.getElementById('toast').textContent = ''; });
+    await tool.setInputFiles('#file-open', {name, mimeType: 'text/plain', buffer});
+    await tool.waitForFunction(() => document.getElementById('toast').textContent);
+    return tool.inputValue('#D');
+  };
+  const s = 'Bjørn;Tromsø';
+  assert.equal(await open('utf8.csv', Buffer.from('\ufeff' + s)), s);
+  assert.equal(await open('utf16.txt', Buffer.from('\ufeff' + s, 'utf16le')), s);
+  assert.equal(await open('old.csv', Buffer.from(s, 'latin1')), s);
+  assert.equal(await open('book.xlsx', Buffer.from('PK\x03\x04\0\0')), s);
+  assert.match(await toast(), /not a text file/);
+  const [download] = await Promise.all([tool.waitForEvent('download'), tool.click('#btn-save')]);
+  assert.equal(download.suggestedFilename(), 'old.csv');
+});
+
+test('text survives a reload but not a cleared editor', async () => {
+  await tool.fill('#D', 'do not lose me');
+  await tool.reload();
+  assert.equal(await tool.inputValue('#D'), 'do not lose me');
+  await tool.click('#btn-clear');
+  await tool.reload();
+  assert.equal(await tool.inputValue('#D'), '');
+  const other = await browser.newPage();
+  await other.goto(url('TextManipulationTool.html'));
+  assert.equal(await other.inputValue('#D'), '');
+  await other.close();
+});
+
+test('go to line scrolls to the right place when lines wrap', async () => {
+  await tool.click('#btn-wrap');
+  await run('gotoLine', Array.from({length: 200}, (_, i) => i === 149 ? 'TARGET' : 'word '.repeat(80)).join('\n'), '150');
+  const [top, max] = await tool.evaluate(() => [D.scrollTop, D.scrollHeight]);
+  assert.ok(Math.abs(top / max - 149 / 200) < 0.03, `${top} of ${max}`);
+  await tool.click('#btn-wrap');
 });
 
 test('no script errors and no network requests while using the tool', () => {
@@ -279,8 +416,11 @@ test('pages are accessible and fit a phone', async () => {
     for (const scheme of ['light', 'dark']) {
       const page = await browser.newPage({viewport: {width: 390, height: 800}, colorScheme: scheme});
       await page.goto(url(file));
-      if (scheme === 'dark' && file !== 'index.html') await page.click('#btn-dark');
-      if (file !== 'index.html') await page.evaluate(() => showHelp(document.querySelector('[data-action=replace]'), true));
+      if (file !== 'index.html') {
+        assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), scheme, 'follows the system');
+        for (const head of await page.$$('.sb-head')) await head.click();
+        await page.evaluate(() => { showHelp(document.querySelector('[data-action=replace]')); showToast('Done'); });
+      }
       await page.waitForTimeout(1000);  // let animations finish
       await page.evaluate(axe);
       const bad = await page.evaluate(async () => (await axe.run()).violations.map(v => [v.id, v.nodes.map(n => n.target.join(' ')).slice(0, 5)]));
