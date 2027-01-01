@@ -3,7 +3,7 @@
 > A powerful, zero-dependency text utility with 83 operations in 10 groups. It runs entirely in your browser on any platform.
 > No installation, no upload, no server. Works offline once downloaded.
 
-Originally built by **[Rashid Saleem](https://github.com/whatsdd)** for internal data mining and text assessment work, and open-sourced so everyone can use and contribute. Redesigned, overhauled and now maintained by **[Ahmad](https://github.com/ahmadscience)**.
+Originally built by **Rashid Saleem** for internal data mining and text assessment work, and open-sourced so everyone can use and contribute. Redesigned, overhauled and now maintained by **[Ahmad](https://github.com/ahmadscience)**.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Tool-141414?style=flat-square)](https://ahmadscience.github.io/TextManipulationTool/)
 
@@ -394,7 +394,7 @@ The original Windows-only files used IE-only APIs and a flat horizontal toolbar.
 
 | Role | Who |
 |---|---|
-| Original author | Rashid Saleem ([GitHub](https://github.com/whatsdd)) |
+| Original author | Rashid Saleem |
 | Redesign and overhaul, current owner and maintainer | Ahmad ([GitHub](https://github.com/ahmadscience)) |
 
 The original tool was designed and built by Rashid Saleem for internal data mining and text assessment tasks. Rashid's creativity and engineering made this tool what it is. It was open-sourced by agreement so the wider community can use and extend it.
