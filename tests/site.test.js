@@ -458,3 +458,18 @@ test('no em or en dashes in published text', () => {
     assert.doesNotMatch(read(f), /[\u2013\u2014]|&[mn]dash;|&#821[12];/, f);
   }
 });
+
+test('credits and contact links are visible on desktop and phone', async () => {
+  for (const width of [1280, 390]) {
+    const page = await browser.newPage({viewport: {width, height: 800}});
+    for (const file of ['TextManipulationTool.html', 'index.html']) {
+      await page.goto(url(file));
+      const links = page.locator('a:visible');
+      const found = await links.evaluateAll(as => as.map(a => a.textContent + ' ' + a.href));
+      assert.ok(found.includes('Ahmad https://ahmad.science/'), `${file} ${width}`);
+      assert.ok(found.includes('Hire me or contact https://www.linkedin.com/in/ahmadscience/'), `${file} ${width}`);
+      assert.match(await page.evaluate(() => document.body.innerText), /Original (tool )?by Rashid Saleem/);
+    }
+    await page.close();
+  }
+});
