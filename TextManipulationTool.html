@@ -13,7 +13,7 @@
   color-scheme:light;
   --bg:#f5f5f7;--surface:#fff;--fill:#e8e8ed;--border:#d2d2d7;
   --text:#1d1d1f;--text2:#55555a;--text3:#66666b;
-  --blue:#0071e3;--blue-soft:#e5f1fd;--c:var(--blue);
+  --blue:#0071e3;--link:#0066cc;--blue-soft:#e5f1fd;--c:var(--blue);
   --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
   --fu:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Helvetica Neue',Arial,sans-serif;
   --fm:ui-monospace,'SF Mono','Menlo','Consolas','Courier New',monospace
@@ -22,7 +22,7 @@
   color-scheme:dark;
   --bg:#141416;--surface:#1e1e20;--fill:#323236;--border:#45454a;
   --text:#f5f5f7;--text2:#c7c7cc;--text3:#a9a9af;
-  --blue:#0071e3;--blue-soft:#12304f;
+  --blue:#0071e3;--link:#5eb0ff;--blue-soft:#12304f;
   --shadow:0 1px 2px rgba(0,0,0,.4)
 }
 /* One colour per group of operations, used for its icon, hover and example */
@@ -159,7 +159,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
 .xy-wrap.ask{animation:ask .35s 2}
 @keyframes ask{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .credit{margin-left:auto;color:var(--text3)}
-.credit a{color:inherit;text-underline-offset:2px}
+.credit a,#sb-credit a{color:inherit;text-underline-offset:2px}
+.credit .hire,#sb-credit .hire{color:var(--link);font-weight:600}
+#sb-credit{display:none}
 
 /* ── Result message ── */
 #toast{
@@ -202,6 +204,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
   #tb-right{min-width:0;gap:5px 4px}
   .tb-btn{padding:6px 9px;font-size:13px}
   .credit,.tb-sep{display:none}
+  #sb-credit{display:block;margin-top:16px;padding:14px 4px 0;border-top:1px solid var(--border);font-size:14px;line-height:2;color:var(--text2)}
   #main{margin:0 10px}
   #footer{padding:8px 10px}
   #sidebar{padding:0 10px 24px}
@@ -388,6 +391,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
       <button class="sb-btn" data-action="selectLine">Select line X</button>
     </div>
   </div>
+  <p id="sb-credit"><a href="https://ahmadscience.github.io/TextManipulationTool/">Guide</a> · Original by Rashid Saleem · Redesigned and maintained by <a href="https://ahmad.science" target="_blank" rel="noopener">Ahmad</a> · <a class="hire" href="https://www.linkedin.com/in/ahmadscience/" target="_blank" rel="noopener">Hire me or contact</a></p>
 </nav>
 
 <main id="main">
@@ -421,7 +425,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
       <input id="Y" class="t" spellcheck="false" autocomplete="off">
     </div>
   </div>
-  <span class="credit"><a href="https://ahmadscience.github.io/TextManipulationTool/">Guide</a> · Original by <a href="https://github.com/whatsdd" target="_blank" rel="noopener">Rashid Saleem</a> · Redesigned and maintained by <a href="https://github.com/ahmadscience" target="_blank" rel="noopener">Ahmad</a></span>
+  <span class="credit"><a href="https://ahmadscience.github.io/TextManipulationTool/">Guide</a> · Original by Rashid Saleem · Redesigned and maintained by <a href="https://ahmad.science" target="_blank" rel="noopener">Ahmad</a> · <a class="hire" href="https://www.linkedin.com/in/ahmadscience/" target="_blank" rel="noopener">Hire me or contact</a></span>
 </footer>
 
 <input type="file" id="file-open" accept="text/*,.txt,.csv,.tsv,.json,.md,.log,.xml,.html,.js,.ts,.css,.sql,.yml,.yaml,.ini" style="display:none">
